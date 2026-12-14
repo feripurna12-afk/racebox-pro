@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
-  <title>RaceBox Pro Telemetry v1.9.1 Race</title>
+  <title>RaceBox Pro Telemetry v1.9.2 Race</title>
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="RaceBox Pro" />
@@ -20,30 +20,30 @@
     body.glare { --panel:#000; --panel-2:#0b0f17; --text:#fff; --muted:#e2e8f0; --border:rgba(255,255,255,.5); background:#000 !important; }
     * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
     body {
-      margin:0; padding:calc(14px + env(safe-area-inset-top)) 12px calc(40px + env(safe-area-inset-bottom));
+      margin:0; padding:calc(12px + env(safe-area-inset-top)) 12px calc(36px + env(safe-area-inset-bottom));
       color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif;
       background:radial-gradient(circle at 12% 0%,rgba(0,229,255,.16),transparent 42%),radial-gradient(circle at 88% 8%,rgba(0,255,163,.12),transparent 38%),linear-gradient(180deg,#05080f 0%,#080d18 55%,#05080f 100%);
       min-height:100vh; touch-action:manipulation;
     }
-    .wrap { max-width:900px; margin:0 auto; }
-    header { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; padding:11px 14px; margin-bottom:12px; background:var(--panel); border:1px solid var(--border); border-radius:18px; backdrop-filter:blur(14px); box-shadow:var(--glow); }
+    .wrap { max-width:960px; margin:0 auto; }
+    header { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; padding:10px 14px; margin-bottom:10px; background:var(--panel); border:1px solid var(--border); border-radius:18px; backdrop-filter:blur(14px); box-shadow:var(--glow); }
     .brand { display:flex; align-items:center; gap:10px; }
     .dot { width:11px; height:11px; border-radius:50%; background:#475569; flex:0 0 auto; }
     .dot.live { background:var(--accent-2); box-shadow:0 0 14px var(--accent-2); }
     .dot.armed { background:var(--warn); box-shadow:0 0 12px var(--warn); }
     h1 { margin:0; font-size:16px; font-weight:800; }
-    .sub { font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.6px; margin-top:2px; }
-    .card { background:var(--panel); border:1px solid var(--border); border-radius:18px; padding:14px; margin-bottom:12px; }
-    .label { font-size:11px; text-transform:uppercase; letter-spacing:.8px; color:var(--muted); font-weight:700; margin-bottom:8px; }
+    .sub { font-size:10px; color:var(--muted); text-transform:uppercase; letter-spacing:.6px; margin-top:2px; }
+    .card { background:var(--panel); border:1px solid var(--border); border-radius:18px; padding:13px; margin-bottom:10px; }
+    .label { font-size:10px; text-transform:uppercase; letter-spacing:.8px; color:var(--muted); font-weight:700; margin-bottom:7px; }
     .menu-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
-    .menu-btn { background:linear-gradient(155deg,rgba(20,30,52,.95),rgba(11,17,30,.95)); border:1px solid var(--border); border-radius:16px; padding:14px; text-align:left; color:var(--text); cursor:pointer; }
+    .menu-btn { background:linear-gradient(155deg,rgba(20,30,52,.95),rgba(11,17,30,.95)); border:1px solid var(--border); border-radius:16px; padding:13px; text-align:left; color:var(--text); cursor:pointer; }
     body.glare .menu-btn { background:#06090f; }
-    .menu-icon { font-size:20px; display:block; margin-bottom:5px; }
+    .menu-icon { font-size:19px; display:block; margin-bottom:4px; }
     .menu-title { font-size:14px; font-weight:800; display:block; }
     .menu-desc { font-size:11px; color:var(--muted); display:block; margin-top:3px; line-height:1.3; }
-    .controls { display:flex; flex-wrap:wrap; gap:7px; margin-bottom:10px; }
+    .controls { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:9px; }
     button, select, input[type="number"], input[type="text"], input[type="password"] {
-      background:var(--panel-2); color:var(--text); border:1px solid var(--border); border-radius:12px; padding:9px 11px; font-size:12px; font-weight:700; cursor:pointer;
+      background:var(--panel-2); color:var(--text); border:1px solid var(--border); border-radius:12px; padding:8px 10px; font-size:12px; font-weight:700; cursor:pointer;
     }
     input[type="number"], input[type="text"], input[type="password"] { cursor:text; font-weight:600; }
     button.primary { background:linear-gradient(135deg,#00d4ff,#0077b6); border:none; color:#041018; }
@@ -68,26 +68,36 @@
     .kpi strong { font-size:13px; font-variant-numeric:tabular-nums; }
     .splits { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-bottom:10px; }
     @media (min-width:640px) { .splits { grid-template-columns:repeat(3,minmax(0,1fr)); } }
-    .split { background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:11px; }
+    .split { background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:10px; }
     .split .dist { font-size:11px; color:var(--accent); font-weight:800; }
-    .split .time { font-size:20px; font-weight:900; margin:3px 0; font-variant-numeric:tabular-nums; }
+    .split .time { font-size:20px; font-weight:900; margin:2px 0; font-variant-numeric:tabular-nums; }
     .split .trap { font-size:11px; color:var(--muted); }
-    .row-between { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; padding:8px 0; border-bottom:1px solid rgba(148,163,184,.1); font-size:12px; }
+    .row-between { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; padding:7px 0; border-bottom:1px solid rgba(148,163,184,.1); font-size:12px; }
     .row-between:last-child { border-bottom:none; }
     table { width:100%; border-collapse:collapse; font-size:11px; }
     th, td { padding:7px 5px; border-bottom:1px solid rgba(148,163,184,.12); text-align:left; font-variant-numeric:tabular-nums; }
     th { color:var(--muted); }
-    canvas { width:100%; height:165px; display:block; border-radius:12px; background:#060a13; border:1px solid var(--border); }
-    .map-stage { position:relative; width:100%; height:320px; border-radius:14px; overflow:hidden; border:1px solid var(--border); background:#070d19; touch-action:none !important; }
+    canvas { width:100%; height:155px; display:block; border-radius:12px; background:#060a13; border:1px solid var(--border); }
+    .map-stage { position:relative; width:100%; height:310px; border-radius:14px; overflow:hidden; border:1px solid var(--border); background:#070d19; touch-action:none !important; }
     #mapBox, .leaflet-container { width:100%; height:100%; touch-action:none !important; }
     #mapFallbackCanvas { position:absolute; inset:0; width:100%; height:100%; display:none; pointer-events:none; }
     .hidden { display:none !important; }
     .pill { display:inline-block; font-size:10px; padding:3px 8px; border-radius:999px; background:rgba(0,229,255,.12); color:var(--accent); font-weight:800; }
     .toast { position:fixed; left:50%; bottom:calc(18px + env(safe-area-inset-bottom)); transform:translateX(-50%); background:rgba(15,23,42,.96); border:1px solid var(--accent); color:#fff; padding:9px 15px; border-radius:999px; font-size:12px; font-weight:800; z-index:9999; opacity:0; pointer-events:none; transition:.2s; }
     .toast.show { opacity:1; }
-    .map-label { background:rgba(5,8,15,.86); color:#fff; border:1px solid rgba(0,229,255,.45); border-radius:6px; padding:1px 6px; font-size:10px; font-weight:800; white-space:nowrap; pointer-events:none !important; }
     .bottom-bar { position:sticky; bottom:8px; display:flex; gap:6px; padding:8px; border-radius:16px; background:var(--panel); border:1px solid var(--border); backdrop-filter:blur(12px); z-index:20; }
     .bottom-bar button { flex:1; }
+
+    @media (orientation: landscape) and (max-height: 540px) {
+      .menu-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+      .map-stage { height:195px; }
+      .bottom-bar { display:none; }
+      .speed-big { font-size:42px; }
+    }
+    body.hud-landscape .menu-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+    body.hud-landscape .map-stage { height:195px; }
+    body.hud-landscape .bottom-bar { display:none; }
+    body.hud-landscape .speed-big { font-size:42px; }
   </style>
 </head>
 <body>
@@ -96,11 +106,13 @@
     <div class="brand">
       <div class="dot" id="statusDot"></div>
       <div>
-        <h1>RaceBox Pro Telemetry <span class="pill">v1.9.1-race</span></h1>
-        <div class="sub" id="stateText">SIAP • RACE ROOT SUITE</div>
+        <h1>RaceBox Pro Telemetry <span class="pill">v1.9.2-race</span></h1>
+        <div class="sub" id="stateText">SIAP • LANDSCAPE HUD READY</div>
       </div>
     </div>
     <div style="display:flex;gap:6px;flex-wrap:wrap;">
+      <button id="btnHudLand">HUD L</button>
+      <button id="btnOriLock">Ori Lock</button>
       <button id="btnTouchGuard">Guard: OFF</button>
       <button id="btnGlare">Glare</button>
       <button id="btnPitTab">Pit Tab</button>
@@ -158,7 +170,7 @@
       <button class="danger" id="btnMapClear">Hapus</button>
     </div>
     <div class="card">
-      <div class="map-stage"><div id="mapBox"></div><canvas id="mapFallbackCanvas" width="860" height="320"></canvas></div>
+      <div class="map-stage"><div id="mapBox"></div><canvas id="mapFallbackCanvas" width="900" height="310"></canvas></div>
       <div class="row-between"><span>Coord: <strong id="mapCoordVal">-- , --</strong></span><span>Dist: <strong id="mapDistVal" style="color:var(--accent-2)">0.0 m</strong></span><span>HDG: <strong id="mapHdgVal">--°</strong></span></div>
       <div style="margin-top:8px;">
         <div class="label">Replay Run Last Trace</div>
@@ -229,8 +241,8 @@
       <div class="row-between"><span>Interpolator Jarak (m)</span><div style="display:flex;gap:6px;"><input type="number" id="interpDistInput" placeholder="mis 150" style="width:90px;" /><button id="btnInterpCalc">Hitung</button><strong id="interpOut">--</strong></div></div>
     </div>
     <div class="splits" id="distanceSplits"></div>
-    <div class="card"><div class="label">Speed vs Distance (Aktif vs Ghost Best)</div><canvas id="chart" width="860" height="165"></canvas></div>
-    <div class="card"><div class="label">Elevation Profile</div><canvas id="elevChart" width="860" height="110"></canvas></div>
+    <div class="card"><div class="label">Speed vs Distance (Aktif vs Ghost Best)</div><canvas id="chart" width="900" height="155"></canvas></div>
+    <div class="card"><div class="label">Elevation Profile</div><canvas id="elevChart" width="900" height="105"></canvas></div>
     <div class="card">
       <div class="label">Delta 2 Run</div>
       <div class="controls"><select id="deltaRunA"></select><select id="deltaRunB"></select><button id="btnCalcDelta">Bandingkan</button></div>
@@ -280,6 +292,7 @@
     </div>
     <div class="card">
       <div class="speed-big" id="speedOnlyVal" style="font-size:46px;">0.0 <span class="unit">KM/H</span></div>
+      <div style="font-size:12px;color:var(--muted);margin-top:6px;">Top: <strong id="speedOnlyMax">0.0 km/h</strong> • HDG: <strong id="headingVal">--°</strong></div>
       <div id="stagingLight" style="margin-top:8px;font-weight:800;color:var(--muted);">STAGING: READY</div>
       <div class="row-between"><span>Rate / Stale</span><strong id="gpsRateVal">0.0 Hz • --s</strong></div>
       <div class="row-between"><span>Clock Drift (GPS-Local)</span><strong id="clockDriftVal">-- ms</strong></div>
@@ -338,7 +351,7 @@
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <script>
 (() => {
-  const BUILD = "v1.9.1-race";
+  const BUILD = "v1.9.2-race";
   const DEFAULTS = [
     { key:"60ft", short:"60ft", label:"60 ft", m:18.288 },
     { key:"100m", short:"100m", label:"100 m", m:100 },
@@ -347,6 +360,7 @@
     { key:"1000m", short:"1000m", label:"1000 m", m:1000 }
   ];
   const $ = id => document.getElementById(id);
+  const setTxt = (id, v) => { const el = $(id); if (el) el.textContent = v; };
   const readJ = (k, fb) => { try { const v = JSON.parse(localStorage.getItem(k) || "null"); return v ?? fb; } catch { return fb; } };
   const writeJ = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
   const checksum = str => { let h = 2166136261; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(16); };
@@ -360,7 +374,7 @@
   let pinCode = localStorage.getItem("rbx3_pin") || "", locked = !!pinCode;
   let lastDeletedRun = null, sensorDrops = 0, rawSamples = [], imuBiasG = 0, wakeLock = null;
   let minDist = parseFloat(localStorage.getItem("rbx3_min_d") || "6") || 6;
-  let audioOn = localStorage.getItem("rbx3_audio") !== "0", wakeOn = true, touchGuardOn = false, ttsOn = false, glareOn = false, ghostOn = true, heatOn = true, autoPauseOn = true, redactOn = false, onlyValidRuns = false, rollout = true;
+  let audioOn = localStorage.getItem("rbx3_audio") !== "0", wakeOn = true, touchGuardOn = false, ttsOn = false, glareOn = false, hudLandOn = false, oriLocked = false, ghostOn = true, heatOn = true, autoPauseOn = true, redactOn = false, onlyValidRuns = false, rollout = true;
   let launchMode = "standing", startMode = "auto", guideMode = "ring";
 
   let armed = false, running = false, finished = false, simRunning = false, pausedAuto = false, lastMoveMs = 0, cdTimer = null;
@@ -382,7 +396,6 @@
   async function reqWake(){ if(!wakeOn||!("wakeLock"in navigator))return; try{ if(!wakeLock) wakeLock=await navigator.wakeLock.request("screen"); }catch{} }
   async function relWake(){ try{ if(wakeLock){ await wakeLock.release(); wakeLock=null; } }catch{} }
 
-  // Map
   let map=null, poly=null, heatLayers=[], curMarker=null, startMarker=null, p2pMarker=null, fenceCircle=null, targetLayers=[], mapCoords=[], mapSpeeds=[], forceOffline=false, userPanUntil=0;
   const mapCtrl = {
     init() {
@@ -398,7 +411,7 @@
         this.redrawMarkers();
       } catch { this.setOff(true); }
     },
-    setOff(off) { forceOffline=!!off; $("mapFallbackCanvas").style.display=forceOffline?"block":"none"; $("mapBox").style.display=forceOffline?"none":"block"; $("btnMapMode").textContent=forceOffline?"Mode: Offline":"Mode: Online"; this.drawRadar(); },
+    setOff(off) { forceOffline=!!off; $("mapFallbackCanvas").style.display=forceOffline?"block":"none"; $("mapBox").style.display=forceOffline?"none":"block"; setTxt("btnMapMode", forceOffline?"Mode: Offline":"Mode: Online"); this.drawRadar(); },
     clearHeat() { heatLayers.forEach(l => { try { map && map.removeLayer(l); } catch {} }); heatLayers = []; },
     redrawMarkers() {
       if (!map || forceOffline) return;
@@ -422,14 +435,14 @@
       if (mapCoords.length>2000) { mapCoords.shift(); mapSpeeds.shift(); }
       if (autoPauseOn && kmh < 1 && now - lastMoveMs > 8000) { pausedAuto = true; return; }
       if (startLat===null && startMode==="auto") { startLat=lat; startLon=lon; this.redrawMarkers(); }
-      $("mapCoordVal").textContent = fmtCoord(lat,lon);
-      if (Number.isFinite(hdg)) $("mapHdgVal").textContent = Math.round(hdg)+"°";
+      setTxt("mapCoordVal", fmtCoord(lat,lon));
+      if (Number.isFinite(hdg)) setTxt("mapHdgVal", Math.round(hdg)+"°");
       let tot=0; for(let i=1;i<mapCoords.length;i++) tot+=haversine(mapCoords[i-1][0],mapCoords[i-1][1],mapCoords[i][0],mapCoords[i][1]);
-      $("mapDistVal").textContent = tot.toFixed(1)+" m";
+      setTxt("mapDistVal", tot.toFixed(1)+" m");
       if (geoFence && haversine(lat,lon,geoFence.lat,geoFence.lon) <= (geoFence.r||60)) { beep(640,30); speak("Masuk zona"); }
       if (finishP2P && running) {
         const dP2P = haversine(lat,lon,finishP2P[0],finishP2P[1]);
-        if (dP2P <= 18) { $("p2pCrossVal").textContent = `CUT ${dP2P.toFixed(1)}m @ ${((now-startMs)/1000).toFixed(2)}s`; finishRun(); }
+        if (dP2P <= 18) { setTxt("p2pCrossVal", `CUT ${dP2P.toFixed(1)}m @ ${((now-startMs)/1000).toFixed(2)}s`); finishRun(); }
       }
       if (map && !forceOffline) {
         if (heatOn && prev) {
@@ -478,7 +491,7 @@
   function resetRun() {
     running=false; finished=false; pausedAuto=false; dist=0; prevDist=0; prevV=0; prevAccMs2=0; vmax=0; peakG=0; maxJerk=0; brakeStartDist=null; brakeDist=null;
     t60=null; t100=null; t100At=null; t200=null; splitRes={}; trace=[]; elevTrace=[]; headingPrev=null; headingDriftDeg=0;
-    $("speedVal").textContent="0.0"; $("vmaxVal").textContent="0.0 km/h"; $("distVal").textContent="0.0 m"; $("jerkVal").textContent="0.0 • --m"; $("accelSummary").textContent="-- / -- / --"; $("p2pCrossVal").textContent="--";
+    setTxt("speedVal","0.0"); setTxt("vmaxVal","0.0 km/h"); setTxt("distVal","0.0 m"); setTxt("jerkVal","0.0 • --m"); setTxt("accelSummary","-- / -- / --"); setTxt("p2pCrossVal","--");
     $("gaugeArc").style.strokeDashoffset="235"; renderTargets(); drawCharts();
   }
 
@@ -506,10 +519,7 @@
 
   function processSample(rawKmh, nowMs, epochMs, acc, lat, lon, alt, hdg, isSim) {
     if (!isSim && epochMs && lastGpsEpoch && epochMs===lastGpsEpoch) return;
-    if (!isSim && epochMs) {
-      $("clockDriftVal").textContent = `${Date.now() - epochMs} ms`;
-      lastGpsEpoch = epochMs;
-    }
+    if (!isSim && epochMs) { setTxt("clockDriftVal", `${Date.now() - epochMs} ms`); lastGpsEpoch = epochMs; }
     if (!isSim && lastSampleMs && nowMs - lastSampleMs > 5000 && armed) { sensorDrops++; beep(340,60); }
     lastSampleMs = nowMs;
     sampleTimes.push(nowMs); sampleTimes = sampleTimes.filter(t=>nowMs-t<=4000);
@@ -519,14 +529,16 @@
     rawSamples.unshift({ t:new Date().toLocaleTimeString(), v:(rawKmh||0).toFixed(1), acc:emaAcc?emaAcc.toFixed(1):"--", flag:multipath?"MP":"OK", coord:(lat&&lon)?fmtCoord(lat,lon):"--" });
     rawSamples = rawSamples.slice(0, 10);
     if (!$("viewSpeed").classList.contains("hidden")) {
-      $("gpsRateVal").textContent = `${gpsHz.toFixed(1)} Hz • ${epochMs?((Date.now()-epochMs)/1000).toFixed(1):"--"}s`;
+      setTxt("gpsRateVal", `${gpsHz.toFixed(1)} Hz • ${epochMs?((Date.now()-epochMs)/1000).toFixed(1):"--"}s`);
       $("rawSampleBody").innerHTML = rawSamples.map(r=>`<tr><td>${r.t}</td><td>${r.v}</td><td>${r.acc}</td><td>${r.flag}</td><td>${r.coord}</td></tr>`).join("");
     }
     const v = Math.max(0, rawKmh||0);
     if (!isSim && Number.isFinite(lat) && Number.isFinite(lon) && mapWatchId===null) mapCtrl.update(lat,lon,v,hdg);
-    $("speedVal").textContent = v.toFixed(1); $("speedOnlyVal").innerHTML = `${v.toFixed(1)} <span class="unit">KM/H</span>`;
+    setTxt("speedVal", v.toFixed(1));
+    const so = $("speedOnlyVal"); if (so) so.innerHTML = `${v.toFixed(1)} <span class="unit">KM/H</span>`;
     $("gaugeArc").style.strokeDashoffset = String(235*(1-Math.min(1,v/240)));
-    if (v>vmax) { vmax=v; $("vmaxVal").textContent=vmax.toFixed(1)+" km/h"; $("speedOnlyMax").textContent=vmax.toFixed(1)+" km/h"; }
+    if (v>vmax) { vmax=v; setTxt("vmaxVal", vmax.toFixed(1)+" km/h"); setTxt("speedOnlyMax", vmax.toFixed(1)+" km/h"); }
+    if (emaAcc !== null) setTxt("accVal", `${emaAcc.toFixed(1)}m • ${gpsHz.toFixed(1)}Hz`);
     if (bc) bc.postMessage({ v, vmax, dist, t60, t100 });
     if (!armed || finished) return;
     const trig = launchMode==="rolling60"?60:launchMode==="rolling100"?100:0.5;
@@ -547,21 +559,21 @@
     prevAccMs2 = accMs2;
     const veh = vehicles[activeVehIdx]||vehicles[0];
     const hpEst = Math.max(0, (veh.mass||195)*Math.max(0,accMs2)*(v/3.6)/745.7);
-    $("powerEstVal").textContent = `${hpEst.toFixed(1)} HP (est)`;
+    setTxt("powerEstVal", `${hpEst.toFixed(1)} HP (est)`);
     if (splitRes[finishTarget().key] && brakeStartDist===null && v>15) brakeStartDist = eff;
     if (brakeStartDist!==null && v<2 && brakeDist===null) brakeDist = eff - brakeStartDist;
-    $("jerkVal").textContent = `${jerk.toFixed(1)} • ${brakeDist!==null?brakeDist.toFixed(0)+"m":"--m"}`;
+    setTxt("jerkVal", `${jerk.toFixed(1)} • ${brakeDist!==null?brakeDist.toFixed(0)+"m":"--m"}`);
     if (Number.isFinite(hdg) && headingPrev!==null) { let d=Math.abs(hdg-headingPrev)%360; if(d>180)d=360-d; headingDriftDeg+=d; }
     if (Number.isFinite(hdg)) headingPrev=hdg;
     const slopePct = (startAlt!==null&&lastAlt!==null&&eff>5)?((lastAlt-startAlt)/eff)*100:0;
-    $("slopeVal").textContent = `${((lastAlt||0)-(startAlt||0)).toFixed(1)} m (${slopePct.toFixed(1)}%) • ${Math.abs(slopePct)<=3&&headingDriftDeg<=35?"VALID":"FLAG"}`;
+    setTxt("slopeVal", `${((lastAlt||0)-(startAlt||0)).toFixed(1)} m (${slopePct.toFixed(1)}%) • ${Math.abs(slopePct)<=3&&headingDriftDeg<=35?"VALID":"FLAG"}`);
     if (t60===null && prevV<60 && v>=60) { t60=tPrev+((60-prevV)/Math.max(0.001,v-prevV))*(tCurr-tPrev); speak("60"); }
     if (t100===null && prevV<100 && v>=100) { t100=tPrev+((100-prevV)/Math.max(0.001,v-prevV))*(tCurr-tPrev); t100At=t100; speak("100"); }
     if (t100At!==null && t200===null && prevV<200 && v>=200) t200=Math.max(0,tCurr-t100At);
-    $("accelSummary").textContent = `${t60?t60.toFixed(2):"--"} / ${t100?t100.toFixed(2):"--"} / ${t200?t200.toFixed(2):"--"} s`;
+    setTxt("accelSummary", `${t60?t60.toFixed(2):"--"} / ${t100?t100.toFixed(2):"--"} / ${t200?t200.toFixed(2):"--"} s`);
     activeTargets().forEach(d=>{
       if(!splitRes[d.key] && prevDist<d.m && eff>=d.m){
-        splitRes[d.key]={t:tCurr,v}; $(`t_${d.key}`).textContent=`${tCurr.toFixed(2)} s`; $(`v_${d.key}`).textContent=`Trap: ${v.toFixed(1)}`;
+        splitRes[d.key]={t:tCurr,v}; setTxt(`t_${d.key}`,`${tCurr.toFixed(2)} s`); setTxt(`v_${d.key}`,`Trap: ${v.toFixed(1)}`);
         beep(d.key===finishTarget().key?1240:680, 45); speak(d.short);
       }
     });
@@ -569,7 +581,7 @@
     if(trace.length>420){trace.shift();elevTrace.shift();}
     $("replaySlider").max = String(Math.max(0,trace.length-1));
     if (!isSim && nowMs - (processSample._ds||0) > 2500) { processSample._ds=nowMs; writeJ("rbx3_draft",{ts:Date.now(),dist:eff,vmax,peakG,t60,t100,t200,splitRes,trace:trace.slice(-120)}); }
-    $("distVal").textContent = eff.toFixed(1)+" m";
+    setTxt("distVal", eff.toFixed(1)+" m");
     drawCharts(); prevV=v; prevDist=eff;
     if (splitRes[finishTarget().key] && (isSim||v<10)) { stopDragOnly(); finishRun(); }
   }
@@ -599,29 +611,29 @@
   $("btnUndoDelete").onclick=()=>{if(!lastDeletedRun)return;runs.splice(lastDeletedRun.idx,0,lastDeletedRun.item);lastDeletedRun=null;writeJ("rbx3_runs",runs);$("undoBanner").classList.add("hidden");renderHistory();updateHome();};
 
   function renderDeltaSelectors(){const opts=runs.map((r,i)=>`<option value="${i}">#${runs.length-i} (${r.vmax} km/h)</option>`).join("");$("deltaRunA").innerHTML=opts;$("deltaRunB").innerHTML=opts;}
-  $("btnCalcDelta").onclick=()=>{const a=runs[+$("deltaRunA").value],b=runs[+$("deltaRunB").value];if(!a||!b)return;$("deltaOut").textContent=`Δ V-Max: ${(parseFloat(a.vmax)-parseFloat(b.vmax)).toFixed(1)} km/h | A: ${a.summary} vs B: ${b.summary}`;};
+  $("btnCalcDelta").onclick=()=>{const a=runs[+$("deltaRunA").value],b=runs[+$("deltaRunB").value];if(!a||!b)return;setTxt("deltaOut",`Δ V-Max: ${(parseFloat(a.vmax)-parseFloat(b.vmax)).toFixed(1)} km/h | A: ${a.summary} vs B: ${b.summary}`);};
 
   function renderVehicles(){$("vehicleList").innerHTML=vehicles.map((v,i)=>`<div class="row-between"><span><strong>${v.name}</strong> (${v.mass}kg • ${v.weather||"-"})</span><button onclick="activeVehIdx=${i};updateHome();toast('Unit aktif');">Pakai</button></div>`).join("");}
   $("btnSaveVehicle").onclick=()=>{if(checkLocked())return;const name=($("vehNameInput").value||"").trim();if(!name)return;vehicles.push({name,mass:parseFloat($("vehMassInput").value)||195,weather:($("weatherNoteInput").value||"").trim()});writeJ("rbx3_veh",vehicles);renderVehicles();logAudit("Tambah unit "+name);};
 
   function renderAnalytics(){
     const bestSplits={}; runs.forEach(r=>{if(r.splits)Object.entries(r.splits).forEach(([k,v])=>{if(!bestSplits[k]||v.t<bestSplits[k].t)bestSplits[k]=v.t;});});
-    $("compositeBestVal").textContent=Object.keys(bestSplits).length?Object.entries(bestSplits).map(([k,t])=>`${k}:${t.toFixed(2)}s`).join(" | "):"--";
+    setTxt("compositeBestVal",Object.keys(bestSplits).length?Object.entries(bestSplits).map(([k,t])=>`${k}:${t.toFixed(2)}s`).join(" | "):"--");
     let best100 = Infinity;
     runs.forEach(r=>{if(Array.isArray(r.trace))for(let i=0;i<r.trace.length;i++)for(let j=i+1;j<r.trace.length;j++)if(r.trace[j].d-r.trace[i].d>=100){const dt=(r.trace[j].t||0)-(r.trace[i].t||0);if(dt>0&&dt<best100)best100=dt;}});
-    $("rollingBestVal").textContent = Number.isFinite(best100) ? best100.toFixed(2)+" s" : "--";
+    setTxt("rollingBestVal", Number.isFinite(best100) ? best100.toFixed(2)+" s" : "--");
     const vs=runs.map(r=>parseFloat(r.vmax)).filter(Number.isFinite);
-    $("spreadVal").textContent=vs.length>1?`${(Math.max(...vs)-Math.min(...vs)).toFixed(1)} km/h spread`:"--";
-    $("storageMeterVal").textContent = `${(JSON.stringify(localStorage).length/1024).toFixed(1)} KB`;
-    $("sensorHealthVal").textContent = `${sensorDrops} drops`;
+    setTxt("spreadVal",vs.length>1?`${(Math.max(...vs)-Math.min(...vs)).toFixed(1)} km/h spread`:"--");
+    setTxt("storageMeterVal", `${(JSON.stringify(localStorage).length/1024).toFixed(1)} KB`);
+    setTxt("sensorHealthVal", `${sensorDrops} drops`);
     $("auditLogBox").innerHTML = auditLog.map(x=>`<div>${x}</div>`).join("");
   }
 
   function updateHome(){
-    $("homeVehicle").textContent=(vehicles[activeVehIdx]||vehicles[0]).name;
-    $("homeRunCount").textContent=runs.length+" Run";
+    setTxt("homeVehicle",(vehicles[activeVehIdx]||vehicles[0]).name);
+    setTxt("homeRunCount",runs.length+" Run");
     const best=runs.length?Math.max(...runs.map(r=>parseFloat(r.vmax)||0)):0;
-    $("homeBestVmax").textContent=best.toFixed(1)+" km/h";
+    setTxt("homeBestVmax",best.toFixed(1)+" km/h");
   }
 
   function launchGps(){
@@ -632,38 +644,38 @@
     if(!navigator.geolocation)return alert("GPS tidak tersedia");
     stopDragOnly(); resetRun();
     const cd = parseInt($("countdownSelect").value,10)||0;
-    if(cd>0){let rem=cd;$("stateText").textContent=`CD ${rem}s`;beep(600);cdTimer=setInterval(()=>{rem--;if(rem>0){$("stateText").textContent=`CD ${rem}s`;beep(600);}else{clearInterval(cdTimer);cdTimer=null;$("stateText").textContent="ARMED";launchGps();}},1000);}
+    if(cd>0){let rem=cd;setTxt("stateText",`CD ${rem}s`);beep(600);cdTimer=setInterval(()=>{rem--;if(rem>0){setTxt("stateText",`CD ${rem}s`);beep(600);}else{clearInterval(cdTimer);cdTimer=null;setTxt("stateText","ARMED");launchGps();}},1000);}
     else launchGps();
   };
   $("btnCalGps").onclick=()=>{
     if(!navigator.geolocation)return;
     const accs=[];let n=0;
-    const step=()=>navigator.geolocation.getCurrentPosition(p=>{accs.push(p.coords.accuracy||0);n++;if(n<5)setTimeout(step,350);else{const avg=accs.reduce((a,b)=>a+b,0)/accs.length;emaAcc=avg;$("gpsCalVal").textContent=`OK ±${avg.toFixed(1)}m`;toast("Kalibrasi GPS selesai");}},null,{enableHighAccuracy:true,maximumAge:0});
+    const step=()=>navigator.geolocation.getCurrentPosition(p=>{accs.push(p.coords.accuracy||0);n++;if(n<5)setTimeout(step,350);else{const avg=accs.reduce((a,b)=>a+b,0)/accs.length;emaAcc=avg;setTxt("gpsCalVal",`OK ±${avg.toFixed(1)}m`);toast("Kalibrasi GPS selesai");}},null,{enableHighAccuracy:true,maximumAge:0});
     step();
   };
   $("btnRestartRun").onclick=()=>{stopDragOnly();resetRun();armed=true;reqWake();$("statusDot").classList.add("armed");};
   $("btnStopRun").onclick=()=>{if(running&&dist>30)finishRun();stopDragOnly();};
   $("btnResetRun").onclick=()=>{if(touchGuardOn)return toast("Guard aktif");stopDragOnly();resetRun();};
   $("btnSim").onclick=()=>{stopDragOnly();resetRun();armed=true;simRunning=true;let v=0,e=Date.now();simTimer=setInterval(()=>{v+=3.6;e+=80;processSample(v,performance.now(),e,1,null,null,null,90,true);},80);};
-  $("btnGhostToggle").onclick=()=>{ghostOn=!ghostOn;$("btnGhostToggle").textContent=ghostOn?"Ghost: ON":"Ghost: OFF";drawCharts();};
-  $("btnValidFilter").onclick=()=>{onlyValidRuns=!onlyValidRuns;$("btnValidFilter").textContent=onlyValidRuns?"Filter: VALID":"Filter: ALL";renderHistory();};
-  $("btnCopySummary").onclick=async()=>{const r=runs[0];const t=r?`RaceBox v1.9.1 | ${r.veh} | ${r.summary} | V-Max:${r.vmax}`:`Dist:${dist.toFixed(1)}m`;try{await navigator.clipboard.writeText(t);toast("Disalin");}catch{}};
+  $("btnGhostToggle").onclick=()=>{ghostOn=!ghostOn;setTxt("btnGhostToggle",ghostOn?"Ghost: ON":"Ghost: OFF");drawCharts();};
+  $("btnValidFilter").onclick=()=>{onlyValidRuns=!onlyValidRuns;setTxt("btnValidFilter",onlyValidRuns?"Filter: VALID":"Filter: ALL");renderHistory();};
+  $("btnCopySummary").onclick=async()=>{const r=runs[0];const t=r?`RaceBox v1.9.2 | ${r.veh} | ${r.summary} | V-Max:${r.vmax}`:`Dist:${dist.toFixed(1)}m`;try{await navigator.clipboard.writeText(t);toast("Disalin");}catch{}};
   $("btnCopyQrCode").onclick=async()=>{const r=runs[0];const code=btoa(unescape(encodeURIComponent(JSON.stringify({v:r?.vmax||0,t:r?.summary||""})))).slice(0,80);try{await navigator.clipboard.writeText("RBX1:"+code);toast("Kode ringkas disalin");}catch{}};
-  $("btnShareNative").onclick=()=>{const r=runs[0];const t=r?`RaceBox v1.9.1 | ${r.summary} | V-Max:${r.vmax} km/h`:`V-Max ${vmax.toFixed(1)} km/h`;if(navigator.share)navigator.share({text:t}).catch(()=>{});else toast("Share tidak tersedia");};
+  $("btnShareNative").onclick=()=>{const r=runs[0];const t=r?`RaceBox v1.9.2 | ${r.summary} | V-Max:${r.vmax} km/h`:`V-Max ${vmax.toFixed(1)} km/h`;if(navigator.share)navigator.share({text:t}).catch(()=>{});else toast("Share tidak tersedia");};
   $("btnExportDrag").onclick=()=>dl("drag_runs.csv",[["Run","Unit","0-60","0-100","Summary","V-Max","PeakG","Valid"]].concat(runs.map((r,i)=>[runs.length-i,r.veh,r.t60,r.t100,r.summary,r.vmax,r.peakG,r.valid])).map(r=>r.map(csvE).join(",")).join("\n"),"text/csv");
   $("btnExportTraceCsv").onclick=()=>dl("trace.csv",[["dist_m","speed_kmh","time_s"]].concat(trace.map(p=>[p.d.toFixed(2),p.v.toFixed(2),(p.t||0).toFixed(2)])).map(r=>r.join(",")).join("\n"),"text/csv");
-  $("btnInterpCalc").onclick=()=>{const d=parseFloat($("interpDistInput").value);if(!Number.isFinite(d)||trace.length<2)return;const hit=trace.find(p=>p.d>=d)||trace.slice(-1)[0];$("interpOut").textContent=`${(hit.t||0).toFixed(2)}s @ ${hit.v.toFixed(1)} km/h`;};
+  $("btnInterpCalc").onclick=()=>{const d=parseFloat($("interpDistInput").value);if(!Number.isFinite(d)||trace.length<2)return;const hit=trace.find(p=>p.d>=d)||trace.slice(-1)[0];setTxt("interpOut",`${(hit.t||0).toFixed(2)}s @ ${hit.v.toFixed(1)} km/h`);};
   $("btnAddDist").onclick=()=>{if(checkLocked())return;const m=parseFloat($("customDistInput").value);if(!Number.isFinite(m)||m<10)return;const key="c_"+Math.round(m);customTargets=customTargets.filter(x=>x.key!==key).concat({key,short:($("customLabelInput").value||Math.round(m)+"m"),label:Math.round(m)+" m",m});if(!selectedKeys.includes(key))selectedKeys.push(key);writeJ("rbx3_ct",customTargets);writeJ("rbx3_t",selectedKeys);renderTargets();};
   $("btnRemoveCustom").onclick=()=>{if(checkLocked()||touchGuardOn)return;customTargets=[];selectedKeys=selectedKeys.filter(k=>!k.startsWith("c_"));if(!selectedKeys.length)selectedKeys=["201m","402m"];writeJ("rbx3_ct",[]);writeJ("rbx3_t",selectedKeys);renderTargets();};
 
-  $("btnMapTrack").onclick=()=>{if(!navigator.geolocation)return;if(mapWatchId!==null){navigator.geolocation.clearWatch(mapWatchId);mapWatchId=null;$("btnMapTrack").textContent="Mulai Track GPS";return;}mapCtrl.init();reqWake();$("btnMapTrack").textContent="Stop Track GPS";mapWatchId=navigator.geolocation.watchPosition(p=>mapCtrl.update(p.coords.latitude,p.coords.longitude,(p.coords.speed||0)*3.6,p.coords.heading),null,{enableHighAccuracy:true,maximumAge:0});};
-  $("btnMapStartMode").onclick=()=>{startMode=startMode==="auto"?"manual":"auto";$("btnMapStartMode").textContent="Start: "+startMode.toUpperCase();logAudit("Start mode "+startMode);};
+  $("btnMapTrack").onclick=()=>{if(!navigator.geolocation)return;if(mapWatchId!==null){navigator.geolocation.clearWatch(mapWatchId);mapWatchId=null;setTxt("btnMapTrack","Mulai Track GPS");return;}mapCtrl.init();reqWake();setTxt("btnMapTrack","Stop Track GPS");mapWatchId=navigator.geolocation.watchPosition(p=>mapCtrl.update(p.coords.latitude,p.coords.longitude,(p.coords.speed||0)*3.6,p.coords.heading),null,{enableHighAccuracy:true,maximumAge:0});};
+  $("btnMapStartMode").onclick=()=>{startMode=startMode==="auto"?"manual":"auto";setTxt("btnMapStartMode","Start: "+startMode.toUpperCase());logAudit("Start mode "+startMode);};
   $("btnMapSetStart").onclick=()=>{const c=mapCoords.slice(-1)[0];if(c){startMode="manual";startLat=c[0];startLon=c[1];mapCtrl.redrawMarkers();toast("Start diset");}};
   $("btnMapSetFinishP2P").onclick=()=>{const c=mapCoords.slice(-1)[0];if(c){finishP2P=c;mapCtrl.redrawMarkers();toast("Finish P2P diset");}};
   $("btnMapGeoFence").onclick=()=>{const c=mapCoords.slice(-1)[0];if(c){geoFence={lat:c[0],lon:c[1],r:60};mapCtrl.redrawMarkers();toast("Geo-Fence 60m diset");}};
-  $("btnMapAutoPause").onclick=()=>{autoPauseOn=!autoPauseOn;$("btnMapAutoPause").textContent="Auto-Pause: "+(autoPauseOn?"ON":"OFF");};
-  $("btnMapHeat").onclick=()=>{heatOn=!heatOn;$("btnMapHeat").textContent="Heat: "+(heatOn?"ON":"OFF");if(!heatOn)mapCtrl.clearHeat();mapCtrl.drawRadar();};
-  $("btnMapGuideMode").onclick=()=>{guideMode=guideMode==="ring"?"bearing":"ring";$("btnMapGuideMode").textContent="Target: "+guideMode.toUpperCase();mapCtrl.redrawMarkers();};
+  $("btnMapAutoPause").onclick=()=>{autoPauseOn=!autoPauseOn;setTxt("btnMapAutoPause","Auto-Pause: "+(autoPauseOn?"ON":"OFF"));};
+  $("btnMapHeat").onclick=()=>{heatOn=!heatOn;setTxt("btnMapHeat","Heat: "+(heatOn?"ON":"OFF"));if(!heatOn)mapCtrl.clearHeat();mapCtrl.drawRadar();};
+  $("btnMapGuideMode").onclick=()=>{guideMode=guideMode==="ring"?"bearing":"ring";setTxt("btnMapGuideMode","Target: "+guideMode.toUpperCase());mapCtrl.redrawMarkers();};
   $("btnMapCenter").onclick=()=>{userPanUntil=0;const c=mapCoords.slice(-1)[0];if(map&&c)map.setView(c,17);};
   $("btnMapMode").onclick=()=>mapCtrl.setOff(!forceOffline);
   $("btnExportGpx").onclick=()=>dl("track.gpx",`<?xml version="1.0"?><gpx version="1.1"><trk><trkseg>${mapCoords.map(([a,b])=>`<trkpt lat="${a.toFixed(6)}" lon="${b.toFixed(6)}"/>`).join("")}</trkseg></trk></gpx>`,"application/gpx+xml");
@@ -673,47 +685,56 @@
   $("btnImportGpx").onclick=()=>$("gpxFileInput").click();
   $("gpxFileInput").onchange=async e=>{if(checkLocked())return;const f=e.target.files?.[0];if(!f)return;const doc=new DOMParser().parseFromString(await f.text(),"application/xml");mapCoords=[...doc.querySelectorAll("trkpt")].map(pt=>[parseFloat(pt.getAttribute("lat")),parseFloat(pt.getAttribute("lon"))]).filter(([a,b])=>Number.isFinite(a)&&Number.isFinite(b)).slice(0,2000);mapCtrl.init();mapCtrl.clearHeat();if(poly)poly.setLatLngs(mapCoords);mapCtrl.drawRadar();toast("GPX dimuat");e.target.value="";};
   $("btnMapClear").onclick=()=>{if(touchGuardOn)return toast("Guard aktif");mapCoords=[];mapSpeeds=[];pausedAuto=false;mapCtrl.clearHeat();if(poly)poly.setLatLngs([]);mapCtrl.drawRadar();};
-  $("replaySlider").oninput=e=>{const p=trace[+e.target.value];if(!p)return;$("replayReadout").textContent=`d=${p.d.toFixed(1)}m • v=${p.v.toFixed(1)} km/h • t=${(p.t||0).toFixed(2)}s`;};
+  $("replaySlider").oninput=e=>{const p=trace[+e.target.value];if(!p)return;setTxt("replayReadout",`d=${p.d.toFixed(1)}m • v=${p.v.toFixed(1)} km/h • t=${(p.t||0).toFixed(2)}s`);};
 
   let lapTimer=null,lapRunning=false,lapStart=0,sessStart=0,laps=[],sectors=[0,0,0],secIdx=0,outLap=false,bestSecs=[Infinity,Infinity,Infinity];
   const fmtL=ms=>`${String(Math.floor(ms/60000)).padStart(2,"0")}:${String(Math.floor((ms%60000)/1000)).padStart(2,"0")}.${String(Math.floor((ms%1000)/10)).padStart(2,"0")}`;
-  $("btnLapStart").onclick=()=>{if(lapRunning)return;lapRunning=true;reqWake();const n=performance.now();if(!sessStart)sessStart=n;lapStart=n;lapTimer=setInterval(()=>{const dt=performance.now()-lapStart;$("lapClock").textContent=fmtL(dt);const best=laps.filter(x=>!x.outLap).reduce((m,x)=>Math.min(m,x.l),Infinity);if(Number.isFinite(best)){const d=(dt-best)/1000;$("liveLapDelta").textContent=(d>=0?"+":"")+d.toFixed(2)+"s";}},30);};
-  $("btnSectorMark").onclick=()=>{if(!lapRunning)return;const dt=performance.now()-lapStart;sectors[secIdx]=dt;if(dt<bestSecs[secIdx])bestSecs[secIdx]=dt;secIdx=(secIdx+1)%3;$("sectorStatus").textContent=`S1:${sectors[0]?(sectors[0]/1000).toFixed(2):"--"} S2:${sectors[1]?(sectors[1]/1000).toFixed(2):"--"} S3:${sectors[2]?(sectors[2]/1000).toFixed(2):"--"}`;const opt=bestSecs.reduce((a,b)=>a+b,0);if(Number.isFinite(opt))$("optLapVal").textContent=fmtL(opt);};
+  $("btnLapStart").onclick=()=>{if(lapRunning)return;lapRunning=true;reqWake();const n=performance.now();if(!sessStart)sessStart=n;lapStart=n;lapTimer=setInterval(()=>{const dt=performance.now()-lapStart;setTxt("lapClock",fmtL(dt));const best=laps.filter(x=>!x.outLap).reduce((m,x)=>Math.min(m,x.l),Infinity);if(Number.isFinite(best)){const d=(dt-best)/1000;setTxt("liveLapDelta",(d>=0?"+":"")+d.toFixed(2)+"s");}},30);};
+  $("btnSectorMark").onclick=()=>{if(!lapRunning)return;const dt=performance.now()-lapStart;sectors[secIdx]=dt;if(dt<bestSecs[secIdx])bestSecs[secIdx]=dt;secIdx=(secIdx+1)%3;setTxt("sectorStatus",`S1:${sectors[0]?(sectors[0]/1000).toFixed(2):"--"} S2:${sectors[1]?(sectors[1]/1000).toFixed(2):"--"} S3:${sectors[2]?(sectors[2]/1000).toFixed(2):"--"}`);const opt=bestSecs.reduce((a,b)=>a+b,0);if(Number.isFinite(opt))setTxt("optLapVal",fmtL(opt));};
   $("btnOutLap").onclick=()=>{outLap=!outLap;toast(outLap?"Out-Lap Flag ON":"Out-Lap Flag OFF");};
-  $("btnLapMark").onclick=()=>{if(!lapRunning)return;const n=performance.now(),l=n-lapStart,t=n-sessStart;lapStart=n;secIdx=0;laps.push({l,t,outLap});outLap=false;const valid=laps.filter(x=>!x.outLap);const best=valid.length?Math.min(...valid.map(x=>x.l)):l;$("bestLapVal").textContent=fmtL(best);$("lapBody").innerHTML=laps.slice().reverse().map((x,i)=>`<tr><td>${laps.length-i}${x.outLap?" (OUT)":""}</td><td>${fmtL(x.l)}</td><td>${x.l===best?"BEST":"+"+((x.l-best)/1000).toFixed(2)+"s"}</td><td>${fmtL(x.t)}</td></tr>`).join("");};
+  $("btnLapMark").onclick=()=>{if(!lapRunning)return;const n=performance.now(),l=n-lapStart,t=n-sessStart;lapStart=n;secIdx=0;laps.push({l,t,outLap});outLap=false;const valid=laps.filter(x=>!x.outLap);const best=valid.length?Math.min(...valid.map(x=>x.l)):l;setTxt("bestLapVal",fmtL(best));$("lapBody").innerHTML=laps.slice().reverse().map((x,i)=>`<tr><td>${laps.length-i}${x.outLap?" (OUT)":""}</td><td>${fmtL(x.l)}</td><td>${x.l===best?"BEST":"+"+((x.l-best)/1000).toFixed(2)+"s"}</td><td>${fmtL(x.t)}</td></tr>`).join("");};
   $("btnLapStop").onclick=()=>{clearInterval(lapTimer);lapRunning=false;relWake();};
-  $("btnLapReset").onclick=()=>{if(touchGuardOn)return toast("Guard aktif");clearInterval(lapTimer);lapRunning=false;laps=[];sessStart=0;$("lapClock").textContent="00:00.00";$("lapBody").innerHTML="";};
+  $("btnLapReset").onclick=()=>{if(touchGuardOn)return toast("Guard aktif");clearInterval(lapTimer);lapRunning=false;laps=[];sessStart=0;setTxt("lapClock","00:00.00");$("lapBody").innerHTML="";};
   $("btnExportLap").onclick=()=>dl("laps.csv",[["Lap","Time","Total","OutLap"]].concat(laps.map((x,i)=>[i+1,fmtL(x.l),fmtL(x.t),x.outLap])).map(r=>r.map(csvE).join(",")).join("\n"),"text/csv");
 
   $("btnGpsSpeed").onclick=()=>$("btnGps").click();
-  $("btnVoiceTts").onclick=()=>{ttsOn=!ttsOn;$("btnVoiceTts").textContent="TTS: "+(ttsOn?"ON":"OFF");};
-  $("btnStagingTree").onclick=()=>{const seq=["PRE-STAGE","STAGE","AMBER","GREEN!"];let i=0;$("stagingLight").textContent=seq[0];beep(600);const iv=setInterval(()=>{i++;if(i>=seq.length){clearInterval(iv);beep(1320,80);return;}$("stagingLight").textContent=seq[i];beep(i===3?1320:750);},700);};
-  $("btnCompass").onclick=async()=>{if(typeof DeviceOrientationEvent?.requestPermission==="function"&&(await DeviceOrientationEvent.requestPermission())!=="granted")return;window.addEventListener("deviceorientation",e=>{const h=e.webkitCompassHeading??(Number.isFinite(e.alpha)?(360-e.alpha)%360:null);if(Number.isFinite(h))$("headingVal").textContent=Math.round(h)+"°";},true);};
-  $("btnMotion").onclick=async()=>{if(typeof DeviceMotionEvent?.requestPermission==="function"&&(await DeviceMotionEvent.requestPermission())!=="granted")return;window.addEventListener("devicemotion",e=>{const a=e.accelerationIncludingGravity;if(!a)return;const g=Math.max(0,Math.hypot(a.x||0,a.y||0,a.z||0)/9.80665-1-imuBiasG);if(g>peakG)peakG=g;$("gforceVal").textContent=`${g.toFixed(2)} g / ${peakG.toFixed(2)} g (b:${imuBiasG.toFixed(2)})`;});};
+  $("btnVoiceTts").onclick=()=>{ttsOn=!ttsOn;setTxt("btnVoiceTts","TTS: "+(ttsOn?"ON":"OFF"));};
+  $("btnStagingTree").onclick=()=>{const seq=["PRE-STAGE","STAGE","AMBER","GREEN!"];let i=0;setTxt("stagingLight",seq[0]);beep(600);const iv=setInterval(()=>{i++;if(i>=seq.length){clearInterval(iv);beep(1320,80);return;}setTxt("stagingLight",seq[i]);beep(i===3?1320:750);},700);};
+  $("btnCompass").onclick=async()=>{if(typeof DeviceOrientationEvent?.requestPermission==="function"&&(await DeviceOrientationEvent.requestPermission())!=="granted")return;window.addEventListener("deviceorientation",e=>{const h=e.webkitCompassHeading??(Number.isFinite(e.alpha)?(360-e.alpha)%360:null);if(Number.isFinite(h))setTxt("headingVal",Math.round(h)+"°");},true);};
+  $("btnMotion").onclick=async()=>{if(typeof DeviceMotionEvent?.requestPermission==="function"&&(await DeviceMotionEvent.requestPermission())!=="granted")return;window.addEventListener("devicemotion",e=>{const a=e.accelerationIncludingGravity;if(!a)return;const g=Math.max(0,Math.hypot(a.x||0,a.y||0,a.z||0)/9.80665-1-imuBiasG);if(g>peakG)peakG=g;setTxt("gforceVal",`${g.toFixed(2)} g / ${peakG.toFixed(2)} g (b:${imuBiasG.toFixed(2)})`);});};
   $("btnCalImu").onclick=async()=>{if(typeof DeviceMotionEvent?.requestPermission==="function"&&(await DeviceMotionEvent.requestPermission())!=="granted")return;const s=[];const fn=e=>{const a=e.accelerationIncludingGravity;if(a)s.push(Math.abs(Math.hypot(a.x||0,a.y||0,a.z||0)/9.80665-1));};window.addEventListener("devicemotion",fn);setTimeout(()=>{window.removeEventListener("devicemotion",fn);imuBiasG=s.length?s.reduce((x,y)=>x+y,0)/s.length:0;toast("IMU bias "+imuBiasG.toFixed(2)+"g");},1000);};
-  $("btnDiag").onclick=()=>{$("diagSupportVal").textContent=`GPS:${!!navigator.geolocation} IMU:${"DeviceMotionEvent"in window} TTS:${"speechSynthesis"in window} WL:${"wakeLock"in navigator}`;};
+  $("btnDiag").onclick=()=>setTxt("diagSupportVal",`GPS:${!!navigator.geolocation} IMU:${"DeviceMotionEvent"in window} TTS:${"speechSynthesis"in window} WL:${"wakeLock"in navigator}`);
 
-  $("btnTouchGuard").onclick=()=>{touchGuardOn=!touchGuardOn;$("btnTouchGuard").textContent="Guard: "+(touchGuardOn?"ON":"OFF");$("btnTouchGuard").classList.toggle("active",touchGuardOn);};
+  $("btnHudLand").onclick=()=>{hudLandOn=!hudLandOn;document.body.classList.toggle("hud-landscape",hudLandOn);$("btnHudLand").classList.toggle("active",hudLandOn);try{map&&map.invalidateSize();}catch{}};
+  $("btnOriLock").onclick=async()=>{
+    try{
+      if(!oriLocked && screen.orientation?.lock){await screen.orientation.lock("landscape");oriLocked=true;$("btnOriLock").classList.add("active");toast("Landscape terkunci");}
+      else if(screen.orientation?.unlock){screen.orientation.unlock();oriLocked=false;$("btnOriLock").classList.remove("active");toast("Orientasi bebas");}
+      else toast("Gunakan Auto-Rotate HP");
+    }catch{toast("Ditolak OS — pakai HUD L");}
+  };
+  $("btnTouchGuard").onclick=()=>{touchGuardOn=!touchGuardOn;setTxt("btnTouchGuard","Guard: "+(touchGuardOn?"ON":"OFF"));$("btnTouchGuard").classList.toggle("active",touchGuardOn);};
   $("btnGlare").onclick=()=>{glareOn=!glareOn;document.body.classList.toggle("glare",glareOn);};
   $("btnPitTab").onclick=()=>window.open(location.href,"_blank");
   $("btnSetPin").onclick=()=>{const v=$("pinInput").value.trim();if(!pinCode){if(v.length<4)return toast("Minimal 4 digit");pinCode=v;localStorage.setItem("rbx3_pin",v);locked=false;$("pinInput").value="";toast("PIN aktif");}else if(v===pinCode){locked=false;$("pinInput").value="";toast("Unlocked");}else toast("PIN salah");};
-  $("minUnreadDistInput").onchange=e=>{minDist=parseFloat(e.target.value)||0;localStorage.setItem("rbx3_min_d",String(minDist));$("checkBadge").textContent=`CHK ${minDist}m: --`;logAudit("MinDist "+minDist);};
-  $("btnWake").onclick=()=>{wakeOn=!wakeOn;$("btnWake").textContent=wakeOn?"ON":"OFF";if(!wakeOn)relWake();};
-  $("btnRollout").onclick=()=>{rollout=!rollout;$("btnRollout").textContent=rollout?"ON":"OFF";};
-  $("btnAudio").onclick=()=>{audioOn=!audioOn;localStorage.setItem("rbx3_audio",audioOn?"1":"0");$("btnAudio").textContent=audioOn?"ON":"OFF";};
-  $("btnBottomBar").onclick=()=>{const on=$("bottomBar").classList.toggle("hidden");$("btnBottomBar").textContent="Bottom Bar: "+(on?"OFF":"ON");};
-  $("btnRedact").onclick=()=>{redactOn=!redactOn;$("btnRedact").textContent=redactOn?"ON":"OFF";};
+  $("minUnreadDistInput").onchange=e=>{minDist=parseFloat(e.target.value)||0;localStorage.setItem("rbx3_min_d",String(minDist));setTxt("checkBadge",`CHK ${minDist}m: --`);logAudit("MinDist "+minDist);};
+  $("btnWake").onclick=()=>{wakeOn=!wakeOn;setTxt("btnWake",wakeOn?"ON":"OFF");if(!wakeOn)relWake();};
+  $("btnRollout").onclick=()=>{rollout=!rollout;setTxt("btnRollout",rollout?"ON":"OFF");};
+  $("btnAudio").onclick=()=>{audioOn=!audioOn;localStorage.setItem("rbx3_audio",audioOn?"1":"0");setTxt("btnAudio",audioOn?"ON":"OFF");};
+  $("btnBottomBar").onclick=()=>{const on=$("bottomBar").classList.toggle("hidden");setTxt("btnBottomBar","Bottom Bar: "+(on?"OFF":"ON"));};
+  $("btnRedact").onclick=()=>{redactOn=!redactOn;setTxt("btnRedact",redactOn?"ON":"OFF");};
   $("btnArchiveRuns").onclick=()=>{if(checkLocked())return;const arch=readJ("rbx3_archive",[]);writeJ("rbx3_archive",arch.concat(runs).slice(-300));runs=[];writeJ("rbx3_runs",[]);renderHistory();updateHome();toast("Diarsipkan");};
-  $("btnExportJson").onclick=()=>{const payload={v:BUILD,runs,vehicles,customTargets,selectedKeys,bestGhost};const sum=checksum(JSON.stringify(payload));dl("racebox_v191_backup.json",JSON.stringify({checksum:sum,payload},null,2),"application/json");};
+  $("btnExportJson").onclick=()=>{const payload={v:BUILD,runs,vehicles,customTargets,selectedKeys,bestGhost};const sum=checksum(JSON.stringify(payload));dl("racebox_v192_backup.json",JSON.stringify({checksum:sum,payload},null,2),"application/json");};
   $("btnImportJson").onclick=()=>{if(!checkLocked())$("jsonFileInput").click();};
   $("jsonFileInput").onchange=async e=>{const f=e.target.files?.[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!d.payload||checksum(JSON.stringify(d.payload))!==d.checksum)return alert("Checksum gagal / JSON rusak");if(Array.isArray(d.payload.runs))runs=d.payload.runs.slice(0,100);if(Array.isArray(d.payload.vehicles)&&d.payload.vehicles.length)vehicles=d.payload.vehicles.slice(0,30);if(Array.isArray(d.payload.customTargets))customTargets=d.payload.customTargets.slice(0,30);if(Array.isArray(d.payload.selectedKeys)&&d.payload.selectedKeys.length)selectedKeys=d.payload.selectedKeys.slice(0,30);if(Array.isArray(d.payload.bestGhost))bestGhost=d.payload.bestGhost.slice(0,420);writeJ("rbx3_runs",runs);writeJ("rbx3_veh",vehicles);writeJ("rbx3_ct",customTargets);writeJ("rbx3_t",selectedKeys);writeJ("rbx3_ghost",bestGhost);renderTargets();renderHistory();updateHome();toast("Impor valid");}catch{alert("JSON tidak valid");}e.target.value="";};
   $("btnForceReload").onclick=async()=>{try{if("caches"in window){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)));}}catch{}const u=new URL(location.href);u.searchParams.set("v",String(Date.now()));location.replace(u.toString());};
   $("btnClearAll").onclick=()=>{if(checkLocked()||touchGuardOn)return;runs=[];localStorage.removeItem("rbx3_runs");renderHistory();updateHome();};
 
   document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&(armed||lapRunning))reqWake();});
+  window.addEventListener("orientationchange",()=>{setTimeout(()=>{try{map&&map.invalidateSize();}catch{}},180);});
   const draft=readJ("rbx3_draft",null);
-  if(draft && draft.dist>15 && Date.now()-draft.ts<86400000){$("draftBanner").classList.remove("hidden");$("draftInfo").textContent=`${draft.dist.toFixed(1)}m • V-Max ${draft.vmax.toFixed(1)} km/h`;}
-  $("btnRecoverDraft").onclick=()=>{const d=readJ("rbx3_draft",null);if(!d)return;openView("drag");resetRun();dist=d.dist||0;vmax=d.vmax||0;peakG=d.peakG||0;t60=d.t60;t100=d.t100;t200=d.t200;splitRes=d.splitRes||{};trace=d.trace||[];$("distVal").textContent=dist.toFixed(1)+" m";$("vmaxVal").textContent=vmax.toFixed(1)+" km/h";drawCharts();localStorage.removeItem("rbx3_draft");$("draftBanner").classList.add("hidden");};
+  if(draft && draft.dist>15 && Date.now()-draft.ts<86400000){$("draftBanner").classList.remove("hidden");setTxt("draftInfo",`${draft.dist.toFixed(1)}m • V-Max ${draft.vmax.toFixed(1)} km/h`);}
+  $("btnRecoverDraft").onclick=()=>{const d=readJ("rbx3_draft",null);if(!d)return;openView("drag");resetRun();dist=d.dist||0;vmax=d.vmax||0;peakG=d.peakG||0;t60=d.t60;t100=d.t100;t200=d.t200;splitRes=d.splitRes||{};trace=d.trace||[];setTxt("distVal",dist.toFixed(1)+" m");setTxt("vmaxVal",vmax.toFixed(1)+" km/h");drawCharts();localStorage.removeItem("rbx3_draft");$("draftBanner").classList.add("hidden");};
   $("btnDiscardDraft").onclick=()=>{localStorage.removeItem("rbx3_draft");$("draftBanner").classList.add("hidden");};
 
   renderTargets(); renderHistory(); renderDeltaSelectors(); updateHome();
