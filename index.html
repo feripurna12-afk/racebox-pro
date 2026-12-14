@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>RaceBox Pro Telemetry</title>
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="RaceBox Pro" />
+  <meta name="theme-color" content="#070a10" />
+  <style>
+    :root { --bg:#070a10; --panel:#0e1420; --panel-2:#141c2c; --line:#22304a; --text:#eef4ff; --muted:#8fa2c2; --accent:#00e5ff; --accent-2:#00ff9d; --bad:#ff4d6d; }
+    * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+    body { margin:0; padding:calc(14px + env(safe-area-inset-top)) 14px calc(24px + env(safe-area-inset-bottom)); background:radial-gradient(circle at top,#111c30 0%,var(--bg) 60%); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+    .wrap { max-width:960px; margin:0 auto; }
+    header { display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:14px 16px; }
+    .brand { display:flex; align-items:center; gap:10px; }
+    .dot { width:11px; height:11px; border-radius:50%; background:var(--accent-2); box-shadow:0 0 12px var(--accent-2); }
+    .brand h1 { margin:0; font-size:18px; }
+    .sub { font-size:12px; color:var(--muted); }
+    .controls { display:flex; flex-wrap:wrap; gap:8px; }
+    button,select { background:var(--panel-2); color:var(--text); border:1px solid var(--line); border-radius:10px; padding:9px 12px; font-size:13px; font-weight:600; cursor:pointer; }
+    button.primary { background:linear-gradient(135deg,#00b8d4,#00e5ff); color:#041018; border:none; }
+    button.active { border-color:var(--accent-2); color:var(--accent-2); }
+    .grid-top { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; margin-top:12px; }
+    .card { background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:14px 16px; }
+    .label { font-size:11px; text-transform:uppercase; letter-spacing:.8px; color:var(--muted); }
+    .speed-big { font-size:56px; font-weight:800; line-height:1.05; margin:6px 0; font-variant-numeric:tabular-nums; }
+    .unit { font-size:15px; color:var(--accent); font-weight:700; margin-left:4px; }
+    .status-pill { display:inline-flex; padding:5px 10px; border-radius:999px; font-size:12px; font-weight:700; background:rgba(0,255,157,.12); color:var(--accent-2); }
+    .status-pill.running { background:rgba(0,229,255,.16); color:var(--accent); }
+    .splits { display:grid; grid-template-columns:repeat(auto-fit,minmax(135px,1fr)); gap:10px; margin-top:12px; }
+    .split { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:12px; }
+    .split .dist { font-size:13px; font-weight:800; color:var(--accent); }
+    .split .time { font-size:22px; font-weight:800; margin-top:4px; font-variant-numeric:tabular-nums; }
+    .split .trap { font-size:12px; color:var(--muted); margin-top:2px; }
+    .row-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:12px; margin-top:12px; }
+    table { width:100%; border-collapse:collapse; font-size:12px; }
+    th,td { padding:8px 6px; border-bottom:1px solid var(--line); text-align:left; font-variant-numeric:tabular-nums; }
+    th { color:var(--muted); }
+    canvas { width:100%; height:190px; display:block; border-radius:10px; background:#090e17; }
+    .badge-ok { color:var(--accent-2); font-weight:700; }
+    .badge-bad { color:var(--bad); font-weight:700; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="dot"></div>
+        <div>
+          <h1>RaceBox Pro Telemetry</h1>
+          <div class="sub" id="stateText">SIAP / AUTO-START • Ultra-Sensitif</div>
+        </div>
+      </div>
+      <div class="controls">
+        <button class="primary" id="btnGps">Aktifkan GPS</button>
+        <button id="btnMotion">G-Sensor</button>
+        <select id="sensSelect">
+          <option value="ultra" selected>Ultra (0.3 km/h + G)</option>
+          <option value="high">Tinggi (0.7 km/h)</option>
+          <option value="normal">Normal (1.4 km/h)</option>
+        </select>
+        <button id="btnRollout" class="active">1-ft Rollout: ON</button>
+        <button id="btnSim">Simulasi Run</button>
+        <button id="btnCsv">Ekspor CSV</button>
+      </div>
+    </header>
+    <div class="grid-top">
+      <div class="card">
+        <div class="label">Kecepatan Real-Time</div>
+        <div class="speed-big"><span id="speedVal">0.0</span><span class="unit">km/h</span></div>
+        <div class="sub">Max: <strong id="maxSpeed">0.0</strong> km/h • Jarak: <strong id="distVal">0.0</strong> m</div>
+      </div>
+      <div class="card">
+        <div class="label">Status & Validasi</div>
+        <div style="margin:8px 0;"><span class="status-pill" id="runPill">AUTO-ARM</span></div>
+        <div class="sub">Slope: <strong id="slopeVal">0.00%</strong> (<span id="slopeBadge" class="badge-ok">VALID</span>)</div>
+        <div class="sub">Akurasi GPS: <strong id="accVal">-</strong> m • G-Force: <strong id="gVal">0.00</strong> g</div>
+      </div>
+      <div class="card">
+        <div class="label">Akselerasi Kecepatan</div>
+        <div class="sub" style="margin-top:8px;">0–60 km/h: <strong id="t0_60">--.-- s</strong></div>
+        <div class="sub">0–100 km/h: <strong id="t0_100">--.-- s</strong></div>
+        <div class="sub">100–200 km/h: <strong id="t100_200">--.-- s</strong></div>
+      </div>
+    </div>
+    <div class="splits" id="distanceSplits"></div>
+    <div class="row-2">
+      <div class="card">
+        <div class="label" style="margin-bottom:8px;">Grafik Kecepatan (km/h) vs Jarak</div>
+        <canvas id="chart" width="600" height="190"></canvas>
+      </div>
+      <div class="card">
+        <div class="label" style="margin-bottom:8px;">Riwayat Run (Auto-Save)</div>
+        <div style="overflow:auto;max-height:210px;">
+          <table><thead><tr><th>#</th><th>0-100</th><th>201m</th><th>402m</th><th>V-Max</th><th>Slope</th></tr></thead><tbody id="historyBody"></tbody></table>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const DIST_TARGETS=[{key:"60ft",label:"60 ft",meters:18.288},{key:"100m",label:"100 m",meters:100},{key:"201m",label:"201 m (1/8)",meters:201.168},{key:"402m",label:"402 m (1/4)",meters:402.336},{key:"500m",label:"500 m",meters:500},{key:"1000m",label:"1000 m",meters:1000}];
+    const $=id=>document.getElementById(id);
+    DIST_TARGETS.forEach(d=>{const el=document.createElement("div");el.className="split";el.innerHTML=`<div class="dist">${d.label}</div><div class="time" id="t_${d.key}">--.-- s</div><div class="trap" id="v_${d.key}">Trap: --.- km/h</div>`;$("distanceSplits").appendChild(el);});
+    let rollout=true,running=false,watchId=null,simTimer=null,startTime=0,lastPos=null,lastTime=0,distance=0,maxSpeed=0,startAlt=null,lastAlt=null,stopTimer=null,recordedDist={},speedMarks={},trace=[],history=JSON.parse(localStorage.getItem("racebox_runs_v1")||"[]");
+    const haversine=(a,b,c,d)=>{const R=6371000,r=x=>x*Math.PI/180,x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 2*R*Math.atan2(Math.sqrt(x),Math.sqrt(1-x));};
+    function resetRun(t){running=true;startTime=t;distance=0;maxSpeed=0;recordedDist={};speedMarks={s60:null,s100:null,s200Start:null,s100_200:null};trace=[];startAlt=lastAlt;DIST_TARGETS.forEach(d=>{$("t_"+d.key).textContent="--.-- s";$("v_"+d.key).textContent="Trap: --.- km/h";});$("t0_60").textContent=$("t0_100").textContent=$("t100_200").textContent="--.-- s";$("runPill").textContent="RECORDING";$("runPill").classList.add("running");$("stateText").textContent="SEDANG MEREKAM";}
+    function finishRun(){if(!running)return;running=false;$("runPill").textContent="AUTO-ARM";$("runPill").classList.remove("running");$("stateText").textContent="SIAP / AUTO-START";const slope=(startAlt!==null&&lastAlt!==null&&distance>20)?((lastAlt-startAlt)/distance)*100:0;if(distance>15){history.unshift({id:history.length+1,t0_100:speedMarks.s100?speedMarks.s100.toFixed(2)+"s":"-",d201:recordedDist["201m"]?recordedDist["201m"].t.toFixed(2)+"s":"-",d402:recordedDist["402m"]?recordedDist["402m"].t.toFixed(2)+"s":"-",vmax:maxSpeed.toFixed(1),slope:slope.toFixed(2)+"%",valid:slope>=-1});history=history.slice(0,25);localStorage.setItem("racebox_runs_v1",JSON.stringify(history));renderHistory();}}
+    function processSample(v,dm,now,acc,alt){if(alt!==null&&!isNaN(alt))lastAlt=alt;if(acc!==null&&!isNaN(acc))$("accVal").textContent=acc.toFixed(1);const m=$("sensSelect").value,ts=m==="ultra"?0.3:m==="high"?0.7:1.4,td=m==="ultra"?0.15:0.4;if(!running&&(v>=ts||dm>=td))resetRun(now);if(running){distance+=dm;if(v>maxSpeed)maxSpeed=v;const e=(now-startTime)/1000;if(!speedMarks.s60&&v>=60){speedMarks.s60=e;$("t0_60").textContent=e.toFixed(2)+" s";}if(!speedMarks.s100&&v>=100){speedMarks.s100=e;speedMarks.s200Start=e;$("t0_100").textContent=e.toFixed(2)+" s";}if(speedMarks.s200Start&&!speedMarks.s100_200&&v>=200){speedMarks.s100_200=e-speedMarks.s200Start;$("t100_200").textContent=speedMarks.s100_200.toFixed(2)+" s";}const off=rollout?0.3048:0;DIST_TARGETS.forEach(d=>{if(!recordedDist[d.key]&&distance>=d.meters+off){recordedDist[d.key]={t:e,v};$("t_"+d.key).textContent=e.toFixed(2)+" s";$("v_"+d.key).textContent="Trap: "+v.toFixed(1)+" km/h";}});trace.push({d:distance,v});drawChart();if(v<0.8){if(!stopTimer)stopTimer=setTimeout(finishRun,2200);}else{clearTimeout(stopTimer);stopTimer=null;}if(distance>=1005)finishRun();}const slope=(startAlt!==null&&lastAlt!==null&&distance>20)?((lastAlt-startAlt)/distance)*100:0,valid=slope>=-1;$("slopeVal").textContent=slope.toFixed(2)+"%";$("slopeBadge").textContent=valid?"VALID":"INVALID";$("slopeBadge").className=valid?"badge-ok":"badge-bad";$("speedVal").textContent=v.toFixed(1);$("maxSpeed").textContent=maxSpeed.toFixed(1);$("distVal").textContent=distance.toFixed(1);}
+    function drawChart(){const c=$("chart"),ctx=c.getContext("2d");ctx.clearRect(0,0,c.width,c.height);if(trace.length<2)return;const maxD=Math.max(50,trace[trace.length-1].d),maxV=Math.max(80,...trace.map(p=>p.v));ctx.strokeStyle="#00e5ff";ctx.lineWidth=2.5;ctx.beginPath();trace.forEach((p,i)=>{const x=(p.d/maxD)*(c.width-24)+12,y=c.height-16-(p.v/maxV)*(c.height-34);i?ctx.lineTo(x,y):ctx.moveTo(x,y);});ctx.stroke();}
+    function renderHistory(){$("historyBody").innerHTML=history.map(r=>`<tr><td>#${r.id}</td><td>${r.t0_100}</td><td>${r.d201}</td><td>${r.d402}</td><td>${r.vmax}</td><td class="${r.valid?'badge-ok':'badge-bad'}">${r.slope}</td></tr>`).join("");}
+    $("btnGps").onclick=()=>{if(!navigator.geolocation||watchId!==null)return;watchId=navigator.geolocation.watchPosition(p=>{const now=performance.now(),{latitude:la,longitude:lo,speed:s,accuracy:ac,altitude:al}=p.coords,dm=lastPos?haversine(lastPos.lat,lastPos.lon,la,lo):0;lastPos={lat:la,lon:lo};const v=(s!==null&&s>=0)?s*3.6:(lastTime?(dm/Math.max(.05,(now-lastTime)/1000))*3.6:0);lastTime=now;processSample(v,dm,now,ac,al);},e=>alert("GPS: "+e.message),{enableHighAccuracy:true,maximumAge:0,timeout:10000});$("btnGps").textContent="GPS Aktif";$("btnGps").classList.add("active");};
+    $("btnMotion").onclick=async()=>{if(typeof DeviceMotionEvent!=="undefined"&&typeof DeviceMotionEvent.requestPermission==="function"){if(await DeviceMotionEvent.requestPermission()!=="granted")return alert("Izin G-Sensor ditolak.");}window.addEventListener("devicemotion",e=>{const a=e.acceleration||e.accelerationIncludingGravity;if(!a)return;const mag=Math.hypot(a.x||0,a.y||0,a.z||0),g=e.acceleration?mag/9.81:Math.abs(mag-9.81)/9.81;$("gVal").textContent=g.toFixed(2);if($("sensSelect").value==="ultra"&&!running&&g>0.22)resetRun(performance.now());});$("btnMotion").classList.add("active");$("btnMotion").textContent="G-Sensor ON";};
+    $("btnRollout").onclick=()=>{rollout=!rollout;$("btnRollout").textContent="1-ft Rollout: "+(rollout?"ON":"OFF");$("btnRollout").classList.toggle("active",rollout);};
+    $("btnSim").onclick=()=>{clearInterval(simTimer);running=false;distance=0;maxSpeed=0;lastAlt=startAlt=50;let v=0,t0=performance.now();simTimer=setInterval(()=>{const dt=.05;v=Math.min(245,v+(v<90?26:v<170?15:8)*dt);const dm=(v/3.6)*dt;processSample(v,dm,t0+(trace.length+1)*dt*1000,1.2,50+distance*.002);if(distance>=1010)clearInterval(simTimer);},50);};
+    $("btnCsv").onclick=()=>{const rows=[["Run","0-100","201m","402m","V-Max","Slope","Valid"],...history.map(r=>[r.id,r.t0_100,r.d201,r.d402,r.vmax,r.slope,r.valid])];const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([rows.map(r=>r.join(",")).join("\n")],{type:"text/csv"}));a.download="racebox_runs.csv";a.click();};
+    renderHistory();
+  </script>
+</body>
+</html>
