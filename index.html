@@ -29,7 +29,7 @@
     .dot.armed { background:var(--warn); box-shadow:0 0 10px var(--warn); }
     h1 { margin:0; font-size:18px; letter-spacing:.2px; }
     .sub { font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.6px; }
-    .card { background:var(--panel); border:1px solid var(--border); border-radius:16px; padding:15px; margin-bottom:12px; }
+    .card { background:var(--panel); border:1px solid var(--border); border-radius:16px; padding:15px; margin-bottom:12px; position:relative; }
     .label { font-size:11px; text-transform:uppercase; letter-spacing:.8px; color:var(--muted); margin-bottom:8px; }
     .menu-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
     .menu-btn {
@@ -50,9 +50,17 @@
     button.success { background:linear-gradient(135deg,#00c853,#009624); border:none; color:#fff; }
     button.danger { background:rgba(255,71,87,.15); border-color:var(--danger); color:#ff6b81; }
     button.active { border-color:var(--accent-2); color:var(--accent-2); }
+    .chips { display:flex; flex-wrap:wrap; gap:7px; }
+    .chip {
+      padding:7px 11px; border-radius:999px; font-size:12px; font-weight:700;
+      background:#121b2c; border:1px solid #26344e; color:var(--muted); cursor:pointer;
+    }
+    .chip.selected {
+      background:rgba(0,229,255,.14); border-color:var(--accent); color:#fff;
+    }
+    .speed-row { display:flex; align-items:baseline; gap:8px; }
     .speed-big { font-size:56px; font-weight:800; line-height:1; font-variant-numeric:tabular-nums; }
     .unit { font-size:16px; color:var(--accent); font-weight:700; }
-    .grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
     .splits { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-bottom:12px; }
     @media (min-width:600px) { .splits { grid-template-columns:repeat(3,minmax(0,1fr)); } }
     .split { background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:12px; }
@@ -90,7 +98,7 @@
         <button class="menu-btn" onclick="openView('drag')">
           <span class="menu-icon">🏁</span>
           <span class="menu-title">Drag Meter</span>
-          <span class="menu-desc">0–60, 0–100, 100–200, 60ft, 100m, 201m &amp; 402m (LERP)</span>
+          <span class="menu-desc">Multi-target (201, 402, 500, 1000m) &amp; interpolasi LERP</span>
         </button>
         <button class="menu-btn" onclick="openView('lap')">
           <span class="menu-icon">⏱️</span>
@@ -113,8 +121,8 @@
     <div class="card">
       <div class="label">Status Sistem</div>
       <div class="row-between"><span>GPS Telemetry</span><strong id="homeGpsStatus" style="color:var(--muted)">Standby</strong></div>
+      <div class="row-between"><span>Target Jarak Aktif</span><strong id="homeTargetsText" style="color:var(--accent)">201m, 402m</strong></div>
       <div class="row-between"><span>1-ft Rollout (0.3048 m)</span><strong id="homeRolloutStatus" style="color:var(--accent-2)">ON</strong></div>
-      <div class="row-between"><span>Screen Wake Lock</span><strong id="homeWakeStatus" style="color:var(--muted)">Auto</strong></div>
       <div class="row-between"><span>Total Drag Run Tersimpan</span><strong id="homeRunCount">0 Run</strong></div>
     </div>
   </div>
@@ -129,11 +137,22 @@
     </div>
 
     <div class="card">
-      <div class="row-between" style="padding-top:0;border:none;">
+      <div class="row-between" style="padding:0 0 8px 0;border:none;">
+        <div class="label" style="margin:0;">Target Jarak (Bisa Pilih Lebih dari 1)</div>
+        <span class="pill" id="finishTargetBadge">FINISH: 402m</span>
+      </div>
+      <div class="chips" id="targetChips"></div>
+    </div>
+
+    <div class="card">
+      <div class="row-between" style="padding:0 0 6px 0;border:none;">
         <div class="label" style="margin:0;">Kecepatan Real-Time</div>
         <span class="pill" id="triggerBadge">ARMED: 0.5 km/h</span>
       </div>
-      <div><span class="speed-big" id="speedVal">0.0</span> <span class="unit">km/h</span></div>
+      <div class="speed-row">
+        <span class="speed-big" id="speedVal">0.0</span>
+        <span class="unit">km/h</span>
+      </div>
       <div style="font-size:12px;color:var(--muted);margin-top:8px;">
         V-Max: <strong id="vmaxVal" style="color:#fff">0.0</strong> km/h &bull;
         Jarak: <strong id="distVal" style="color:#fff">0.0</strong> m &bull;
@@ -160,7 +179,7 @@
       <div class="label">Riwayat Drag Run (Auto-Save)</div>
       <div style="overflow:auto;max-height:220px;">
         <table>
-          <thead><tr><th>#</th><th>0-60</th><th>0-100</th><th>201m</th><th>402m</th><th>V-Max</th></tr></thead>
+          <thead><tr><th>#</th><th>0-60</th><th>0-100</th><th>Target</th><th>V-Max</th></tr></thead>
           <tbody id="historyBody"></tbody>
         </table>
       </div>
@@ -204,7 +223,10 @@
     </div>
     <div class="card">
       <div class="label">Speedometer GPS</div>
-      <div><span class="speed-big" id="speedOnlyVal">0.0</span> <span class="unit">km/h</span></div>
+      <div class="speed-row">
+        <span class="speed-big" id="speedOnlyVal">0.0</span>
+        <span class="unit">km/h</span>
+      </div>
       <div style="font-size:13px;color:var(--muted);margin-top:8px;">
         Top Speed: <strong id="speedOnlyMax" style="color:var(--accent-2)">0.0 km/h</strong>
       </div>
@@ -232,7 +254,7 @@
       </div>
       <div class="row-between">
         <span>Batas Akurasi GPS Maks (m)</span>
-        <input type="number" id="maxAccInput" value="25" min="3" max="100" step="1" style="width:84px;text-align:right;" />
+        <input type="number" id="maxAccInput" value="35" min="3" max="150" step="1" style="width:84px;text-align:right;" />
       </div>
       <div class="row-between">
         <span>1-ft Rollout (0.3048 m)</span>
@@ -252,21 +274,61 @@
 
 <script>
 const DIST_TARGETS = [
-  { key:"60ft",  label:"60 ft",       m:18.288 },
-  { key:"100m",  label:"100 m",       m:100.0 },
-  { key:"201m",  label:"201 m (1/8)", m:201.168 },
-  { key:"402m",  label:"402 m (1/4)", m:402.336 },
-  { key:"500m",  label:"500 m",       m:500.0 },
-  { key:"1000m", label:"1000 m",      m:1000.0 }
+  { key:"60ft",  label:"60 ft",       short:"60ft",  m:18.288 },
+  { key:"100m",  label:"100 m",       short:"100m",  m:100.0 },
+  { key:"201m",  label:"201 m (1/8)", short:"201m",  m:201.168 },
+  { key:"402m",  label:"402 m (1/4)", short:"402m",  m:402.336 },
+  { key:"500m",  label:"500 m",       short:"500m",  m:500.0 },
+  { key:"1000m", label:"1000 m",      short:"1000m", m:1000.0 }
 ];
 const $ = id => document.getElementById(id);
 
-DIST_TARGETS.forEach(d => {
-  const el = document.createElement("div");
-  el.className = "split";
-  el.innerHTML = `<div class="dist">${d.label}</div><div class="time" id="t_${d.key}">--.-- s</div><div class="trap" id="v_${d.key}">Trap: --.- km/h</div>`;
-  $("distanceSplits").appendChild(el);
-});
+let selectedKeys = JSON.parse(localStorage.getItem("racebox_targets_v1") || '["201m","402m"]');
+if (!Array.isArray(selectedKeys) || selectedKeys.length === 0) selectedKeys = ["201m", "402m"];
+
+function getActiveTargets() {
+  return DIST_TARGETS.filter(d => selectedKeys.includes(d.key)).sort((a, b) => a.m - b.m);
+}
+function getFinishTarget() {
+  const active = getActiveTargets();
+  return active[active.length - 1] || DIST_TARGETS[3];
+}
+
+function renderTargetUI() {
+  $("targetChips").innerHTML = "";
+  $("distanceSplits").innerHTML = "";
+  const active = getActiveTargets();
+
+  DIST_TARGETS.forEach(d => {
+    const isSel = selectedKeys.includes(d.key);
+    const chip = document.createElement("button");
+    chip.type = "button";
+    chip.className = "chip" + (isSel ? " selected" : "");
+    chip.textContent = (isSel ? "✓ " : "+ ") + d.short;
+    chip.onclick = () => {
+      if (selectedKeys.includes(d.key)) {
+        if (selectedKeys.length === 1) return alert("Minimal pilih 1 target jarak.");
+        selectedKeys = selectedKeys.filter(k => k !== d.key);
+      } else {
+        selectedKeys.push(d.key);
+      }
+      localStorage.setItem("racebox_targets_v1", JSON.stringify(selectedKeys));
+      renderTargetUI();
+    };
+    $("targetChips").appendChild(chip);
+  });
+
+  active.forEach(d => {
+    const el = document.createElement("div");
+    el.className = "split";
+    el.innerHTML = `<div class="dist">${d.label}</div><div class="time" id="t_${d.key}">--.-- s</div><div class="trap" id="v_${d.key}">Trap: --.- km/h</div>`;
+    $("distanceSplits").appendChild(el);
+  });
+
+  const fin = getFinishTarget();
+  $("finishTargetBadge").textContent = "FINISH: " + fin.short;
+  $("homeTargetsText").textContent = active.map(d => d.short).join(", ");
+}
 
 let rollout = true, wakeEnabled = true, wakeLock = null;
 let armed = false, running = false, finished = false;
@@ -275,7 +337,7 @@ let startMs = 0, lastMs = 0, lastLat = null, lastLon = null, lastAlt = null;
 let prevV = 0, prevDist = 0, dist = 0, vmax = 0, peakG = 0;
 let t60 = null, t100 = null, t100At = null, t200 = null;
 let splitRes = {}, trace = [];
-let runs = JSON.parse(localStorage.getItem("racebox_runs_v3") || "[]");
+let runs = JSON.parse(localStorage.getItem("racebox_runs_v4") || "[]");
 
 function setDot(mode) {
   const d = $("statusDot");
@@ -286,21 +348,10 @@ function setDot(mode) {
 
 async function requestWake() {
   if (!wakeEnabled || !("wakeLock" in navigator)) return;
-  try {
-    if (!wakeLock) wakeLock = await navigator.wakeLock.request("screen");
-    $("homeWakeStatus").textContent = "Aktif";
-    $("homeWakeStatus").style.color = "var(--accent-2)";
-  } catch (_) {
-    $("homeWakeStatus").textContent = "Fallback";
-  }
+  try { if (!wakeLock) wakeLock = await navigator.wakeLock.request("screen"); } catch (_) {}
 }
-
 async function releaseWake() {
-  try {
-    if (wakeLock) { await wakeLock.release(); wakeLock = null; }
-  } catch (_) {}
-  $("homeWakeStatus").textContent = wakeEnabled ? "Standby" : "OFF";
-  $("homeWakeStatus").style.color = "var(--muted)";
+  try { if (wakeLock) { await wakeLock.release(); wakeLock = null; } } catch (_) {}
 }
 
 function openView(name) {
@@ -362,9 +413,10 @@ function resetMetrics() {
   $("t060").textContent = "--.-- s";
   $("t0100").textContent = "--.-- s";
   $("t100200").textContent = "--.-- s";
-  DIST_TARGETS.forEach(d => {
-    $("t_" + d.key).textContent = "--.-- s";
-    $("v_" + d.key).textContent = "Trap: --.- km/h";
+  getActiveTargets().forEach(d => {
+    const tEl = $("t_" + d.key), vEl = $("v_" + d.key);
+    if (tEl) tEl.textContent = "--.-- s";
+    if (vEl) vEl.textContent = "Trap: --.- km/h";
   });
   updateTriggerBadge();
   drawChart();
@@ -387,22 +439,23 @@ function finishDragRun() {
   if (!running || finished) return;
   finished = true;
   running = false;
+  const active = getActiveTargets();
+  const summary = active.map(d => `${d.short}:${splitRes[d.key] ? splitRes[d.key].t.toFixed(2) + "s" : "-"}`).join(" | ");
   runs.unshift({
     t60: t60 !== null ? t60.toFixed(2) + "s" : "-",
     t100: t100 !== null ? t100.toFixed(2) + "s" : "-",
-    t201: splitRes["201m"] ? splitRes["201m"].t.toFixed(2) + "s" : "-",
-    t402: splitRes["402m"] ? splitRes["402m"].t.toFixed(2) + "s" : "-",
+    summary,
     vmax: vmax.toFixed(1)
   });
   runs = runs.slice(0, 50);
-  localStorage.setItem("racebox_runs_v3", JSON.stringify(runs));
+  localStorage.setItem("racebox_runs_v4", JSON.stringify(runs));
   renderHistory();
   updateTriggerBadge();
   $("stateText").textContent = "SELESAI • RUN TERSIMPAN";
 }
 
 function processSample(vKmh, nowMs, acc, lat, lon, alt, isSim) {
-  const maxAcc = Math.max(3, parseFloat($("maxAccInput").value) || 25);
+  const maxAcc = Math.max(3, parseFloat($("maxAccInput").value) || 35);
   if (!isSim && Number.isFinite(acc) && acc > maxAcc) {
     $("accVal").textContent = acc.toFixed(1) + " (LOW)";
     $("accSpeedVal").textContent = acc.toFixed(1) + " m (LOW)";
@@ -429,8 +482,7 @@ function processSample(vKmh, nowMs, acc, lat, lon, alt, isSim) {
   if (!running) {
     if (v >= triggerV) {
       running = true;
-      startMs = nowMs;
-      lastMs = nowMs;
+      startMs = nowMs; lastMs = nowMs;
       lastLat = lat; lastLon = lon; lastAlt = alt;
       prevV = 0; prevDist = 0; dist = 0;
       setDot("live");
@@ -461,9 +513,7 @@ function processSample(vKmh, nowMs, acc, lat, lon, alt, isSim) {
   const rolloutOffset = rollout ? 0.3048 : 0;
   dist += Number.isFinite(stepDist) ? stepDist : 0;
   if (dist < rolloutOffset) {
-    startMs = nowMs;
-    prevV = v;
-    prevDist = 0;
+    startMs = nowMs; prevV = v; prevDist = 0;
     $("distVal").textContent = "0.0";
     return;
   }
@@ -488,14 +538,16 @@ function processSample(vKmh, nowMs, acc, lat, lon, alt, isSim) {
     $("t100200").textContent = t200.toFixed(2) + " s";
   }
 
-  DIST_TARGETS.forEach(d => {
+  const activeTargets = getActiveTargets();
+  activeTargets.forEach(d => {
     if (!splitRes[d.key] && prevDist < d.m && effDist >= d.m) {
       const ratio = effDist > prevDist ? (d.m - prevDist) / (effDist - prevDist) : 1;
       const tSplit = Math.max(0, tPrev + ratio * (tCurr - tPrev));
       const trapV = prevV + ratio * (v - prevV);
       splitRes[d.key] = { t: tSplit, v: trapV };
-      $("t_" + d.key).textContent = tSplit.toFixed(2) + " s";
-      $("v_" + d.key).textContent = "Trap: " + trapV.toFixed(1) + " km/h";
+      const tEl = $("t_" + d.key), vEl = $("v_" + d.key);
+      if (tEl) tEl.textContent = tSplit.toFixed(2) + " s";
+      if (vEl) vEl.textContent = "Trap: " + trapV.toFixed(1) + " km/h";
     }
   });
 
@@ -506,7 +558,15 @@ function processSample(vKmh, nowMs, acc, lat, lon, alt, isSim) {
   prevV = v;
   prevDist = effDist;
 
-  if (!isSim && splitRes["402m"] && v < 10) finishDragRun();
+  const fin = getFinishTarget();
+  if (splitRes[fin.key]) {
+    if (isSim || v < 10) {
+      if (simTimer !== null) { clearInterval(simTimer); simTimer = null; }
+      armed = false;
+      finishDragRun();
+      setDot("off");
+    }
+  }
 }
 
 function startGps() {
@@ -554,18 +614,13 @@ $("btnSim").onclick = () => {
   resetMetrics();
   armed = true;
   setDot("armed");
-  $("stateText").textContent = "SIMULASI RUN (0–402m)...";
+  const fin = getFinishTarget();
+  $("stateText").textContent = `SIMULASI RUN (0–${fin.short})...`;
   updateTriggerBadge();
   let simV = 0;
   simTimer = setInterval(() => {
     simV += 3.5;
     processSample(simV, performance.now(), 1.0, null, null, null, true);
-    if (splitRes["402m"]) {
-      clearInterval(simTimer); simTimer = null;
-      armed = false;
-      finishDragRun();
-      setDot("off");
-    }
   }, 80);
 };
 
@@ -592,8 +647,8 @@ function drawChart() {
 
 function renderHistory() {
   $("historyBody").innerHTML = runs.length
-    ? runs.map((r, i) => `<tr><td>#${runs.length - i}</td><td>${r.t60}</td><td>${r.t100}</td><td>${r.t201}</td><td>${r.t402}</td><td>${r.vmax}</td></tr>`).join("")
-    : `<tr><td colspan="6" style="color:var(--muted);text-align:center;">Belum ada riwayat run</td></tr>`;
+    ? runs.map((r, i) => `<tr><td>#${runs.length - i}</td><td>${r.t60}</td><td>${r.t100}</td><td>${r.summary}</td><td>${r.vmax}</td></tr>`).join("")
+    : `<tr><td colspan="5" style="color:var(--muted);text-align:center;">Belum ada riwayat run</td></tr>`;
 }
 
 function downloadCsv(filename, rows) {
@@ -606,8 +661,8 @@ function downloadCsv(filename, rows) {
 }
 
 $("btnExportDrag").onclick = () => {
-  const rows = [["Run","0-60","0-100","201m","402m","V-Max (km/h)"]];
-  runs.forEach((r, i) => rows.push([runs.length - i, r.t60, r.t100, r.t201, r.t402, r.vmax]));
+  const rows = [["Run","0-60","0-100","Targets","V-Max (km/h)"]];
+  runs.forEach((r, i) => rows.push([runs.length - i, r.t60, r.t100, r.summary, r.vmax]));
   downloadCsv("racebox_drag_runs.csv", rows);
 };
 
@@ -622,16 +677,13 @@ function fmtLap(ms) {
 }
 $("btnLapStart").onclick = () => {
   if (lapRunning) return;
-  lapRunning = true;
-  requestWake();
+  lapRunning = true; requestWake();
   const now = performance.now();
   if (!sessionStartMs) sessionStartMs = now;
   lapStartMs = now;
   setDot("live");
   $("stateText").textContent = "LAP TIMER BERJALAN";
-  lapInterval = setInterval(() => {
-    $("lapClock").textContent = fmtLap(performance.now() - lapStartMs);
-  }, 25);
+  lapInterval = setInterval(() => { $("lapClock").textContent = fmtLap(performance.now() - lapStartMs); }, 25);
 };
 $("btnLapMark").onclick = () => {
   if (!lapRunning) return;
@@ -707,7 +759,7 @@ $("sensSelect").onchange = updateTriggerBadge;
 
 $("btnClearAll").onclick = () => {
   runs = [];
-  localStorage.removeItem("racebox_runs_v3");
+  localStorage.removeItem("racebox_runs_v4");
   renderHistory();
   $("homeRunCount").textContent = "0 Run";
   alert("Semua riwayat drag run berhasil dihapus.");
@@ -717,6 +769,7 @@ document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "visible" && (armed || lapRunning)) requestWake();
 });
 
+renderTargetUI();
 openView("home");
 </script>
 </body>
