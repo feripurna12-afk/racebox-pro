@@ -64,6 +64,7 @@
         <button id="btnRollout" class="active">1-ft Rollout: ON</button>
         <button id="btnSim">Simulasi Run</button>
         <button id="btnCsv">Ekspor CSV</button>
+        <button id="btnReset">Reset Run</button>
       </div>
     </header>
     <div class="grid-top">
@@ -116,6 +117,7 @@
     $("btnSim").onclick=()=>{clearInterval(simTimer);running=false;distance=0;maxSpeed=0;lastAlt=startAlt=50;let v=0,t0=performance.now();simTimer=setInterval(()=>{const dt=.05;v=Math.min(245,v+(v<90?26:v<170?15:8)*dt);const dm=(v/3.6)*dt;processSample(v,dm,t0+(trace.length+1)*dt*1000,1.2,50+distance*.002);if(distance>=1010)clearInterval(simTimer);},50);};
     $("btnCsv").onclick=()=>{const rows=[["Run","0-100","201m","402m","V-Max","Slope","Valid"],...history.map(r=>[r.id,r.t0_100,r.d201,r.d402,r.vmax,r.slope,r.valid])];const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([rows.map(r=>r.join(",")).join("\n")],{type:"text/csv"}));a.download="racebox_runs.csv";a.click();};
     renderHistory();
+    $("#btnReset").onclick=()=>{if(typeof sim!=="undefined")clearInterval(sim);running=false;localStorage.removeItem("racebox_runs");location.reload();};
   </script>
 </body>
 </html>
