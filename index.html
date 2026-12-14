@@ -3,135 +3,117 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
-  <title>RaceBox Pro Telemetry v1.8</title>
+  <title>RaceBox Pro Telemetry v2.0 Single</title>
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="RaceBox Pro" />
   <meta name="theme-color" content="#05080f" />
-  <link id="dynManifest" rel="manifest" href="./manifest.json" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
   <style>
     :root {
-      --bg:#05080f;
-      --panel:rgba(15, 23, 42, 0.88);
-      --panel-2:rgba(24, 36, 61, 0.94);
-      --accent:#00e5ff;
-      --accent-2:#00ffa3;
-      --warn:#ffb020;
-      --danger:#ff4d6d;
-      --text:#f8fafc;
-      --muted:#94a3b8;
-      --border:rgba(148, 163, 184, 0.16);
-      --glow:0 12px 34px rgba(0, 229, 255, 0.12);
+      --bg: #05080f;
+      --panel: rgba(15, 23, 42, 0.92);
+      --panel-2: rgba(24, 36, 61, 0.96);
+      --accent: #00e5ff;
+      --accent-2: #00ffa3;
+      --warn: #ffb020;
+      --danger: #ff4d6d;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: rgba(148, 163, 184, 0.16);
+      --glow: 0 12px 34px rgba(0, 229, 255, 0.12);
     }
-    * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
-      margin:0;
-      padding:calc(16px + env(safe-area-inset-top)) 14px calc(36px + env(safe-area-inset-bottom));
-      color:var(--text);
-      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif;
+      margin: 0;
+      padding: calc(16px + env(safe-area-inset-top)) 14px calc(36px + env(safe-area-inset-bottom));
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
       background:
-        radial-gradient(circle at 12% 0%, rgba(0,229,255,.16), transparent 42%),
-        radial-gradient(circle at 88% 8%, rgba(0,255,163,.12), transparent 38%),
-        linear-gradient(180deg,#05080f 0%,#080d18 55%,#05080f 100%);
-      min-height:100vh;
-      touch-action:manipulation;
+        radial-gradient(circle at 12% 0%, rgba(0, 229, 255, 0.16), transparent 42%),
+        radial-gradient(circle at 88% 8%, rgba(0, 255, 163, 0.12), transparent 38%),
+        linear-gradient(180deg, #05080f 0%, #080d18 55%, #05080f 100%);
+      min-height: 100vh;
+      touch-action: manipulation;
     }
-    .wrap { max-width:800px; margin:0 auto; position:relative; z-index:1; }
+    .wrap { max-width: 820px; margin: 0 auto; }
     header {
-      display:flex; align-items:center; justify-content:space-between; gap:10px;
-      padding:12px 14px; margin-bottom:14px;
-      background:var(--panel); border:1px solid var(--border); border-radius:18px;
-      backdrop-filter:blur(14px); box-shadow:var(--glow);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 12px 14px; margin-bottom: 14px;
+      background: var(--panel); border: 1px solid var(--border); border-radius: 18px;
+      backdrop-filter: blur(14px); box-shadow: var(--glow);
     }
-    .brand { display:flex; align-items:center; gap:11px; }
-    .dot { width:11px; height:11px; border-radius:50%; background:#475569; flex:0 0 auto; transition:.2s; }
-    .dot.live { background:var(--accent-2); box-shadow:0 0 14px var(--accent-2); }
-    .dot.armed { background:var(--warn); box-shadow:0 0 12px var(--warn); }
-    h1 { margin:0; font-size:17px; font-weight:800; letter-spacing:.2px; }
-    .sub { font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.7px; margin-top:2px; }
-
+    .brand { display: flex; align-items: center; gap: 11px; }
+    .dot { width: 11px; height: 11px; border-radius: 50%; background: #475569; flex: 0 0 auto; }
+    .dot.live { background: var(--accent-2); box-shadow: 0 0 14px var(--accent-2); }
+    .dot.armed { background: var(--warn); box-shadow: 0 0 12px var(--warn); }
+    h1 { margin: 0; font-size: 17px; font-weight: 800; }
+    .sub { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .7px; margin-top: 2px; }
     .card {
-      background:var(--panel); border:1px solid var(--border); border-radius:20px;
-      padding:16px; margin-bottom:12px; backdrop-filter:blur(12px);
+      background: var(--panel); border: 1px solid var(--border); border-radius: 20px;
+      padding: 16px; margin-bottom: 12px;
     }
-    .label { font-size:11px; text-transform:uppercase; letter-spacing:.9px; color:var(--muted); font-weight:700; margin-bottom:10px; }
-
-    .menu-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .label { font-size: 11px; text-transform: uppercase; letter-spacing: .9px; color: var(--muted); font-weight: 700; margin-bottom: 10px; }
+    .menu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     .menu-btn {
-      background:linear-gradient(155deg,rgba(20,30,52,.95),rgba(11,17,30,.95));
-      border:1px solid var(--border); border-radius:18px; padding:16px 14px;
-      text-align:left; color:var(--text); cursor:pointer; transition:.15s;
+      background: linear-gradient(155deg, rgba(20, 30, 52, .95), rgba(11, 17, 30, .95));
+      border: 1px solid var(--border); border-radius: 18px; padding: 16px 14px;
+      text-align: left; color: var(--text); cursor: pointer;
     }
-    .menu-btn:active { transform:scale(.97); border-color:var(--accent); }
-    .menu-icon { font-size:22px; display:block; margin-bottom:7px; }
-    .menu-title { font-size:15px; font-weight:800; display:block; color:#fff; }
-    .menu-desc { font-size:12px; color:var(--muted); line-height:1.35; display:block; margin-top:4px; }
-
-    .controls { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; }
+    .menu-icon { font-size: 22px; display: block; margin-bottom: 7px; }
+    .menu-title { font-size: 15px; font-weight: 800; display: block; color: #fff; }
+    .menu-desc { font-size: 12px; color: var(--muted); line-height: 1.35; display: block; margin-top: 4px; }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
     button, select, input[type="number"], input[type="text"] {
-      background:var(--panel-2); color:var(--text); border:1px solid var(--border);
-      border-radius:13px; padding:10px 13px; font-size:13px; font-weight:700; cursor:pointer;
+      background: var(--panel-2); color: var(--text); border: 1px solid var(--border);
+      border-radius: 13px; padding: 10px 13px; font-size: 13px; font-weight: 700; cursor: pointer;
     }
-    input[type="number"], input[type="text"] { cursor:text; font-weight:600; }
-    button:active { transform:scale(.97); }
-    button.primary { background:linear-gradient(135deg,#00d4ff,#0077b6); border:none; color:#041018; }
-    button.success { background:linear-gradient(135deg,#00ffa3,#00a86b); border:none; color:#041810; }
-    button.warn { background:rgba(255,176,32,.16); border-color:rgba(255,176,32,.55); color:#ffd166; }
-    button.danger { background:rgba(255,77,109,.14); border-color:rgba(255,77,109,.55); color:#ff8fa3; }
-    button.active { border-color:var(--accent-2); color:var(--accent-2); box-shadow:0 0 0 1px rgba(0,255,163,.25) inset; }
-
-    .chips { display:flex; flex-wrap:wrap; gap:7px; }
-    .chip {
-      padding:7px 12px; border-radius:999px; font-size:12px; font-weight:800;
-      background:#0c1322; border:1px solid var(--border); color:var(--muted);
-    }
-    .chip.selected { background:rgba(0,229,255,.16); border-color:var(--accent); color:#fff; }
-    .custom-row { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
-
-    .gauge-wrap { display:grid; grid-template-columns:138px 1fr; gap:14px; align-items:center; }
-    @media (max-width:460px) { .gauge-wrap { grid-template-columns:1fr; justify-items:center; text-align:center; } }
-    .gauge { width:136px; height:136px; position:relative; }
-    .gauge svg { width:100%; height:100%; transform:rotate(-135deg); }
-    .gauge-center { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; }
-    .speed-big { font-size:38px; font-weight:900; line-height:1; font-variant-numeric:tabular-nums; }
-    .unit { font-size:11px; color:var(--accent); font-weight:800; letter-spacing:.8px; margin-top:3px; }
-
-    .kpi-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-top:10px; }
-    .kpi { background:rgba(7,12,22,.72); border:1px solid var(--border); border-radius:12px; padding:9px 11px; }
-    .kpi span { font-size:10px; color:var(--muted); text-transform:uppercase; letter-spacing:.6px; display:block; }
-    .kpi strong { font-size:14px; color:#fff; font-variant-numeric:tabular-nums; }
-
-    .splits { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-bottom:12px; }
-    @media (min-width:620px) { .splits { grid-template-columns:repeat(3,minmax(0,1fr)); } }
-    .split { background:var(--panel); border:1px solid var(--border); border-radius:16px; padding:13px; }
-    .split .dist { font-size:12px; color:var(--accent); font-weight:800; }
-    .split .time { font-size:22px; font-weight:900; margin:4px 0; font-variant-numeric:tabular-nums; }
-    .split .trap { font-size:11px; color:var(--muted); font-variant-numeric:tabular-nums; }
-
-    .row-between { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:10px 0; border-bottom:1px solid rgba(148,163,184,.1); }
-    .row-between:last-child { border-bottom:none; }
-    table { width:100%; border-collapse:collapse; font-size:12px; }
-    th, td { padding:8px 6px; border-bottom:1px solid rgba(148,163,184,.12); text-align:left; font-variant-numeric:tabular-nums; }
-    th { color:var(--muted); font-weight:700; }
-    canvas { width:100%; height:180px; display:block; border-radius:12px; background:#060a13; border:1px solid var(--border); }
-    .map-stage { position:relative; width:100%; height:340px; border-radius:14px; overflow:hidden; border:1px solid var(--border); background:#070d19; }
-    #mapBox { width:100%; height:100%; }
-    #mapFallbackCanvas { position:absolute; inset:0; width:100%; height:100%; display:none; pointer-events:none; }
-    .hidden { display:none !important; }
-    .pill { display:inline-block; font-size:11px; padding:4px 9px; border-radius:999px; background:rgba(0,229,255,.12); color:var(--accent); font-weight:800; }
-    .compat-ok { color:var(--accent-2); font-weight:700; }
+    input[type="number"], input[type="text"] { cursor: text; font-weight: 600; }
+    button.primary { background: linear-gradient(135deg, #00d4ff, #0077b6); border: none; color: #041018; }
+    button.success { background: linear-gradient(135deg, #00ffa3, #00a86b); border: none; color: #041810; }
+    button.warn { background: rgba(255, 176, 32, .16); border-color: rgba(255, 176, 32, .55); color: #ffd166; }
+    button.danger { background: rgba(255, 77, 109, .14); border-color: rgba(255, 77, 109, .55); color: #ff8fa3; }
+    button.active { border-color: var(--accent-2); color: var(--accent-2); }
+    .chips { display: flex; flex-wrap: wrap; gap: 7px; }
+    .chip { padding: 7px 12px; border-radius: 999px; font-size: 12px; font-weight: 800; background: #0c1322; border: 1px solid var(--border); color: var(--muted); }
+    .chip.selected { background: rgba(0, 229, 255, .16); border-color: var(--accent); color: #fff; }
+    .custom-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .gauge-wrap { display: grid; grid-template-columns: 138px 1fr; gap: 14px; align-items: center; }
+    @media (max-width: 460px) { .gauge-wrap { grid-template-columns: 1fr; justify-items: center; text-align: center; } }
+    .gauge { width: 136px; height: 136px; position: relative; }
+    .gauge svg { width: 100%; height: 100%; transform: rotate(-135deg); }
+    .gauge-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .speed-big { font-size: 38px; font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums; }
+    .unit { font-size: 11px; color: var(--accent); font-weight: 800; margin-top: 3px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .kpi { background: rgba(7, 12, 22, .72); border: 1px solid var(--border); border-radius: 12px; padding: 9px 11px; }
+    .kpi span { font-size: 10px; color: var(--muted); text-transform: uppercase; display: block; }
+    .kpi strong { font-size: 14px; color: #fff; font-variant-numeric: tabular-nums; }
+    .splits { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
+    @media (min-width: 620px) { .splits { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .split { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 13px; }
+    .split .dist { font-size: 12px; color: var(--accent); font-weight: 800; }
+    .split .time { font-size: 22px; font-weight: 900; margin: 4px 0; font-variant-numeric: tabular-nums; }
+    .split .trap { font-size: 11px; color: var(--muted); }
+    .row-between { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid rgba(148, 163, 184, .1); }
+    .row-between:last-child { border-bottom: none; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th, td { padding: 8px 6px; border-bottom: 1px solid rgba(148, 163, 184, .12); text-align: left; }
+    th { color: var(--muted); }
+    canvas { width: 100%; height: 180px; display: block; border-radius: 12px; background: #060a13; border: 1px solid var(--border); }
+    .map-stage { position: relative; width: 100%; height: 350px; border-radius: 14px; overflow: hidden; border: 1px solid var(--border); background: #070d19; touch-action: none; }
+    #mapBox, .leaflet-container { width: 100%; height: 100%; touch-action: none; }
+    #mapFallbackCanvas { position: absolute; inset: 0; width: 100%; height: 100%; display: none; pointer-events: none; }
+    .hidden { display: none !important; }
+    .pill { display: inline-block; font-size: 11px; padding: 4px 9px; border-radius: 999px; background: rgba(0, 229, 255, .12); color: var(--accent); font-weight: 800; }
     .toast {
-      position:fixed; left:50%; bottom:calc(20px + env(safe-area-inset-bottom)); transform:translateX(-50%);
-      background:rgba(15,23,42,.96); border:1px solid var(--accent); color:#fff;
-      padding:9px 15px; border-radius:999px; font-size:12px; font-weight:800; z-index:9999;
-      box-shadow:0 10px 28px rgba(0,0,0,.45); opacity:0; pointer-events:none; transition:.2s;
+      position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom)); transform: translateX(-50%);
+      background: rgba(15, 23, 42, .96); border: 1px solid var(--accent); color: #fff;
+      padding: 9px 15px; border-radius: 999px; font-size: 12px; font-weight: 800; z-index: 9999;
+      opacity: 0; pointer-events: none; transition: .2s;
     }
-    .toast.show { opacity:1; }
-    .map-label {
-      background:rgba(5,8,15,.86); color:#fff; border:1px solid rgba(0,229,255,.45);
-      border-radius:6px; padding:1px 6px; font-size:10px; font-weight:800; white-space:nowrap;
-    }
+    .toast.show { opacity: 1; }
+    .map-label { background: rgba(5, 8, 15, .86); color: #fff; border: 1px solid rgba(0, 229, 255, .45); border-radius: 6px; padding: 1px 6px; font-size: 10px; font-weight: 800; white-space: nowrap; }
   </style>
 </head>
 <body>
@@ -140,8 +122,8 @@
     <div class="brand">
       <div class="dot" id="statusDot"></div>
       <div>
-        <h1>RaceBox Pro Telemetry <span class="pill" style="margin-left:6px;vertical-align:middle;">v1.8</span></h1>
-        <div class="sub" id="stateText">SIAP • GPS LOCK &amp; AUDIO READY</div>
+        <h1>RaceBox Pro Telemetry <span class="pill">v2.0-single</span></h1>
+        <div class="sub" id="stateText">SIAP</div>
       </div>
     </div>
     <button id="btnHome" class="hidden">← Menu</button>
@@ -149,46 +131,22 @@
 
   <div id="viewHome">
     <div class="card">
-      <div class="label">Pilih Mode Pengukuran</div>
+      <div class="label">Mode Pengukuran</div>
       <div class="menu-grid">
-        <button class="menu-btn" onclick="openView('drag')">
-          <span class="menu-icon">🏁</span>
-          <span class="menu-title">Drag Meter</span>
-          <span class="menu-desc">Multi-target kustom, jarak bebas arah, slope/grade, audio &amp; CSV</span>
-        </button>
-        <button class="menu-btn" onclick="openView('maps')">
-          <span class="menu-icon">🗺️</span>
-          <span class="menu-title">Maps Track</span>
-          <span class="menu-desc">Start GPS HP/Manual, ring berlabel, preset lintasan &amp; radar offline</span>
-        </button>
-        <button class="menu-btn" onclick="openView('lap')">
-          <span class="menu-icon">⏱️</span>
-          <span class="menu-title">Lap Timer</span>
-          <span class="menu-desc">Auto-Lap GPS+HDG, Best Lap, beep &amp; ekspor CSV</span>
-        </button>
-        <button class="menu-btn" onclick="openView('speed')">
-          <span class="menu-icon">🚀</span>
-          <span class="menu-title">Speed &amp; Sensors</span>
-          <span class="menu-desc">Kompas, kalibrasi IMU, GPS Lock &amp; uji dukungan HP</span>
-        </button>
+        <button class="menu-btn" data-view="drag"><span class="menu-icon">🏁</span><span class="menu-title">Drag Meter</span><span class="menu-desc">Multi-target, LERP, slope &amp; CSV</span></button>
+        <button class="menu-btn" data-view="maps"><span class="menu-icon">🗺️</span><span class="menu-title">Maps Track</span><span class="menu-desc">GPS watch terpisah &amp; radar offline</span></button>
+        <button class="menu-btn" data-view="lap"><span class="menu-icon">⏱️</span><span class="menu-title">Lap Timer</span><span class="menu-desc">Auto-Lap GPS+HDG &amp; CSV</span></button>
+        <button class="menu-btn" data-view="speed"><span class="menu-icon">🚀</span><span class="menu-title">Speed &amp; Sensors</span><span class="menu-desc">Kompas, IMU &amp; diagnostik</span></button>
       </div>
       <div style="margin-top:10px;">
-        <button class="menu-btn" style="width:100%;" onclick="openView('settings')">
-          <span class="menu-title">⚙️ Settings, Presets &amp; Backup</span>
-          <span class="menu-desc">Koordinat Start HP, jarak 0–100m, preset lintasan, audio &amp; JSON</span>
-        </button>
+        <button class="menu-btn" style="width:100%;" data-view="settings"><span class="menu-title">⚙️ Settings &amp; Backup</span><span class="menu-desc">Start manual, preset, audio &amp; JSON</span></button>
       </div>
     </div>
-
     <div class="card">
-      <div class="label">Status Perangkat &amp; Rekor</div>
-      <div class="row-between"><span>Platform &amp; Build</span><strong id="homePlatform" class="compat-ok">v1.8</strong></div>
-      <div class="row-between"><span>GPS Lock Status</span><strong id="homeGpsLock" style="color:var(--warn)">MENUNGGU</strong></div>
+      <div class="row-between"><span>GPS Lock</span><strong id="homeGpsLock" style="color:var(--warn)">MENUNGGU</strong></div>
       <div class="row-between"><span>Mode Start</span><strong id="homeStartMode" style="color:var(--accent)">AUTO</strong></div>
-      <div class="row-between"><span>Minimal Jarak Terbaca</span><strong id="homeMinDist" style="color:var(--warn)">6 m</strong></div>
-      <div class="row-between"><span>Target Jarak Aktif</span><strong id="homeTargetsText" style="color:var(--accent)">201m, 402m</strong></div>
       <div class="row-between"><span>Best V-Max</span><strong id="homeBestVmax" style="color:var(--accent-2)">0.0 km/h</strong></div>
-      <div class="row-between"><span>Riwayat Drag Run</span><strong id="homeRunCount">0 Run</strong></div>
+      <div class="row-between"><span>Riwayat Run</span><strong id="homeRunCount">0 Run</strong></div>
     </div>
   </div>
 
@@ -197,27 +155,20 @@
       <button class="primary" id="btnMapTrack">Mulai Track GPS</button>
       <button id="btnMapStartMode" class="active">Start: AUTO</button>
       <button id="btnMapSetStart">Set Start GPS</button>
-      <button id="btnMapGuideMode" class="active">Target: JARAK (RING)</button>
-      <button id="btnMapLockHeading">Arah: AUTO</button>
-      <button id="btnMapCenter">Center GPS</button>
+      <button id="btnMapGuideMode" class="active">Target: RING</button>
+      <button id="btnMapCenter">Center</button>
       <button id="btnMapMode">Mode: Online</button>
       <button class="danger" id="btnMapClear">Hapus Jejak</button>
     </div>
     <div class="card">
-      <div class="row-between" style="padding:0 0 8px 0;border:none;">
-        <div class="label" style="margin:0;">Peta Lintasan Real-Time</div>
-        <span class="pill" id="mapHintPill">Mode AUTO: Start GPS otomatis saat run</span>
-      </div>
       <div class="map-stage">
         <div id="mapBox"></div>
-        <canvas id="mapFallbackCanvas" width="760" height="340"></canvas>
+        <canvas id="mapFallbackCanvas" width="760" height="350"></canvas>
       </div>
       <div style="font-size:12px;color:var(--muted);margin-top:10px;">
-        Koordinat: <strong id="mapCoordVal" style="color:#fff">-- , --</strong> &bull;
-        Start: <strong id="mapStartCoordVal" style="color:var(--warn)">Belum diset</strong> &bull;
-        Jarak Jejak: <strong id="mapDistVal" style="color:var(--accent-2)">0.0 m</strong> &bull;
-        Ke Start: <strong id="mapStartDistVal" style="color:var(--warn)">-- m</strong> &bull;
-        HDG: <strong id="mapHdgVal" style="color:var(--accent)">--°</strong>
+        Coord: <strong id="mapCoordVal" style="color:#fff">-- , --</strong> •
+        Start: <strong id="mapStartCoordVal" style="color:var(--warn)">Belum diset</strong> •
+        Dist: <strong id="mapDistVal" style="color:var(--accent-2)">0.0 m</strong>
       </div>
     </div>
   </div>
@@ -225,1042 +176,415 @@
   <div id="viewDrag" class="hidden">
     <div class="controls">
       <button class="primary" id="btnGps">Mulai GPS + IMU</button>
-      <button id="btnCalGps">Kalibrasi GPS</button>
-      <button class="success" id="btnRestartRun">Mulai Ulang</button>
+      <button class="success" id="btnRestartRun">Ulang</button>
       <button class="warn" id="btnStopRun">Stop</button>
       <button class="danger" id="btnResetRun">Reset</button>
       <button id="btnSim">Simulasi</button>
-      <button id="btnExportDrag">Ekspor CSV</button>
+      <button id="btnExportDrag">CSV</button>
     </div>
-
     <div class="card">
       <div class="row-between" style="padding:0 0 8px 0;border:none;">
-        <div class="label" style="margin:0;">Target Jarak (Multi-Select &amp; Kustom, Bebas Arah)</div>
+        <div class="label" style="margin:0;">Target Jarak</div>
         <span class="pill" id="finishTargetBadge">FINISH: 402m</span>
       </div>
       <div class="chips" id="targetChips"></div>
       <div class="custom-row">
-        <input type="number" id="customDistInput" placeholder="Jarak (m), mis. 300" min="10" max="10000" step="1" style="flex:1;min-width:130px;" />
-        <input type="text" id="customLabelInput" placeholder="Label (opsional)" maxlength="14" style="width:130px;" />
-        <button type="button" id="btnAddDist">+ Tambah Jarak</button>
-        <button type="button" id="btnRemoveCustom" class="danger">Hapus Kustom</button>
+        <input type="number" id="customDistInput" placeholder="Jarak (m)" min="10" max="10000" style="flex:1;min-width:120px;" />
+        <button type="button" id="btnAddDist">+ Tambah</button>
       </div>
     </div>
-
     <div class="card">
-      <div class="row-between" style="padding:0 0 10px 0;border:none;">
-        <div class="label" style="margin:0;">Telemetry Fusion</div>
-        <span class="pill" id="checkBadge">CHK 6m: --</span>
-      </div>
       <div class="gauge-wrap">
         <div class="gauge">
           <svg viewBox="0 0 120 120">
             <circle cx="60" cy="60" r="50" fill="none" stroke="#182235" stroke-width="10" stroke-dasharray="235 314" stroke-linecap="round"/>
-            <circle id="gaugeArc" cx="60" cy="60" r="50" fill="none" stroke="url(#gGrad)" stroke-width="10" stroke-dasharray="235 314" stroke-dashoffset="235" stroke-linecap="round"/>
-            <defs>
-              <linearGradient id="gGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#00e5ff"/>
-                <stop offset="100%" stop-color="#00ffa3"/>
-              </linearGradient>
-            </defs>
+            <circle id="gaugeArc" cx="60" cy="60" r="50" fill="none" stroke="#00e5ff" stroke-width="10" stroke-dasharray="235 314" stroke-dashoffset="235" stroke-linecap="round"/>
           </svg>
-          <div class="gauge-center">
-            <div class="speed-big" id="speedVal">0.0</div>
-            <div class="unit">KM/H</div>
-          </div>
+          <div class="gauge-center"><div class="speed-big" id="speedVal">0.0</div><div class="unit">KM/H</div></div>
         </div>
-        <div>
-          <div class="kpi-grid">
-            <div class="kpi"><span>V-Max</span><strong id="vmaxVal">0.0 km/h</strong></div>
-            <div class="kpi"><span>Jarak</span><strong id="distVal">0.0 m</strong></div>
-            <div class="kpi"><span>GPS Acc / Lock</span><strong id="accVal">-- m</strong></div>
-            <div class="kpi"><span>Slope / HDG</span><strong id="qualityVal">-- • --°</strong></div>
-          </div>
+        <div class="kpi-grid">
+          <div class="kpi"><span>V-Max</span><strong id="vmaxVal">0.0 km/h</strong></div>
+          <div class="kpi"><span>Jarak</span><strong id="distVal">0.0 m</strong></div>
+          <div class="kpi"><span>GPS Acc</span><strong id="accVal">-- m</strong></div>
+          <div class="kpi"><span>Slope</span><strong id="slopeVal">-- m</strong></div>
         </div>
       </div>
     </div>
-
-    <div class="card">
-      <div class="label">Akselerasi Kecepatan (LERP)</div>
-      <div class="row-between"><span>0 – 60 km/h</span><strong id="t060">--.-- s</strong></div>
-      <div class="row-between"><span>0 – 100 km/h</span><strong id="t0100">--.-- s</strong></div>
-      <div class="row-between"><span>100 – 200 km/h</span><strong id="t100200">--.-- s</strong></div>
-      <div class="row-between"><span>Perubahan Ketinggian (Slope)</span><strong id="slopeVal">-- m (0.0%)</strong></div>
-    </div>
-
     <div class="splits" id="distanceSplits"></div>
-
+    <div class="card"><canvas id="chart" width="760" height="180"></canvas></div>
     <div class="card">
-      <div class="label">Grafik Kecepatan (km/h) vs Jarak (m)</div>
-      <canvas id="chart" width="760" height="180"></canvas>
-    </div>
-
-    <div class="card">
-      <div class="label">Riwayat Drag Run (Auto-Save)</div>
-      <div style="overflow:auto;max-height:230px;">
-        <table>
-          <thead><tr><th>#</th><th>0-60</th><th>0-100</th><th>Target &amp; Slope</th><th>V-Max</th></tr></thead>
-          <tbody id="historyBody"></tbody>
-        </table>
-      </div>
+      <table><thead><tr><th>#</th><th>0-60</th><th>0-100</th><th>Ringkasan</th><th>V-Max</th></tr></thead><tbody id="historyBody"></tbody></table>
     </div>
   </div>
 
   <div id="viewLap" class="hidden">
     <div class="controls">
-      <button class="success" id="btnLapStart">Start Lap</button>
-      <button class="primary" id="btnLapMark">Catat Lap</button>
-      <button id="btnSetGate">Set Gate GPS+HDG</button>
-      <button id="btnExportLap">Ekspor CSV</button>
+      <button class="success" id="btnLapStart">Start</button>
+      <button class="primary" id="btnLapMark">Catat</button>
+      <button id="btnSetGate">Set Gate</button>
       <button class="warn" id="btnLapStop">Stop</button>
       <button class="danger" id="btnLapReset">Reset</button>
     </div>
     <div class="card">
-      <div class="label">Waktu Lap Berjalan</div>
-      <div class="speed-big" id="lapClock" style="font-size:48px;">00:00.00</div>
-      <div style="font-size:12px;color:var(--muted);margin-top:8px;">
-        Gate: <strong id="gateStatus" style="color:var(--muted)">Belum diset</strong> &bull;
-        Best Lap: <strong id="bestLapVal" style="color:var(--accent-2)">--:--.--</strong> &bull;
-        Lap: <strong id="lapCountVal" style="color:#fff">0</strong>
-      </div>
-    </div>
-    <div class="card">
-      <div class="label">Catatan Putaran (Lap)</div>
-      <div style="overflow:auto;max-height:240px;">
-        <table>
-          <thead><tr><th>Lap</th><th>Waktu Lap</th><th>Delta</th><th>Total</th></tr></thead>
-          <tbody id="lapBody"></tbody>
-        </table>
-      </div>
+      <div class="speed-big" id="lapClock" style="font-size:46px;">00:00.00</div>
+      <div style="font-size:12px;color:var(--muted);margin-top:8px;">Best: <strong id="bestLapVal">--:--.--</strong> • Lap: <strong id="lapCountVal">0</strong></div>
+      <table style="margin-top:10px;"><thead><tr><th>Lap</th><th>Waktu</th><th>Total</th></tr></thead><tbody id="lapBody"></tbody></table>
     </div>
   </div>
 
   <div id="viewSpeed" class="hidden">
     <div class="controls">
-      <button class="primary" id="btnGpsSpeed">Aktifkan GPS</button>
+      <button class="primary" id="btnGpsSpeed">GPS</button>
       <button id="btnMotion">G-Sensor</button>
       <button id="btnCompass">Kompas</button>
-      <button id="btnCalImu">Kalibrasi IMU</button>
-      <button id="btnDiag">Uji Sensor</button>
-      <button class="danger" id="btnResetSpeed">Reset Max</button>
     </div>
     <div class="card">
-      <div class="label">Speedometer GPS</div>
-      <div class="speed-big" id="speedOnlyVal" style="font-size:48px;">0.0 <span class="unit">KM/H</span></div>
-      <div style="font-size:13px;color:var(--muted);margin-top:8px;">
-        Top Speed: <strong id="speedOnlyMax" style="color:var(--accent-2)">0.0 km/h</strong> &bull;
-        Heading: <strong id="headingVal" style="color:var(--accent)">--°</strong>
-      </div>
-    </div>
-    <div class="card">
-      <div class="label">Diagnostik Sensor</div>
-      <div class="row-between"><span>Dukungan API HP</span><strong id="diagSupportVal">Belum diuji</strong></div>
-      <div class="row-between"><span>Kalibrasi GPS</span><strong id="gpsCalDetail">Belum dikalibrasi</strong></div>
-      <div class="row-between"><span>Kompas / Magnetik</span><strong id="magStatusVal">Standby</strong></div>
-      <div class="row-between"><span>G-Force / Peak</span><strong id="gforceVal">0.00 g / 0.00 g</strong></div>
-      <div class="row-between"><span>Akurasi GPS (EMA)</span><strong id="accSpeedVal">-- m</strong></div>
+      <div class="speed-big" id="speedOnlyVal" style="font-size:46px;">0.0 <span class="unit">KM/H</span></div>
+      <div style="font-size:12px;color:var(--muted);margin-top:8px;">Max: <strong id="speedOnlyMax">0.0 km/h</strong> • HDG: <strong id="headingVal">--°</strong> • G: <strong id="gforceVal">0.00 g</strong></div>
     </div>
   </div>
 
   <div id="viewSettings" class="hidden">
     <div class="card">
-      <div class="label">Setingan Start, Minimal Jarak, Preset Lintasan &amp; Backup</div>
-      <div class="row-between">
-        <span>Mode Titik Start</span>
-        <select id="startModeSelect">
-          <option value="auto" selected>Otomatis (GPS)</option>
-          <option value="manual">Manual (Kunci)</option>
-        </select>
-      </div>
-      <div class="row-between">
-        <span>Koordinat Start (HP / Manual)</span>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;">
-          <input type="number" id="manualLatInput" placeholder="Lat" step="0.000001" style="width:105px;" />
-          <input type="number" id="manualLonInput" placeholder="Lon" step="0.000001" style="width:105px;" />
-          <button type="button" id="btnFetchPhoneStart">Ambil GPS HP</button>
-          <button type="button" id="btnApplyManualStart">Simpan</button>
-        </div>
-      </div>
-      <div class="row-between">
-        <span>Simpan Preset Lintasan</span>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;">
-          <input type="text" id="presetNameInput" placeholder="Nama lintasan" maxlength="20" style="width:130px;" />
-          <button type="button" id="btnSavePreset">+ Simpan Preset</button>
-        </div>
-      </div>
-      <div id="presetList" style="margin-bottom:8px;"></div>
-      <div class="row-between">
-        <span>Visual Target di Peta</span>
-        <select id="targetGuideSelect">
-          <option value="ring" selected>Radius Jarak (Tanpa Arah Kompas)</option>
-          <option value="bearing">Garis Arah Kompas/Track</option>
-        </select>
-      </div>
-      <div class="row-between">
-        <div>
-          <span>Minimal Jarak Terbaca (0–100 m)</span>
-          <div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap;">
-            <button type="button" class="chip" onclick="setMinDist(0)">0 m</button>
-            <button type="button" class="chip" onclick="setMinDist(6)">6 m</button>
-            <button type="button" class="chip" onclick="setMinDist(50)">50 m</button>
-            <button type="button" class="chip" onclick="setMinDist(100)">100 m</button>
-          </div>
-        </div>
-        <input type="number" id="minUnreadDistInput" value="6" min="0" max="100" step="0.5" style="width:92px;text-align:right;" />
-      </div>
-      <div class="row-between">
-        <span>Trigger Start</span>
-        <select id="sensSelect">
-          <option value="0.5" selected>Ultra (0.5 km/h)</option>
-          <option value="1.0">Tinggi (1.0 km/h)</option>
-          <option value="2.0">Normal (2.0 km/h)</option>
-        </select>
-      </div>
-      <div class="row-between">
-        <span>Countdown Start</span>
-        <select id="countdownSelect">
-          <option value="0" selected>Langsung (0s)</option>
-          <option value="3">3 Detik</option>
-          <option value="5">5 Detik</option>
-        </select>
-      </div>
-      <div class="row-between">
-        <span>Bobot Fusion IMU (0–0.5)</span>
-        <input type="number" id="imuWeightInput" value="0.22" min="0" max="0.5" step="0.05" style="width:84px;text-align:right;" />
-      </div>
-      <div class="row-between">
-        <span>Batas Akurasi GPS Maks (m)</span>
-        <input type="number" id="maxAccInput" value="35" min="3" max="150" step="1" style="width:84px;text-align:right;" />
-      </div>
-      <div class="row-between">
-        <span>1-ft Rollout (0.3048 m)</span>
-        <button id="btnRollout" class="active">ON</button>
-      </div>
-      <div class="row-between">
-        <span>Audio Beep &amp; Getar</span>
-        <button id="btnAudio" class="active">ON</button>
-      </div>
-      <div class="row-between">
-        <span>Jaga Layar Tetap Menyala</span>
-        <button id="btnWake" class="active">ON</button>
-      </div>
-      <div class="row-between">
-        <span>Backup / Restore Riwayat (JSON)</span>
-        <div style="display:flex;gap:6px;">
-          <button id="btnExportJson">Ekspor</button>
-          <button id="btnImportJson">Impor</button>
-          <input type="file" id="jsonFileInput" accept="application/json" class="hidden" />
-        </div>
-      </div>
-      <div class="row-between">
-        <span>Reset Pengaturan &amp; Cache</span>
-        <div style="display:flex;gap:6px;"><button id="btnResetPrefs" class="warn">Reset Prefs</button><button id="btnForceReload" class="primary">Paksa Update</button></div>
-      </div>
-      <div class="row-between">
-        <span>Hapus Semua Riwayat Drag Run</span>
-        <button id="btnClearAll" class="danger">Hapus Data</button>
-      </div>
-      <div style="font-size:11px;color:var(--muted);margin-top:8px;">
-        Catatan privasi: file ekspor CSV/JSON dapat memuat koordinat GPS &amp; riwayat run. Periksa sebelum dibagikan ke grup.
-      </div>
+      <div class="row-between"><span>Mode Start</span><select id="startModeSelect"><option value="auto">AUTO</option><option value="manual">MANUAL</option></select></div>
+      <div class="row-between"><span>Audio</span><button id="btnAudio" class="active">ON</button></div>
+      <div class="row-between"><span>Rollout 1-ft</span><button id="btnRollout" class="active">ON</button></div>
+      <div class="row-between"><span>Backup JSON</span><div style="display:flex;gap:6px;"><button id="btnExportJson">Ekspor</button><button id="btnImportJson">Impor</button><input type="file" id="jsonFileInput" accept="application/json" class="hidden" /></div></div>
+      <div class="row-between"><span>Hapus Riwayat</span><button id="btnClearAll" class="danger">Hapus</button></div>
     </div>
   </div>
 </div>
-
 <div class="toast" id="toastBox"></div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <script>
-const BUILD_VERSION = "v1.8";
-const DEFAULT_TARGETS = [
-  { key:"60ft",  label:"60 ft",       short:"60ft",  m:18.288 },
-  { key:"100m",  label:"100 m",       short:"100m",  m:100.0 },
-  { key:"201m",  label:"201 m (1/8)", short:"201m",  m:201.168 },
-  { key:"402m",  label:"402 m (1/4)", short:"402m",  m:402.336 },
-  { key:"500m",  label:"500 m",       short:"500m",  m:500.0 },
-  { key:"1000m", label:"1000 m",      short:"1000m", m:1000.0 }
-];
-const $ = id => document.getElementById(id);
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const K = { targets: "rbx2_targets", runs: "rbx2_runs", startMode: "rbx2_start_mode", manualStart: "rbx2_manual_start", audio: "rbx2_audio" };
+  const readJSON = (k, fb) => { try { const v = JSON.parse(localStorage.getItem(k) || "null"); return v ?? fb; } catch { return fb; } };
+  const writeJSON = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
 
-const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-const isAndroid = /Android/i.test(navigator.userAgent);
-$("homePlatform").textContent = `${isIOS ? "iOS" : isAndroid ? "Android" : "Web"} • ${BUILD_VERSION}`;
+  const DEFAULTS = [
+    { key: "60ft", short: "60ft", m: 18.288 },
+    { key: "100m", short: "100m", m: 100 },
+    { key: "201m", short: "201m", m: 201.168 },
+    { key: "402m", short: "402m", m: 402.336 },
+    { key: "1000m", short: "1000m", m: 1000 }
+  ];
 
-try {
-  const manifestBlob = new Blob([JSON.stringify({ name:"RaceBox Pro Telemetry", short_name:"RaceBox Pro", start_url:"./", display:"standalone", background_color:"#05080f", theme_color:"#05080f", icons:[] })], { type:"application/json" });
-  $("dynManifest").href = URL.createObjectURL(manifestBlob);
-} catch (_) {}
+  let selectedKeys = readJSON(K.targets, ["201m", "402m"]);
+  if (!Array.isArray(selectedKeys) || !selectedKeys.length) selectedKeys = ["201m", "402m"];
+  let customTargets = [];
+  let runs = readJSON(K.runs, []);
+  if (!Array.isArray(runs)) runs = [];
+  let startMode = localStorage.getItem(K.startMode) === "manual" ? "manual" : "auto";
+  let guideMode = "ring";
+  let audioEnabled = localStorage.getItem(K.audio) !== "0";
+  let rollout = true;
 
-let audioCtx = null;
-let audioEnabled = localStorage.getItem("racebox_audio") !== "0";
-function playCue(freq = 880, duration = 0.12, vibrateMs = 40) {
-  if (!audioEnabled) return;
-  try {
-    if (navigator.vibrate) navigator.vibrate(vibrateMs);
-    const AC = window.AudioContext || window.webkitAudioContext;
-    if (!AC) return;
-    if (!audioCtx) audioCtx = new AC();
-    if (audioCtx.state === "suspended") audioCtx.resume();
-    const osc = audioCtx.createOscillator();
-    const gain = audioCtx.createGain();
-    osc.type = "triangle";
-    osc.frequency.value = freq;
-    gain.gain.value = 0.12;
-    osc.connect(gain); gain.connect(audioCtx.destination);
-    osc.start(); osc.stop(audioCtx.currentTime + duration);
-  } catch (_) {}
-}
+  let armed = false, running = false, finished = false;
+  let watchId = null, mapWatchId = null, simTimer = null;
+  let startMs = 0, lastMs = 0, lastLat = null, lastLon = null, lastAlt = null, startAlt = null;
+  let prevV = 0, prevDist = 0, dist = 0, vmax = 0, emaAcc = null, currentHeading = null;
+  let t60 = null, t100 = null, splitRes = {}, trace = [];
 
-let toastTimer = null;
-function showToast(msg) {
-  const el = $("toastBox");
-  el.textContent = msg;
-  el.classList.add("show");
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
-}
+  const haversine = (a, b, c, d) => {
+    const R = 6371000, r = Math.PI / 180;
+    const x = Math.sin(((c - a) * r) / 2) ** 2 + Math.cos(a * r) * Math.cos(c * r) * Math.sin(((d - b) * r) / 2) ** 2;
+    return 2 * R * Math.atan2(Math.sqrt(x), Math.sqrt(1 - x));
+  };
+  const toast = (msg) => { const el = $("toastBox"); el.textContent = msg; el.classList.add("show"); clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove("show"), 1800); };
+  const getTargets = () => [...DEFAULTS, ...customTargets].filter((d) => selectedKeys.includes(d.key)).sort((a, b) => a.m - b.m);
+  const getFinish = () => getTargets().slice(-1)[0] || DEFAULTS[3];
 
-let customTargets = JSON.parse(localStorage.getItem("racebox_custom_targets_v1") || "[]");
-let selectedKeys = JSON.parse(localStorage.getItem("racebox_targets_v1") || '["201m","402m"]');
-if (!Array.isArray(selectedKeys) || selectedKeys.length === 0) selectedKeys = ["201m", "402m"];
-
-let presets = JSON.parse(localStorage.getItem("racebox_track_presets_v1") || "[]");
-if (!Array.isArray(presets)) presets = [];
-
-let minUnreadDist = parseFloat(localStorage.getItem("racebox_min_unread_m") || "6");
-if (!Number.isFinite(minUnreadDist) || minUnreadDist < 0 || minUnreadDist > 100) minUnreadDist = 6;
-
-let startMode = localStorage.getItem("racebox_start_mode") === "manual" ? "manual" : "auto";
-let targetGuideMode = localStorage.getItem("racebox_target_guide") === "bearing" ? "bearing" : "ring";
-let lockHeading = false;
-
-let map = null, mapPolyline = null, mapCurMarker = null, mapStartMarker = null;
-let mapTargetMarkers = [], mapGuideLine = null, trackHeading = null, prevMapCoord = null;
-let tileErrorCount = 0, forceOfflineMap = false;
-let mapCoords = [], mapTotalDist = 0, lastMapCoord = null, startCoord = null;
-
-let rollout = true, wakeEnabled = true, wakeLock = null, hasLinearAcc = false;
-let armed = false, running = false, finished = false;
-let watchId = null, simTimer = null, cdTimer = null, motionAttached = false, compassAttached = false;
-let startMs = 0, lastMs = 0, lastGpsEpoch = 0, lastImuMs = 0;
-let lastLat = null, lastLon = null, lastAlt = null, startAlt = null, emaAcc = null;
-let prevV = 0, prevDist = 0, dist = 0, vmax = 0, peakG = 0, headingJumpCount = 0;
-let fusedSpeedMs = 0, imuBiasG = 0, gSamples = [], calibratingImu = false;
-let gpsCalibrated = false, gpsCalAccAvg = null;
-let currentHeading = null, prevHeading = null;
-let t60 = null, t100 = null, t100At = null, t200 = null;
-let checkMinDist = null, splitRes = {}, trace = [];
-let runs = JSON.parse(localStorage.getItem("racebox_runs_v14") || "[]");
-
-function setAudioEnabled(on) {
-  audioEnabled = !!on;
-  localStorage.setItem("racebox_audio", audioEnabled ? "1" : "0");
-  $("btnAudio").textContent = audioEnabled ? "ON" : "OFF";
-  $("btnAudio").classList.toggle("active", audioEnabled);
-}
-
-function setStartMode(mode) {
-  startMode = mode === "manual" ? "manual" : "auto";
-  localStorage.setItem("racebox_start_mode", startMode);
-  $("startModeSelect").value = startMode;
-  $("btnMapStartMode").textContent = "Start: " + startMode.toUpperCase();
-  $("btnMapStartMode").classList.toggle("active", startMode === "auto");
-  $("homeStartMode").textContent = startMode.toUpperCase();
-  $("mapHintPill").textContent = startMode === "manual"
-    ? "Mode MANUAL: tap peta / set GPS HP"
-    : "Mode AUTO: Start GPS otomatis saat run";
-}
-
-function setTargetGuideMode(mode) {
-  targetGuideMode = mode === "bearing" ? "bearing" : "ring";
-  localStorage.setItem("racebox_target_guide", targetGuideMode);
-  $("targetGuideSelect").value = targetGuideMode;
-  $("btnMapGuideMode").textContent = targetGuideMode === "ring" ? "Target: JARAK (RING)" : "Target: ARAH KOMPAS";
-  $("btnMapGuideMode").classList.toggle("active", targetGuideMode === "ring");
-  syncTargetMarkersOnMap();
-  drawOfflineRadar();
-}
-
-function setMinDist(val) {
-  const n = parseFloat(val);
-  if (!Number.isFinite(n) || n < 0 || n > 100) return;
-  minUnreadDist = Number(n.toFixed(1));
-  localStorage.setItem("racebox_min_unread_m", String(minUnreadDist));
-  $("minUnreadDistInput").value = String(minUnreadDist);
-  $("homeMinDist").textContent = minUnreadDist + " m";
-  if (!running) $("checkBadge").textContent = `CHK ${minUnreadDist}m: --`;
-}
-
-function renderPresets() {
-  const box = $("presetList");
-  if (!box) return;
-  if (!presets.length) {
-    box.innerHTML = `<div style="font-size:12px;color:var(--muted);">Belum ada preset lintasan tersimpan.</div>`;
-    return;
+  function download(name, text, type) {
+    const blob = new Blob([text], { type });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1200);
   }
-  box.innerHTML = presets.map((p, idx) => `
-    <div class="row-between">
-      <div><strong>${p.name}</strong> <span style="font-size:11px;color:var(--muted);">(${p.lat.toFixed(5)}, ${p.lon.toFixed(5)})</span></div>
-      <div style="display:flex;gap:6px;">
-        <button type="button" onclick="applyPreset(${idx})">Pakai</button>
-        <button type="button" class="danger" onclick="deletePreset(${idx})">Hapus</button>
-      </div>
-    </div>
-  `).join("");
-}
 
-window.applyPreset = function(idx) {
-  const p = presets[idx];
-  if (!p) return;
-  setStartMode("manual");
-  applyStartCoord(p.lat, p.lon, true);
-  if (Array.isArray(p.targets) && p.targets.length) {
-    selectedKeys = p.targets;
-    localStorage.setItem("racebox_targets_v1", JSON.stringify(selectedKeys));
-    renderTargetUI();
+  function beep(freq = 880) {
+    if (!audioEnabled) return;
+    try {
+      if (navigator.vibrate) navigator.vibrate(35);
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      const ctx = beep._ctx || (beep._ctx = new AC());
+      const osc = ctx.createOscillator(), g = ctx.createGain();
+      osc.frequency.value = freq; g.gain.value = 0.1;
+      osc.connect(g); g.connect(ctx.destination); osc.start(); osc.stop(ctx.currentTime + 0.12);
+    } catch {}
   }
-  showToast(`Preset "${p.name}" aktif`);
-};
 
-window.deletePreset = function(idx) {
-  presets.splice(idx, 1);
-  localStorage.setItem("racebox_track_presets_v1", JSON.stringify(presets));
-  renderPresets();
-};
+  // Map controller (isolated watchId)
+  const mapCtrl = {
+    map: null, poly: null, cur: null, startMarker: null, layers: [],
+    coords: [], totalDist: 0, lastCoord: null, forceOffline: false, userPanUntil: 0,
+    startCoord: readJSON(K.manualStart, null),
+    init() {
+      if (this.map) { try { this.map.invalidateSize(); } catch {} return; }
+      if (typeof L === "undefined") return this.setOffline(true);
+      try {
+        this.map = L.map("mapBox", { tap: false }).setView(this.startCoord || [-7.08, 110.91], 15);
+        this.map.on("movestart zoomstart dragstart", () => { this.userPanUntil = performance.now() + 5000; });
+        const tl = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19 });
+        let errs = 0;
+        tl.on("tileerror", () => { if (++errs >= 3) this.setOffline(true); });
+        tl.addTo(this.map);
+        this.poly = L.polyline([], { color: "#00e5ff", weight: 4, interactive: false }).addTo(this.map);
+        this.map.on("click", (e) => { if (startMode === "manual") { this.setStart(e.latlng.lat, e.latlng.lng, true); toast("Start manual diset"); } });
+        if (this.startCoord) this.setStart(this.startCoord[0], this.startCoord[1], false);
+      } catch { this.setOffline(true); }
+    },
+    setOffline(off) {
+      this.forceOffline = !!off;
+      $("mapFallbackCanvas").style.display = this.forceOffline ? "block" : "none";
+      $("mapBox").style.display = this.forceOffline ? "none" : "block";
+      $("btnMapMode").textContent = this.forceOffline ? "Mode: Offline" : "Mode: Online";
+      this.drawRadar();
+    },
+    setStart(lat, lon, persist) {
+      this.startCoord = [lat, lon];
+      if (persist) writeJSON(K.manualStart, this.startCoord);
+      $("mapStartCoordVal").textContent = `${lat.toFixed(5)}, ${lon.toFixed(5)}`;
+      if (this.map && !this.forceOffline) {
+        if (this.startMarker) this.map.removeLayer(this.startMarker);
+        this.startMarker = L.circleMarker(this.startCoord, { radius: 8, color: "#ffb020", interactive: false }).addTo(this.map);
+        this.layers.forEach((l) => this.map.removeLayer(l)); this.layers = [];
+        if (guideMode === "ring") {
+          getTargets().forEach((d) => this.layers.push(L.circle(this.startCoord, { radius: d.m, color: "#00ffa3", weight: 1.5, fill: false, interactive: false }).addTo(this.map)));
+        }
+      }
+      this.drawRadar();
+    },
+    update(lat, lon) {
+      if (this.lastCoord) {
+        const s = haversine(this.lastCoord[0], this.lastCoord[1], lat, lon);
+        if (s > 0.5 && s < 150) this.totalDist += s;
+      }
+      this.lastCoord = [lat, lon];
+      if (!this.startCoord && startMode === "auto") this.setStart(lat, lon, false);
+      this.coords.push([lat, lon]);
+      if (this.coords.length > 1500) this.coords.shift();
+      $("mapCoordVal").textContent = `${lat.toFixed(5)}, ${lon.toFixed(5)}`;
+      $("mapDistVal").textContent = `${this.totalDist.toFixed(1)} m`;
+      if (this.map && !this.forceOffline) {
+        this.poly.setLatLngs(this.coords);
+        if (!this.cur) this.cur = L.circleMarker([lat, lon], { radius: 7, color: "#00ffa3", interactive: false }).addTo(this.map);
+        else this.cur.setLatLng([lat, lon]);
+        if (mapWatchId !== null && performance.now() > this.userPanUntil) this.map.panTo([lat, lon], { animate: false });
+      }
+      this.drawRadar();
+    },
+    drawRadar() {
+      const c = $("mapFallbackCanvas"), ctx = c.getContext("2d");
+      ctx.fillStyle = "#070d19"; ctx.fillRect(0, 0, c.width, c.height);
+      const o = this.startCoord || this.coords[0]; if (!o) return;
+      const toXY = (lat, lon) => [c.width / 2 + (lon - o[1]) * 111320 * Math.cos(o[0] * Math.PI / 180) * 1.4, c.height / 2 - (lat - o[0]) * 110540 * 1.4];
+      if (this.coords.length) {
+        ctx.strokeStyle = "#00e5ff"; ctx.lineWidth = 3; ctx.beginPath();
+        this.coords.forEach(([a, b], i) => { const [x, y] = toXY(a, b); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); });
+        ctx.stroke();
+      }
+    },
+    toggleWatch() {
+      if (!navigator.geolocation) return alert("GPS tidak tersedia.");
+      if (mapWatchId !== null) { navigator.geolocation.clearWatch(mapWatchId); mapWatchId = null; $("btnMapTrack").textContent = "Mulai Track GPS"; return; }
+      this.init();
+      $("btnMapTrack").textContent = "Stop Track GPS";
+      mapWatchId = navigator.geolocation.watchPosition((p) => this.update(p.coords.latitude, p.coords.longitude), null, { enableHighAccuracy: true, maximumAge: 0 });
+    }
+  };
 
-function getAllTargets() { return [...DEFAULT_TARGETS, ...customTargets].sort((a, b) => a.m - b.m); }
-function getActiveTargets() { return getAllTargets().filter(d => selectedKeys.includes(d.key)); }
-function getFinishTarget() { const a = getActiveTargets(); return a[a.length - 1] || DEFAULT_TARGETS[3]; }
+  function openView(name) {
+    ["viewHome", "viewMaps", "viewDrag", "viewLap", "viewSpeed", "viewSettings"].forEach((id) => $(id).classList.add("hidden"));
+    $("view" + name[0].toUpperCase() + name.slice(1)).classList.remove("hidden");
+    $("btnHome").classList.toggle("hidden", name === "home");
+    if (name === "maps") { mapCtrl.init(); setTimeout(() => { try { mapCtrl.map && mapCtrl.map.invalidateSize(); } catch {} }, 120); }
+    if (name === "drag") { renderHistory(); drawChart(); }
+  }
+  $("btnHome").onclick = () => openView("home");
+  document.querySelectorAll("[data-view]").forEach((b) => b.onclick = () => openView(b.dataset.view));
 
-function haversine(lat1, lon1, lat2, lon2) {
-  const R = 6371000, rad = Math.PI / 180;
-  const dLat = (lat2 - lat1) * rad, dLon = (lon2 - lon1) * rad;
-  const a = Math.sin(dLat/2)**2 + Math.cos(lat1*rad)*Math.cos(lat2*rad)*Math.sin(dLon/2)**2;
-  return 2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-}
-
-function destinationPoint(lat, lon, distanceMeters, bearingDeg) {
-  const R = 6371000, brng = (bearingDeg * Math.PI) / 180;
-  const lat1 = (lat * Math.PI) / 180, lon1 = (lon * Math.PI) / 180;
-  const lat2 = Math.asin(Math.sin(lat1) * Math.cos(distanceMeters / R) + Math.cos(lat1) * Math.sin(distanceMeters / R) * Math.cos(brng));
-  const lon2 = lon1 + Math.atan2(Math.sin(brng) * Math.sin(distanceMeters / R) * Math.cos(lat1), Math.cos(distanceMeters / R) - Math.sin(lat1) * Math.sin(lat2));
-  return [(lat2 * 180) / Math.PI, (lon2 * 180) / Math.PI];
-}
-
-function calcBearing(lat1, lon1, lat2, lon2) {
-  const toRad = x => (x * Math.PI) / 180;
-  const y = Math.sin(toRad(lon2 - lon1)) * Math.cos(toRad(lat2));
-  const x = Math.cos(toRad(lat1)) * Math.sin(toRad(lat2)) - Math.sin(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.cos(toRad(lon2 - lon1));
-  return ((Math.atan2(y, x) * 180) / Math.PI + 360) % 360;
-}
-
-function getTargetPoints() {
-  if (!startCoord) return [];
-  const brng = Number.isFinite(trackHeading) ? trackHeading : (Number.isFinite(currentHeading) ? currentHeading : 0);
-  const active = getActiveTargets(), finishKey = getFinishTarget().key;
-  return active.map(d => {
-    const [lat, lon] = destinationPoint(startCoord[0], startCoord[1], d.m, brng);
-    return { ...d, lat, lon, isFinish: d.key === finishKey };
-  });
-}
-
-function syncTargetMarkersOnMap() {
-  if (!map) return;
-  mapTargetMarkers.forEach(m => map.removeLayer(m));
-  mapTargetMarkers = [];
-  if (mapGuideLine) { map.removeLayer(mapGuideLine); mapGuideLine = null; }
-  const active = getActiveTargets(), finishKey = getFinishTarget().key;
-  if (!startCoord || !active.length) return;
-
-  if (targetGuideMode === "ring") {
-    active.forEach(d => {
-      const isFinish = d.key === finishKey;
-      const circle = L.circle(startCoord, {
-        radius: d.m,
-        color: isFinish ? "#ff4d6d" : "#00ffa3",
-        weight: isFinish ? 2.5 : 1.5,
-        dashArray: isFinish ? null : "5 5",
-        fill: false,
-        interactive: false
-      }).addTo(map);
-      mapTargetMarkers.push(circle);
-      const edgePt = destinationPoint(startCoord[0], startCoord[1], d.m, 0);
-      const lbl = L.marker(edgePt, {
-        interactive: false,
-        icon: L.divIcon({ className: "", html: `<div class="map-label">${d.short}</div>`, iconSize: [44, 18], iconAnchor: [22, 9] })
-      }).addTo(map);
-      mapTargetMarkers.push(lbl);
+  function renderTargets() {
+    $("targetChips").innerHTML = ""; $("distanceSplits").innerHTML = "";
+    const all = [...DEFAULTS, ...customTargets].sort((a, b) => a.m - b.m);
+    all.forEach((d) => {
+      const el = document.createElement("button");
+      el.type = "button"; el.className = "chip" + (selectedKeys.includes(d.key) ? " selected" : "");
+      el.textContent = (selectedKeys.includes(d.key) ? "✓ " : "+ ") + d.short;
+      el.onclick = () => {
+        if (selectedKeys.includes(d.key)) { if (selectedKeys.length === 1) return; selectedKeys = selectedKeys.filter((k) => k !== d.key); }
+        else selectedKeys.push(d.key);
+        writeJSON(K.targets, selectedKeys); renderTargets();
+      };
+      $("targetChips").appendChild(el);
     });
-    return;
+    getTargets().forEach((d) => {
+      const box = document.createElement("div"); box.className = "split";
+      box.innerHTML = `<div class="dist">${d.short}</div><div class="time" id="t_${d.key}">--.-- s</div><div class="trap" id="v_${d.key}">Trap: --.-</div>`;
+      $("distanceSplits").appendChild(box);
+    });
+    $("finishTargetBadge").textContent = "FINISH: " + getFinish().short;
   }
 
-  const pts = getTargetPoints();
-  mapGuideLine = L.polyline([startCoord, ...pts.map(p => [p.lat, p.lon])], { color: "#ffb020", weight: 2.5, dashArray: "6 6", interactive: false }).addTo(map);
-  pts.forEach(p => {
-    const marker = L.circleMarker([p.lat, p.lon], {
-      radius: p.isFinish ? 9 : 6.5,
-      color: p.isFinish ? "#ff4d6d" : "#00ffa3",
-      fillColor: p.isFinish ? "#ff4d6d" : "#00ffa3",
-      fillOpacity: 0.85,
-      interactive: false
-    }).addTo(map);
-    const lbl = L.marker([p.lat, p.lon], {
-      interactive: false,
-      icon: L.divIcon({ className: "", html: `<div class="map-label">${p.short}</div>`, iconSize: [44, 18], iconAnchor: [22, -8] })
-    }).addTo(map);
-    mapTargetMarkers.push(marker, lbl);
-  });
-}
+  function resetRun() {
+    running = false; finished = false; startMs = 0; lastMs = 0; prevV = 0; prevDist = 0; dist = 0; vmax = 0;
+    t60 = null; t100 = null; splitRes = {}; trace = []; lastLat = null; lastLon = null; startAlt = null; lastAlt = null;
+    $("speedVal").textContent = "0.0"; $("vmaxVal").textContent = "0.0 km/h"; $("distVal").textContent = "0.0 m"; $("slopeVal").textContent = "-- m";
+    $("gaugeArc").style.strokeDashoffset = "235";
+    getTargets().forEach((d) => { $(`t_${d.key}`).textContent = "--.-- s"; $(`v_${d.key}`).textContent = "Trap: --.-"; });
+    drawChart();
+  }
 
-function drawOfflineRadar() {
-  const c = $("mapFallbackCanvas");
-  if (!c) return;
-  const ctx = c.getContext("2d");
-  ctx.clearRect(0, 0, c.width, c.height);
-  ctx.fillStyle = "#070d19"; ctx.fillRect(0, 0, c.width, c.height);
-  ctx.strokeStyle = "rgba(0,229,255,.12)"; ctx.lineWidth = 1;
-  for (let x = 0; x < c.width; x += 40) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, c.height); ctx.stroke(); }
-  for (let y = 0; y < c.height; y += 40) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(c.width, y); ctx.stroke(); }
-  if (!mapCoords.length && !startCoord) return;
-  const origin = startCoord || mapCoords[0];
-  const scale = 1.4;
-  const toXY = (lat, lon) => [c.width / 2 + (lon - origin[1]) * 111320 * Math.cos(origin[0] * Math.PI / 180) * scale, c.height / 2 - (lat - origin[0]) * 110540 * scale];
-  const active = getActiveTargets(), finishKey = getFinishTarget().key;
-  if (startCoord && active.length) {
-    const sXY = toXY(startCoord[0], startCoord[1]);
-    if (targetGuideMode === "ring") {
-      active.forEach(d => {
-        const isFinish = d.key === finishKey;
-        ctx.strokeStyle = isFinish ? "rgba(255,77,109,.75)" : "rgba(0,255,163,.45)";
-        ctx.setLineDash(isFinish ? [] : [5, 5]);
-        ctx.lineWidth = isFinish ? 2 : 1.2;
-        ctx.beginPath(); ctx.arc(sXY[0], sXY[1], Math.min(150, d.m * scale), 0, Math.PI * 2); ctx.stroke();
-        ctx.fillStyle = isFinish ? "#ff8fa3" : "#00ffa3";
-        ctx.font = "bold 10px sans-serif";
-        ctx.fillText(d.short, sXY[0] + 6, sXY[1] - Math.min(150, d.m * scale) + 12);
-      });
-      ctx.setLineDash([]);
-    } else {
-      const targetPts = getTargetPoints();
-      ctx.strokeStyle = "rgba(255,176,32,.65)"; ctx.setLineDash([6, 6]); ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.moveTo(sXY[0], sXY[1]);
-      targetPts.forEach(p => { const [x, y] = toXY(p.lat, p.lon); ctx.lineTo(x, y); });
-      ctx.stroke(); ctx.setLineDash([]);
-      targetPts.forEach(p => { const [x, y] = toXY(p.lat, p.lon); ctx.fillStyle = p.isFinish ? "#ff4d6d" : "#00ffa3"; ctx.beginPath(); ctx.arc(x, y, p.isFinish ? 7 : 5.5, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = "#f8fafc"; ctx.fillText(p.short, x + 9, y + 4); });
+  function stopDragOnly() {
+    armed = false;
+    if (watchId !== null) { navigator.geolocation.clearWatch(watchId); watchId = null; }
+    if (simTimer !== null) { clearInterval(simTimer); simTimer = null; }
+    $("statusDot").classList.remove("live", "armed");
+  }
+
+  function processSample(rawKmh, nowMs, acc, lat, lon, alt, isSim) {
+    if (!isSim && Number.isFinite(acc)) {
+      emaAcc = emaAcc === null ? acc : emaAcc * 0.7 + acc * 0.3;
+      $("accVal").textContent = `${emaAcc.toFixed(1)} m`;
+      $("homeGpsLock").textContent = emaAcc <= 12 ? `LOCK (±${emaAcc.toFixed(1)}m)` : `WEAK (±${emaAcc.toFixed(1)}m)`;
+      if (emaAcc > 35) return;
     }
-    ctx.fillStyle = "#ffb020"; ctx.beginPath(); ctx.arc(sXY[0], sXY[1], 7, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = "#fff"; ctx.font = "bold 11px sans-serif"; ctx.fillText("START", sXY[0] + 10, sXY[1] + 4);
+    const v = Math.max(0, rawKmh || 0);
+    if (!isSim && Number.isFinite(lat) && Number.isFinite(lon) && mapWatchId === null) mapCtrl.update(lat, lon);
+    $("speedVal").textContent = v.toFixed(1);
+    $("speedOnlyVal").innerHTML = `${v.toFixed(1)} <span class="unit">KM/H</span>`;
+    $("gaugeArc").style.strokeDashoffset = String(235 * (1 - Math.min(1, v / 240)));
+    if (v > vmax) { vmax = v; $("vmaxVal").textContent = `${vmax.toFixed(1)} km/h`; $("speedOnlyMax").textContent = `${vmax.toFixed(1)} km/h`; }
+    if (!armed || finished) return;
+    if (!running) {
+      if (v >= 0.5) { running = true; startMs = nowMs; lastMs = nowMs; lastLat = lat; lastLon = lon; startAlt = alt; lastAlt = alt; $("statusDot").classList.add("live"); beep(920); }
+      return;
+    }
+    const dt = Math.max(0.001, (nowMs - lastMs) / 1000);
+    let step = ((prevV + v) / 2 / 3.6) * dt;
+    if (!isSim && [lat, lon, lastLat, lastLon].every(Number.isFinite)) {
+      const gs = haversine(lastLat, lastLon, lat, lon);
+      if (gs >= 0 && gs < 120) step = gs;
+      lastLat = lat; lastLon = lon; if (Number.isFinite(alt)) lastAlt = alt;
+    }
+    lastMs = nowMs;
+    dist += step;
+    const eff = Math.max(0, dist - (rollout ? 0.3048 : 0));
+    const tCurr = (nowMs - startMs) / 1000, tPrev = Math.max(0, tCurr - dt);
+    $("distVal").textContent = `${eff.toFixed(1)} m`;
+    if (Number.isFinite(startAlt) && Number.isFinite(lastAlt)) $("slopeVal").textContent = `${(lastAlt - startAlt).toFixed(1)} m`;
+    if (t60 === null && prevV < 60 && v >= 60) t60 = tPrev + ((60 - prevV) / Math.max(0.001, v - prevV)) * (tCurr - tPrev);
+    if (t100 === null && prevV < 100 && v >= 100) t100 = tPrev + ((100 - prevV) / Math.max(0.001, v - prevV)) * (tCurr - tPrev);
+    getTargets().forEach((d) => {
+      if (!splitRes[d.key] && prevDist < d.m && eff >= d.m) {
+        splitRes[d.key] = tCurr;
+        $(`t_${d.key}`).textContent = `${tCurr.toFixed(2)} s`;
+        $(`v_${d.key}`).textContent = `Trap: ${v.toFixed(1)}`;
+        beep(d.key === getFinish().key ? 1240 : 660);
+      }
+    });
+    trace.push({ d: eff, v }); if (trace.length > 400) trace.shift();
+    drawChart(); prevV = v; prevDist = eff;
+    if (splitRes[getFinish().key] && (isSim || v < 10)) {
+      stopDragOnly(); finished = true;
+      const summary = getTargets().map((d) => `${d.short}:${splitRes[d.key] ? splitRes[d.key].toFixed(2) + "s" : "-"}`).join(" | ");
+      runs.unshift({ t60: t60 ? t60.toFixed(2) + "s" : "-", t100: t100 ? t100.toFixed(2) + "s" : "-", summary, vmax: vmax.toFixed(1) });
+      runs = runs.slice(0, 100); writeJSON(K.runs, runs); renderHistory(); updateHome(); toast("Run tersimpan");
+    }
   }
-  if (mapCoords.length) {
-    const pts = mapCoords.map(([lat, lon]) => toXY(lat, lon));
-    ctx.strokeStyle = "#00e5ff"; ctx.lineWidth = 3.5; ctx.beginPath();
-    pts.forEach(([x, y], i) => { if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y); });
+
+  function drawChart() {
+    const c = $("chart"), ctx = c.getContext("2d");
+    ctx.clearRect(0, 0, c.width, c.height);
+    if (trace.length < 2) return;
+    const maxD = Math.max(50, trace.slice(-1)[0].d), maxV = Math.max(60, ...trace.map((p) => p.v));
+    ctx.strokeStyle = "#00e5ff"; ctx.lineWidth = 3; ctx.beginPath();
+    trace.forEach((p, i) => { const x = (p.d / maxD) * (c.width - 24) + 12, y = c.height - ((p.v / maxV) * (c.height - 28) + 14); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); });
     ctx.stroke();
-    const last = pts[pts.length - 1];
-    ctx.fillStyle = "#00e5ff"; ctx.beginPath(); ctx.arc(last[0], last[1], 6.5, 0, Math.PI * 2); ctx.fill();
   }
-}
 
-function applyStartCoord(lat, lon, saveManual) {
-  startCoord = [lat, lon];
-  $("manualLatInput").value = lat.toFixed(6);
-  $("manualLonInput").value = lon.toFixed(6);
-  $("mapStartCoordVal").textContent = `${lat.toFixed(5)}, ${lon.toFixed(5)}`;
-  if (saveManual) localStorage.setItem("racebox_manual_start", JSON.stringify(startCoord));
-  if (map) {
-    if (mapStartMarker) map.removeLayer(mapStartMarker);
-    mapStartMarker = L.circleMarker(startCoord, { radius: 8, color: "#ffb020", fillOpacity: 0.9, interactive: false }).addTo(map);
+  function renderHistory() {
+    $("historyBody").innerHTML = runs.length ? runs.map((r, i) => `<tr><td>#${runs.length - i}</td><td>${r.t60}</td><td>${r.t100}</td><td>${r.summary}</td><td>${r.vmax}</td></tr>`).join("") : `<tr><td colspan="5" style="color:var(--muted);text-align:center;">Belum ada run</td></tr>`;
   }
-  syncTargetMarkersOnMap(); drawOfflineRadar();
-}
-
-function fetchPhoneStartCoord(onDone) {
-  if (!navigator.geolocation) return alert("GPS HP tidak tersedia.");
-  $("stateText").textContent = "MENGAMBIL KOORDINAT START GPS HP...";
-  navigator.geolocation.getCurrentPosition(pos => {
-    const { latitude, longitude, accuracy } = pos.coords;
-    setStartMode("manual");
-    applyStartCoord(latitude, longitude, true);
-    if (map && !forceOfflineMap) map.setView([latitude, longitude], 16);
-    $("stateText").textContent = `START GPS HP TERSIMPAN (±${Math.round(accuracy || 0)}m)`;
-    showToast("Koordinat Start GPS HP tersimpan");
-    playCue(740, 0.1, 35);
-    if (typeof onDone === "function") onDone(pos.coords);
-  }, err => {
-    $("stateText").textContent = "GAGAL AMBIL GPS HP: " + err.message;
-    alert("Gagal mengambil koordinat GPS HP: " + err.message);
-  }, { enableHighAccuracy: true, maximumAge: 0, timeout: 10000 });
-}
-
-function setMapMode(offline) {
-  forceOfflineMap = offline;
-  $("mapFallbackCanvas").style.display = offline ? "block" : "none";
-  $("mapBox").style.display = offline ? "none" : "block";
-  $("btnMapMode").textContent = offline ? "Mode: Offline Radar" : "Mode: Online";
-  if (offline) drawOfflineRadar();
-  else if (map) map.invalidateSize();
-}
-
-function initMapIfNeeded() {
-  if (map) return;
-  if (typeof L === "undefined") { setMapMode(true); return; }
-  try {
-    map = L.map("mapBox", { zoomControl: true }).setView(startCoord || [-7.08, 110.91], 15);
-    const layer = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "&copy; OpenStreetMap" });
-    layer.on("tileerror", () => { tileErrorCount++; if (tileErrorCount >= 4) setMapMode(true); });
-    layer.addTo(map);
-    mapPolyline = L.polyline([], { color: "#00e5ff", weight: 4, interactive: false }).addTo(map);
-    map.on("click", e => { if (startMode === "manual") { applyStartCoord(e.latlng.lat, e.latlng.lng, true); showToast("Start manual diperbarui"); } });
-    if (startCoord) applyStartCoord(startCoord[0], startCoord[1], false);
-  } catch (_) { setMapMode(true); }
-}
-
-function updateMapPosition(lat, lon, hdg) {
-  if (!Number.isFinite(lat) || !Number.isFinite(lon)) return;
-  $("mapCoordVal").textContent = `${lat.toFixed(5)}, ${lon.toFixed(5)}`;
-  if (Number.isFinite(hdg)) $("mapHdgVal").textContent = Math.round(hdg) + "°";
-  if (lastMapCoord) { const step = haversine(lastMapCoord[0], lastMapCoord[1], lat, lon); if (step > 0.5 && step < 150) mapTotalDist += step; }
-  lastMapCoord = [lat, lon];
-  if (!startCoord && startMode === "auto") applyStartCoord(lat, lon, false);
-  if (!lockHeading) {
-    if (prevMapCoord && haversine(prevMapCoord[0], prevMapCoord[1], lat, lon) > 4) trackHeading = calcBearing(prevMapCoord[0], prevMapCoord[1], lat, lon);
-    else if (Number.isFinite(hdg)) trackHeading = hdg;
+  function updateHome() {
+    $("homeRunCount").textContent = `${runs.length} Run`;
+    const best = runs.length ? Math.max(...runs.map((r) => parseFloat(r.vmax) || 0)) : 0;
+    $("homeBestVmax").textContent = `${best.toFixed(1)} km/h`;
+    $("homeStartMode").textContent = startMode.toUpperCase();
   }
-  prevMapCoord = [lat, lon];
-  syncTargetMarkersOnMap();
-  if (startCoord) $("mapStartDistVal").textContent = haversine(startCoord[0], startCoord[1], lat, lon).toFixed(1) + " m";
-  $("mapDistVal").textContent = mapTotalDist.toFixed(1) + " m";
-  mapCoords.push([lat, lon]);
-  if (map && !forceOfflineMap) {
-    mapPolyline.setLatLngs(mapCoords);
-    if (!mapCurMarker) mapCurMarker = L.circleMarker([lat, lon], { radius: 7, color: "#00ffa3", fillOpacity: 0.9, interactive: false }).addTo(map);
-    else mapCurMarker.setLatLng([lat, lon]);
-  }
-  if (forceOfflineMap) drawOfflineRadar();
-}
 
-function renderTargetUI() {
-  $("targetChips").innerHTML = ""; $("distanceSplits").innerHTML = "";
-  const all = getAllTargets(), active = getActiveTargets();
-  all.forEach(d => {
-    const isSel = selectedKeys.includes(d.key);
-    const chip = document.createElement("button");
-    chip.type = "button"; chip.className = "chip" + (isSel ? " selected" : "");
-    chip.textContent = (isSel ? "✓ " : "+ ") + d.short;
-    chip.onclick = () => {
-      if (selectedKeys.includes(d.key)) { if (selectedKeys.length === 1) return alert("Minimal pilih 1 target jarak."); selectedKeys = selectedKeys.filter(k => k !== d.key); }
-      else selectedKeys.push(d.key);
-      localStorage.setItem("racebox_targets_v1", JSON.stringify(selectedKeys));
-      renderTargetUI();
-    };
-    $("targetChips").appendChild(chip);
-  });
-  active.forEach(d => {
-    const el = document.createElement("div"); el.className = "split";
-    el.innerHTML = `<div class="dist">${d.label}</div><div class="time" id="t_${d.key}">--.-- s</div><div class="trap" id="v_${d.key}">Trap: --.- km/h</div>`;
-    $("distanceSplits").appendChild(el);
-  });
-  $("finishTargetBadge").textContent = "FINISH: " + getFinishTarget().short;
-  $("homeTargetsText").textContent = active.map(d => d.short).join(", ");
-  syncTargetMarkersOnMap(); drawOfflineRadar();
-}
+  $("btnGps").onclick = () => {
+    if (!navigator.geolocation) return alert("GPS tidak tersedia.");
+    stopDragOnly(); resetRun(); armed = true; $("statusDot").classList.add("armed");
+    watchId = navigator.geolocation.watchPosition((p) => processSample((p.coords.speed || 0) * 3.6, performance.now(), p.coords.accuracy, p.coords.latitude, p.coords.longitude, p.coords.altitude, false), null, { enableHighAccuracy: true, maximumAge: 0 });
+  };
+  $("btnRestartRun").onclick = () => { stopDragOnly(); resetRun(); armed = true; $("statusDot").classList.add("armed"); };
+  $("btnStopRun").onclick = () => stopDragOnly();
+  $("btnResetRun").onclick = () => { stopDragOnly(); resetRun(); };
+  $("btnSim").onclick = () => {
+    stopDragOnly(); resetRun(); armed = true; let v = 0;
+    simTimer = setInterval(() => { v += 3.5; processSample(v, performance.now(), 1, null, null, null, true); }, 80);
+  };
+  $("btnAddDist").onclick = () => {
+    const m = parseFloat($("customDistInput").value); if (!Number.isFinite(m) || m < 10) return;
+    const key = "c_" + Math.round(m); customTargets = customTargets.filter((x) => x.key !== key).concat({ key, short: `${Math.round(m)}m`, m });
+    if (!selectedKeys.includes(key)) selectedKeys.push(key);
+    writeJSON(K.targets, selectedKeys); $("customDistInput").value = ""; renderTargets();
+  };
+  $("btnExportDrag").onclick = () => {
+    const rows = [["Run", "0-60", "0-100", "Summary", "V-Max"]].concat(runs.map((r, i) => [runs.length - i, r.t60, r.t100, r.summary, r.vmax]));
+    download("drag_runs.csv", rows.map((r) => r.map((x) => `"${String(x).replace(/"/g, '""')}"`).join(",")).join("\n"), "text/csv");
+  };
 
-function angleDiffDeg(a, b) { let d = Math.abs(a - b) % 360; return d > 180 ? 360 - d : d; }
-function setGauge(kmh) { $("gaugeArc").style.strokeDashoffset = String(235 * (1 - Math.max(0, Math.min(1, kmh / 240)))); }
-function setDot(mode) { const d = $("statusDot"); d.classList.remove("live", "armed"); if (mode === "live") d.classList.add("live"); if (mode === "armed") d.classList.add("armed"); }
-async function requestWake() { if (!wakeEnabled || !("wakeLock" in navigator)) return; try { if (!wakeLock) wakeLock = await navigator.wakeLock.request("screen"); } catch (_) {} }
-async function releaseWake() { try { if (wakeLock) { await wakeLock.release(); wakeLock = null; } } catch (_) {} }
-function updateHomeStats() {
-  $("homeRunCount").textContent = runs.length + " Run";
-  const bestV = runs.length ? Math.max(...runs.map(r => parseFloat(r.vmax) || 0)) : 0;
-  $("homeBestVmax").textContent = bestV.toFixed(1) + " km/h";
-  $("homeMinDist").textContent = minUnreadDist + " m";
-  $("homeStartMode").textContent = startMode.toUpperCase();
-}
-function openView(name) {
-  ["viewHome","viewMaps","viewDrag","viewLap","viewSpeed","viewSettings"].forEach(v => $(v).classList.add("hidden"));
-  $("btnHome").classList.toggle("hidden", name === "home");
-  if (name === "home") { $("viewHome").classList.remove("hidden"); $("stateText").textContent = `SIAP • ${BUILD_VERSION}`; updateHomeStats(); }
-  else if (name === "maps") { $("viewMaps").classList.remove("hidden"); $("stateText").textContent = "MODE • MAPS TRACK"; initMapIfNeeded(); setTimeout(() => { if (map && !forceOfflineMap) map.invalidateSize(); syncTargetMarkersOnMap(); drawOfflineRadar(); }, 120); }
-  else if (name === "drag") { $("viewDrag").classList.remove("hidden"); $("stateText").textContent = "MODE • DRAG METER"; renderHistory(); drawChart(); }
-  else if (name === "lap") { $("viewLap").classList.remove("hidden"); $("stateText").textContent = "MODE • LAP TIMER"; }
-  else if (name === "speed") { $("viewSpeed").classList.remove("hidden"); $("stateText").textContent = "MODE • SPEED & SENSORS"; }
-  else if (name === "settings") { $("viewSettings").classList.remove("hidden"); $("stateText").textContent = "PENGATURAN"; renderPresets(); }
-}
-$("btnHome").onclick = () => openView("home");
+  $("btnMapTrack").onclick = () => mapCtrl.toggleWatch();
+  $("btnMapStartMode").onclick = () => { startMode = startMode === "auto" ? "manual" : "auto"; localStorage.setItem(K.startMode, startMode); $("btnMapStartMode").textContent = "Start: " + startMode.toUpperCase(); updateHome(); };
+  $("btnMapSetStart").onclick = () => {
+    if (mapCtrl.lastCoord) { startMode = "manual"; mapCtrl.setStart(mapCtrl.lastCoord[0], mapCtrl.lastCoord[1], true); return; }
+    navigator.geolocation && navigator.geolocation.getCurrentPosition((p) => { startMode = "manual"; mapCtrl.setStart(p.coords.latitude, p.coords.longitude, true); });
+  };
+  $("btnMapGuideMode").onclick = () => { guideMode = guideMode === "ring" ? "bearing" : "ring"; $("btnMapGuideMode").textContent = "Target: " + guideMode.toUpperCase(); if (mapCtrl.startCoord) mapCtrl.setStart(mapCtrl.startCoord[0], mapCtrl.startCoord[1], false); };
+  $("btnMapCenter").onclick = () => { mapCtrl.userPanUntil = 0; if (mapCtrl.map && mapCtrl.lastCoord) mapCtrl.map.setView(mapCtrl.lastCoord, 17); };
+  $("btnMapMode").onclick = () => mapCtrl.setOffline(!mapCtrl.forceOffline);
+  $("btnMapClear").onclick = () => { mapCtrl.coords = []; mapCtrl.totalDist = 0; mapCtrl.lastCoord = null; if (mapCtrl.poly) mapCtrl.poly.setLatLngs([]); mapCtrl.drawRadar(); };
 
-function interpTime(tPrev, tCurr, vPrev, vCurr, target) {
-  if (!Number.isFinite(tPrev) || !Number.isFinite(tCurr) || tCurr <= tPrev) return tCurr;
-  if (vCurr === vPrev) return tCurr;
-  return tPrev + Math.max(0, Math.min(1, (target - vPrev) / (vCurr - vPrev))) * (tCurr - tPrev);
-}
-function resetMetrics() {
-  running = false; finished = false; headingJumpCount = 0; checkMinDist = null;
-  startMs = 0; lastMs = 0; lastGpsEpoch = 0; lastLat = null; lastLon = null; lastAlt = null; startAlt = null;
-  prevV = 0; prevDist = 0; dist = 0; vmax = 0; fusedSpeedMs = 0;
-  t60 = null; t100 = null; t100At = null; t200 = null; splitRes = {}; trace = [];
-  setGauge(0); $("speedVal").textContent = "0.0"; $("vmaxVal").textContent = "0.0 km/h"; $("distVal").textContent = "0.0 m";
-  $("qualityVal").textContent = "-- • --°"; $("checkBadge").textContent = `CHK ${minUnreadDist}m: --`;
-  $("t060").textContent = "--.-- s"; $("t0100").textContent = "--.-- s"; $("t100200").textContent = "--.-- s";
-  $("slopeVal").textContent = "-- m (0.0%)";
-  getActiveTargets().forEach(d => { const tEl = $("t_" + d.key), vEl = $("v_" + d.key); if (tEl) tEl.textContent = "--.-- s"; if (vEl) vEl.textContent = "Trap: --.- km/h"; });
-  drawChart();
-}
-function stopTrackingOnly() {
-  armed = false;
-  if (cdTimer !== null) { clearInterval(cdTimer); cdTimer = null; }
-  if (watchId !== null) { navigator.geolocation.clearWatch(watchId); watchId = null; }
-  if (simTimer !== null) { clearInterval(simTimer); simTimer = null; }
-  releaseWake(); setDot("off"); $("btnGps").textContent = "Mulai GPS + IMU"; $("btnGpsSpeed").textContent = "Aktifkan GPS";
-}
-function getSlopeText(effDist) {
-  if (!Number.isFinite(startAlt) || !Number.isFinite(lastAlt) || effDist < 5) return "-- m (0.0%)";
-  const dAlt = lastAlt - startAlt;
-  const pct = (dAlt / effDist) * 100;
-  return `${dAlt >= 0 ? "+" : ""}${dAlt.toFixed(1)} m (${pct >= 0 ? "+" : ""}${pct.toFixed(1)}%)`;
-}
-function finishDragRun() {
-  if (!running || finished) return; finished = true; running = false;
-  playCue(1180, 0.2, 80);
-  const active = getActiveTargets();
-  const chkText = checkMinDist ? `${checkMinDist.m}m:${checkMinDist.t.toFixed(2)}s | ` : "";
-  const slopeTxt = getSlopeText(Math.max(dist, getFinishTarget().m));
-  const summary = chkText + active.map(d => `${d.short}:${splitRes[d.key] ? splitRes[d.key].t.toFixed(2) + "s" : "-"}`).join(" | ") + ` | Slope:${slopeTxt}`;
-  runs.unshift({ ts: Date.now(), t60: t60 !== null ? t60.toFixed(2) + "s" : "-", t100: t100 !== null ? t100.toFixed(2) + "s" : "-", summary, vmax: vmax.toFixed(1), splits: splitRes });
-  runs = runs.slice(0, 100); localStorage.setItem("racebox_runs_v14", JSON.stringify(runs));
-  renderHistory(); updateHomeStats(); $("stateText").textContent = "SELESAI • RUN TERSIMPAN";
-}
-function fuseSpeedKmh(gpsKmh, isSim) {
-  if (isSim) return gpsKmh;
-  const w = Math.max(0, Math.min(0.5, parseFloat($("imuWeightInput").value) || 0.22));
-  const gpsMs = gpsKmh / 3.6, gain = emaAcc && emaAcc <= 8 ? 1 - w * 0.5 : 1 - w;
-  if (gpsKmh < 1.2 && fusedSpeedMs < 0.7) fusedSpeedMs *= 0.8;
-  fusedSpeedMs = gain * gpsMs + (1 - gain) * Math.max(gpsMs, fusedSpeedMs);
-  return Math.max(0, fusedSpeedMs * 3.6);
-}
-function processSample(rawVKmh, nowMs, epochMs, acc, lat, lon, alt, gpsHeading, isSim) {
-  if (!isSim && epochMs && lastGpsEpoch && epochMs === lastGpsEpoch) return;
-  if (!isSim && epochMs) lastGpsEpoch = epochMs;
-  if (Number.isFinite(acc)) emaAcc = emaAcc === null ? acc : emaAcc * 0.7 + acc * 0.3;
-  const maxAcc = Math.max(3, parseFloat($("maxAccInput").value) || 35);
-  if (!isSim && emaAcc !== null) {
-    const locked = emaAcc <= Math.min(12, maxAcc);
-    $("homeGpsLock").textContent = locked ? `LOCK (±${emaAcc.toFixed(1)}m)` : `WEAK (±${emaAcc.toFixed(1)}m)`;
-    $("homeGpsLock").style.color = locked ? "var(--accent-2)" : "var(--warn)";
-    if (emaAcc > maxAcc) { $("accVal").textContent = emaAcc.toFixed(1) + " LOW"; $("accSpeedVal").textContent = emaAcc.toFixed(1) + " m (LOW)"; return; }
-  }
-  const hdg = Number.isFinite(gpsHeading) ? gpsHeading : currentHeading;
-  if (Number.isFinite(hdg)) { if (prevHeading !== null && angleDiffDeg(prevHeading, hdg) > 45 && rawVKmh < 5) headingJumpCount++; prevHeading = hdg; }
-  const v = fuseSpeedKmh(Math.max(0, Number.isFinite(rawVKmh) ? rawVKmh : 0), isSim);
-  if (!isSim && Number.isFinite(lat) && Number.isFinite(lon)) {
-    updateMapPosition(lat, lon, hdg);
-    if (lapRunning && gateLat !== null && gateLon !== null && nowMs > gateCooldownUntil) {
-      const dGate = haversine(lat, lon, gateLat, gateLon);
-      const hdgOk = gateHdg === null || !Number.isFinite(hdg) || angleDiffDeg(hdg, gateHdg) <= 45;
-      if (dGate <= 18 && hdgOk && v >= 15) {
-        gateCooldownUntil = nowMs + 8000;
-        markLap(nowMs);
-      }
-    }
-  }
-  setGauge(v); $("speedVal").textContent = v.toFixed(1); $("speedOnlyVal").innerHTML = `${v.toFixed(1)} <span class="unit">KM/H</span>`;
-  if (emaAcc !== null) { $("accVal").textContent = emaAcc.toFixed(1) + " m"; $("accSpeedVal").textContent = emaAcc.toFixed(1) + " m"; }
-  const grade = (emaAcc === null) ? "SIM" : emaAcc <= 5 && headingJumpCount < 3 ? "A" : emaAcc <= 15 ? "B" : "C";
-  $("qualityVal").textContent = `${grade} • ${hdg !== null ? Math.round(hdg) + "°" : "--°"}`;
-  if (v > vmax) { vmax = v; $("vmaxVal").textContent = vmax.toFixed(1) + " km/h"; $("speedOnlyMax").textContent = vmax.toFixed(1) + " km/h"; }
-  if (!armed || finished) return;
-  const triggerV = parseFloat($("sensSelect").value) || 0.5;
-  if (!running) {
-    if (v >= triggerV) {
-      running = true; startMs = nowMs; lastMs = nowMs; lastLat = lat; lastLon = lon; lastAlt = alt; startAlt = alt; prevV = 0; prevDist = 0; dist = 0;
-      playCue(920, 0.14, 50);
-      if (!isSim && Number.isFinite(lat) && Number.isFinite(lon)) {
-        prevMapCoord = [lat, lon]; if (!lockHeading && Number.isFinite(hdg)) trackHeading = hdg;
-        if (startMode === "auto") applyStartCoord(lat, lon, false); else { syncTargetMarkersOnMap(); drawOfflineRadar(); }
-      }
-      setDot("live"); $("stateText").textContent = "RECORDING • FUSION AKTIF";
-    }
-    return;
-  }
-  const dt = Math.max(0.001, (nowMs - lastMs) / 1000);
-  let stepDist = ((prevV + v) / 2 / 3.6) * dt;
-  if (!isSim && Number.isFinite(lat) && Number.isFinite(lon) && Number.isFinite(lastLat) && Number.isFinite(lastLon)) {
-    const gpsStep = haversine(lastLat, lastLon, lat, lon), impliedMaxStep = (Math.max(prevV, v) / 3.6) * dt * 1.7 + 3.5;
-    if (Number.isFinite(gpsStep) && gpsStep >= 0 && gpsStep < 120) stepDist = gpsStep <= impliedMaxStep ? gpsStep : stepDist;
-    lastLat = lat; lastLon = lon; if (Number.isFinite(alt)) lastAlt = alt;
-  }
-  lastMs = nowMs;
-  const rolloutOffset = rollout ? 0.3048 : 0;
-  dist += Number.isFinite(stepDist) ? stepDist : 0;
-  if (dist < rolloutOffset) { startMs = nowMs; prevV = v; prevDist = 0; $("distVal").textContent = "0.0 m"; return; }
-  const effDist = Math.max(0, dist - rolloutOffset), tCurr = Math.max(0, (nowMs - startMs) / 1000), tPrev = Math.max(0, tCurr - dt);
-  $("distVal").textContent = effDist.toFixed(1) + " m";
-  $("slopeVal").textContent = getSlopeText(effDist);
-  if (checkMinDist === null && prevDist <= minUnreadDist && effDist >= minUnreadDist) {
-    const ratio = effDist > prevDist ? (minUnreadDist - prevDist) / (effDist - prevDist) : 1;
-    checkMinDist = { m: minUnreadDist, t: Math.max(0, tPrev + ratio * (tCurr - tPrev)), v: prevV + ratio * (v - prevV) };
-    $("checkBadge").textContent = `CHK ${minUnreadDist}m: ${checkMinDist.t.toFixed(2)}s`;
-  }
-  if (t60 === null && prevV < 60 && v >= 60) { t60 = Math.max(0, interpTime(tPrev, tCurr, prevV, v, 60)); $("t060").textContent = t60.toFixed(2) + " s"; }
-  if (t100 === null && prevV < 100 && v >= 100) { t100 = Math.max(0, interpTime(tPrev, tCurr, prevV, v, 100)); t100At = t100; $("t0100").textContent = t100.toFixed(2) + " s"; }
-  if (t100At !== null && t200 === null && prevV < 200 && v >= 200) { t200 = Math.max(0, Math.max(t100At, interpTime(tPrev, tCurr, prevV, v, 200)) - t100At); $("t100200").textContent = t200.toFixed(2) + " s"; }
-  getActiveTargets().forEach(d => {
-    if (!splitRes[d.key] && prevDist < d.m && effDist >= d.m) {
-      const ratio = effDist > prevDist ? (d.m - prevDist) / (effDist - prevDist) : 1;
-      splitRes[d.key] = { t: Math.max(0, tPrev + ratio * (tCurr - tPrev)), v: prevV + ratio * (v - prevV) };
-      const tEl = $("t_" + d.key), vEl = $("v_" + d.key);
-      if (tEl) tEl.textContent = splitRes[d.key].t.toFixed(2) + " s";
-      if (vEl) vEl.textContent = "Trap: " + splitRes[d.key].v.toFixed(1) + " km/h";
-      playCue(d.key === getFinishTarget().key ? 1240 : 660, 0.12, 45);
-    }
-  });
-  trace.push({ d: effDist, v }); if (trace.length > 420) trace.shift();
-  drawChart(); prevV = v; prevDist = effDist;
-  const fin = getFinishTarget();
-  if (splitRes[fin.key] && (isSim || v < 10)) { if (simTimer !== null) { clearInterval(simTimer); simTimer = null; } armed = false; finishDragRun(); setDot("off"); }
-}
+  let lapTimer = null, lapRunning = false, lapStart = 0, sessStart = 0, laps = [], gate = null;
+  const fmtLap = (ms) => `${String(Math.floor(ms / 60000)).padStart(2, "0")}:${String(Math.floor((ms % 60000) / 1000)).padStart(2, "0")}.${String(Math.floor((ms % 1000) / 10)).padStart(2, "0")}`;
+  $("btnSetGate").onclick = () => navigator.geolocation && navigator.geolocation.getCurrentPosition((p) => { gate = [p.coords.latitude, p.coords.longitude]; toast("Gate tersimpan"); });
+  $("btnLapStart").onclick = () => { if (lapRunning) return; lapRunning = true; const n = performance.now(); if (!sessStart) sessStart = n; lapStart = n; lapTimer = setInterval(() => $("lapClock").textContent = fmtLap(performance.now() - lapStart), 30); };
+  $("btnLapMark").onclick = () => { if (!lapRunning) return; const n = performance.now(), l = n - lapStart, t = n - sessStart; lapStart = n; laps.push({ l, t }); $("bestLapVal").textContent = fmtLap(Math.min(...laps.map((x) => x.l))); $("lapCountVal").textContent = String(laps.length); $("lapBody").innerHTML = laps.slice().reverse().map((x, i) => `<tr><td>${laps.length - i}</td><td>${fmtLap(x.l)}</td><td>${fmtLap(x.t)}</td></tr>`).join(""); };
+  $("btnLapStop").onclick = () => { clearInterval(lapTimer); lapRunning = false; };
+  $("btnLapReset").onclick = () => { clearInterval(lapTimer); lapRunning = false; laps = []; sessStart = 0; $("lapClock").textContent = "00:00.00"; $("bestLapVal").textContent = "--:--.--"; $("lapCountVal").textContent = "0"; $("lapBody").innerHTML = ""; };
 
-$("btnMapStartMode").onclick = () => setStartMode(startMode === "auto" ? "manual" : "auto");
-$("startModeSelect").onchange = () => setStartMode($("startModeSelect").value);
-$("btnMapGuideMode").onclick = () => setTargetGuideMode(targetGuideMode === "ring" ? "bearing" : "ring");
-$("targetGuideSelect").onchange = () => setTargetGuideMode($("targetGuideSelect").value);
-$("minUnreadDistInput").onchange = () => setMinDist($("minUnreadDistInput").value);
-$("btnFetchPhoneStart").onclick = () => fetchPhoneStartCoord();
-$("btnApplyManualStart").onclick = () => {
-  const lat = parseFloat($("manualLatInput").value), lon = parseFloat($("manualLonInput").value);
-  if (!Number.isFinite(lat) || !Number.isFinite(lon)) return alert("Masukkan Lat dan Lon yang valid.");
-  setStartMode("manual"); applyStartCoord(lat, lon, true);
-  if (map && !forceOfflineMap) map.setView([lat, lon], 16);
-  showToast("Start manual tersimpan");
-};
-$("btnSavePreset").onclick = () => {
-  const name = ($("presetNameInput").value || "").trim() || `Lintasan ${presets.length + 1}`;
-  const lat = parseFloat($("manualLatInput").value), lon = parseFloat($("manualLonInput").value);
-  const src = (Number.isFinite(lat) && Number.isFinite(lon)) ? [lat, lon] : (startCoord || lastMapCoord);
-  if (!src) return alert("Set koordinat Start terlebih dahulu.");
-  presets.unshift({ name, lat: src[0], lon: src[1], targets: [...selectedKeys] });
-  presets = presets.slice(0, 20);
-  localStorage.setItem("racebox_track_presets_v1", JSON.stringify(presets));
-  $("presetNameInput").value = "";
-  renderPresets();
-  showToast(`Preset "${name}" disimpan`);
-};
-$("btnMapLockHeading").onclick = () => {
-  lockHeading = !lockHeading;
-  if (lockHeading && trackHeading === null && Number.isFinite(currentHeading)) trackHeading = currentHeading;
-  $("btnMapLockHeading").textContent = lockHeading ? `Arah: LOCK (${Math.round(trackHeading || 0)}°)` : "Arah: AUTO";
-  $("btnMapLockHeading").classList.toggle("active", lockHeading);
-  syncTargetMarkersOnMap(); drawOfflineRadar();
-};
-$("btnMapMode").onclick = () => setMapMode(!forceOfflineMap);
-$("btnMapTrack").onclick = () => {
-  initMapIfNeeded(); stopTrackingOnly(); requestWake(); setDot("armed"); $("stateText").textContent = "MAPS TRACK AKTIF";
-  watchId = navigator.geolocation.watchPosition(pos => { updateMapPosition(pos.coords.latitude, pos.coords.longitude, pos.coords.heading); if (map && !forceOfflineMap) map.panTo([pos.coords.latitude, pos.coords.longitude], { animate: true }); }, err => { $("stateText").textContent = "MAPS ERROR: " + err.message; }, { enableHighAccuracy: true, maximumAge: 0 });
-};
-$("btnMapCenter").onclick = () => { if (map && lastMapCoord && !forceOfflineMap) map.setView(lastMapCoord, 17); else drawOfflineRadar(); };
-$("btnMapSetStart").onclick = () => {
-  if (lastMapCoord) {
-    setStartMode("manual"); if (!lockHeading && Number.isFinite(currentHeading)) trackHeading = currentHeading;
-    applyStartCoord(lastMapCoord[0], lastMapCoord[1], true); $("mapStartDistVal").textContent = "0.0 m";
-    showToast("Start diset dari GPS track");
-    return;
-  }
-  fetchPhoneStartCoord(() => { $("mapStartDistVal").textContent = "0.0 m"; });
-};
-$("btnMapClear").onclick = () => {
-  mapCoords = []; mapTotalDist = 0; lastMapCoord = null; prevMapCoord = null;
-  if (startMode === "auto") { startCoord = null; trackHeading = null; $("mapStartCoordVal").textContent = "Belum diset"; if (mapStartMarker && map) { map.removeLayer(mapStartMarker); mapStartMarker = null; } if (mapGuideLine && map) { map.removeLayer(mapGuideLine); mapGuideLine = null; } mapTargetMarkers.forEach(m => map && map.removeLayer(m)); mapTargetMarkers = []; }
-  $("mapDistVal").textContent = "0.0 m"; $("mapStartDistVal").textContent = "-- m"; if (mapPolyline) mapPolyline.setLatLngs([]); drawOfflineRadar();
-};
+  $("btnGpsSpeed").onclick = () => $("btnGps").click();
+  $("btnCompass").onclick = async () => {
+    if (typeof DeviceOrientationEvent?.requestPermission === "function" && (await DeviceOrientationEvent.requestPermission()) !== "granted") return;
+    window.addEventListener("deviceorientation", (e) => { const h = e.webkitCompassHeading ?? (Number.isFinite(e.alpha) ? (360 - e.alpha) % 360 : null); if (Number.isFinite(h)) { currentHeading = h; $("headingVal").textContent = `${Math.round(h)}°`; } }, true);
+  };
+  $("btnMotion").onclick = async () => {
+    if (typeof DeviceMotionEvent?.requestPermission === "function" && (await DeviceMotionEvent.requestPermission()) !== "granted") return;
+    let peak = 0;
+    window.addEventListener("devicemotion", (e) => { const a = e.accelerationIncludingGravity; if (!a) return; const g = Math.abs(Math.hypot(a.x || 0, a.y || 0, a.z || 0) / 9.80665 - 1); if (g > peak) peak = g; $("gforceVal").textContent = `${g.toFixed(2)} g (max ${peak.toFixed(2)})`; });
+  };
 
-$("btnAddDist").onclick = () => {
-  const m = parseFloat($("customDistInput").value);
-  if (!Number.isFinite(m) || m < 10 || m > 10000) return alert("Masukkan jarak valid (10–10000 m).");
-  const rawLabel = ($("customLabelInput").value || "").trim(), key = "c_" + Math.round(m * 100);
-  customTargets = customTargets.filter(x => x.key !== key);
-  customTargets.push({ key, short: rawLabel || (Math.round(m) + "m"), label: rawLabel ? `${rawLabel} (${m} m)` : `${m} m`, m });
-  if (!selectedKeys.includes(key)) selectedKeys.push(key);
-  localStorage.setItem("racebox_custom_targets_v1", JSON.stringify(customTargets)); localStorage.setItem("racebox_targets_v1", JSON.stringify(selectedKeys));
-  $("customDistInput").value = ""; $("customLabelInput").value = ""; renderTargetUI();
-};
-$("btnRemoveCustom").onclick = () => {
-  if (!customTargets.length) return alert("Tidak ada target jarak kustom.");
-  const customKeys = new Set(customTargets.map(x => x.key)); customTargets = [];
-  selectedKeys = selectedKeys.filter(k => !customKeys.has(k)); if (!selectedKeys.length) selectedKeys = ["201m", "402m"];
-  localStorage.setItem("racebox_custom_targets_v1", JSON.stringify(customTargets)); localStorage.setItem("racebox_targets_v1", JSON.stringify(selectedKeys)); renderTargetUI();
-};
+  $("startModeSelect").value = startMode;
+  $("startModeSelect").onchange = (e) => { startMode = e.target.value; localStorage.setItem(K.startMode, startMode); updateHome(); };
+  $("btnAudio").onclick = () => { audioEnabled = !audioEnabled; localStorage.setItem(K.audio, audioEnabled ? "1" : "0"); $("btnAudio").textContent = audioEnabled ? "ON" : "OFF"; };
+  $("btnRollout").onclick = () => { rollout = !rollout; $("btnRollout").textContent = rollout ? "ON" : "OFF"; };
+  $("btnExportJson").onclick = () => download("racebox_backup.json", JSON.stringify({ targets: selectedKeys, startMode, manualStart: mapCtrl.startCoord, runs }, null, 2), "application/json");
+  $("btnImportJson").onclick = () => $("jsonFileInput").click();
+  $("jsonFileInput").onchange = async (e) => {
+    const f = e.target.files?.[0]; if (!f) return;
+    try { const d = JSON.parse(await f.text()); if (Array.isArray(d.runs)) runs = d.runs.slice(0, 100); if (Array.isArray(d.targets)) selectedKeys = d.targets; writeJSON(K.runs, runs); writeJSON(K.targets, selectedKeys); renderTargets(); renderHistory(); updateHome(); toast("Impor OK"); } catch { alert("JSON tidak valid"); }
+    e.target.value = "";
+  };
+  $("btnClearAll").onclick = () => { runs = []; localStorage.removeItem(K.runs); renderHistory(); updateHome(); };
 
-function launchGpsWatch() {
-  armed = true; requestWake(); setDot("armed"); $("stateText").textContent = `GPS + IMU AKTIF (CHK ${minUnreadDist}m)`;
-  $("btnGps").textContent = "GPS + IMU Aktif"; $("btnGpsSpeed").textContent = "GPS Aktif";
-  if (watchId !== null) return;
-  watchId = navigator.geolocation.watchPosition(pos => { processSample((pos.coords.speed !== null && pos.coords.speed >= 0) ? pos.coords.speed * 3.6 : 0, performance.now(), pos.timestamp, pos.coords.accuracy, pos.coords.latitude, pos.coords.longitude, pos.coords.altitude, pos.coords.heading, false); }, err => { $("stateText").textContent = "GPS ERROR: " + err.message; }, { enableHighAccuracy: true, maximumAge: 0, timeout: 10000 });
-}
-function startGps() {
-  if (!navigator.geolocation) return alert("GPS tidak didukung di browser ini.");
-  stopTrackingOnly(); resetMetrics();
-  const cd = parseInt($("countdownSelect").value, 10) || 0;
-  if (cd > 0) { let rem = cd; setDot("armed"); playCue(600, 0.08, 25); $("stateText").textContent = `COUNTDOWN ${rem}s...`; cdTimer = setInterval(() => { rem--; if (rem > 0) { playCue(600, 0.08, 25); $("stateText").textContent = `COUNTDOWN ${rem}s...`; } else { clearInterval(cdTimer); cdTimer = null; launchGpsWatch(); } }, 1000); }
-  else launchGpsWatch();
-}
-$("btnGps").onclick = startGps; $("btnGpsSpeed").onclick = startGps;
-$("btnCalGps").onclick = () => {
-  if (!navigator.geolocation) return alert("GPS tidak tersedia.");
-  const samples = []; let done = 0; $("stateText").textContent = "KALIBRASI GPS (5 SAMPLE)...";
-  const take = () => navigator.geolocation.getCurrentPosition(pos => { samples.push(pos.coords); done++; if (done < 5) { $("stateText").textContent = `KALIBRASI GPS (${done}/5)...`; setTimeout(take, 450); } else { const accs = samples.map(c => c.accuracy).filter(Number.isFinite); gpsCalAccAvg = accs.length ? accs.reduce((a, b) => a + b, 0) / accs.length : 0; gpsCalibrated = true; emaAcc = gpsCalAccAvg || emaAcc; $("accVal").textContent = gpsCalAccAvg.toFixed(1) + " m"; $("gpsCalDetail").textContent = `OK • Acc ±${gpsCalAccAvg.toFixed(1)}m`; $("stateText").textContent = `KALIBRASI GPS SELESAI (±${gpsCalAccAvg.toFixed(1)}m)`; showToast("Kalibrasi GPS selesai"); } }, err => { $("stateText").textContent = "KALIBRASI GPS GAGAL: " + err.message; alert("Kalibrasi GPS gagal: " + err.message); }, { enableHighAccuracy: true, maximumAge: 0, timeout: 8000 });
-  take();
-};
-$("btnRestartRun").onclick = () => { if (simTimer !== null) { clearInterval(simTimer); simTimer = null; } resetMetrics(); armed = true; requestWake(); setDot("armed"); $("stateText").textContent = watchId !== null ? "RE-ARMED • MENUNGGU START" : "RE-ARMED • TEKAN MULAI GPS"; };
-$("btnStopRun").onclick = () => { const fin = getFinishTarget(), reachedFinish = !!splitRes[fin.key]; if (running && (reachedFinish || dist >= Math.max(fin.m * 0.8, minUnreadDist + 10))) finishDragRun(); stopTrackingOnly(); $("stateText").textContent = reachedFinish ? "STOP • RUN TERSIMPAN" : "STOP • RUN PENDEK DIABAIKAN"; };
-$("btnResetRun").onclick = () => { if (simTimer !== null) { clearInterval(simTimer); simTimer = null; } resetMetrics(); if (watchId !== null) { armed = true; setDot("armed"); $("stateText").textContent = "DIRESET • GPS TETAP AKTIF"; } else $("stateText").textContent = "DIRESET"; };
-
-async function requestSensorPerm(type) {
-  if (type === "motion" && typeof DeviceMotionEvent !== "undefined" && typeof DeviceMotionEvent.requestPermission === "function") return (await DeviceMotionEvent.requestPermission()) === "granted";
-  if (type === "orient" && typeof DeviceOrientationEvent !== "undefined" && typeof DeviceOrientationEvent.requestPermission === "function") return (await DeviceOrientationEvent.requestPermission()) === "granted";
-  return true;
-}
-function attachCompass() {
-  if (compassAttached) return; compassAttached = true;
-  const handler = e => { let h = typeof e.webkitCompassHeading === "number" && Number.isFinite(e.webkitCompassHeading) ? e.webkitCompassHeading : (typeof e.alpha === "number" && Number.isFinite(e.alpha) ? (360 - e.alpha) % 360 : null); if (h === null) return; const delta = currentHeading !== null ? angleDiffDeg(currentHeading, h) : 0; currentHeading = h; $("headingVal").textContent = Math.round(h) + "°"; $("magStatusVal").textContent = delta > 35 ? "Interferensi / Kalibrasi Ulang" : "Stabil"; };
-  window.addEventListener("deviceorientationabsolute", handler, true); window.addEventListener("deviceorientation", handler, true);
-}
-$("btnCompass").onclick = async () => { if (!(await requestSensorPerm("orient"))) return alert("Izin kompas ditolak."); attachCompass(); $("btnCompass").classList.add("active"); $("btnCompass").textContent = "Kompas ON"; };
-function attachMotion() {
-  if (motionAttached) return; motionAttached = true;
-  window.addEventListener("devicemotion", e => {
-    const now = performance.now(), dt = lastImuMs ? Math.min(0.1, (now - lastImuMs) / 1000) : 0.02; lastImuMs = now;
-    const lin = e.acceleration, grav = e.accelerationIncludingGravity; let gMag = 0, linAcc = 0;
-    if (lin && (lin.x !== null || lin.y !== null || lin.z !== null)) { hasLinearAcc = true; linAcc = Math.sqrt((lin.x||0)**2 + (lin.y||0)**2 + (lin.z||0)**2); gMag = linAcc / 9.80665; }
-    else if (grav) { hasLinearAcc = false; gMag = Math.sqrt((grav.x||0)**2 + (grav.y||0)**2 + (grav.z||0)**2) / 9.80665; linAcc = Math.max(0, (gMag - 1) * 9.80665); }
-    else return;
-    if (calibratingImu) { gSamples.push(gMag); return; }
-    const gCorr = Math.max(0, gMag - imuBiasG); if (gCorr > peakG) peakG = gCorr;
-    if (armed && linAcc > 0.35 && linAcc < 25) fusedSpeedMs = Math.max(0, fusedSpeedMs + linAcc * dt * 0.22);
-    $("gforceVal").textContent = `${gCorr.toFixed(2)} g / ${peakG.toFixed(2)} g`;
-  });
-}
-$("btnMotion").onclick = async () => { if (!(await requestSensorPerm("motion"))) return alert("Izin G-Sensor ditolak."); attachMotion(); $("btnMotion").classList.add("active"); $("btnMotion").textContent = "G-Sensor ON"; };
-$("btnCalImu").onclick = async () => { if (!(await requestSensorPerm("motion"))) return alert("Izin G-Sensor ditolak."); attachMotion(); gSamples = []; calibratingImu = true; setTimeout(() => { calibratingImu = false; if (gSamples.length) imuBiasG = Math.max(0, (gSamples.reduce((s, x) => s + x, 0) / gSamples.length) - (hasLinearAcc ? 0 : 1)); showToast("Kalibrasi IMU selesai"); }, 1200); };
-$("btnDiag").onclick = () => { $("diagSupportVal").textContent = `GPS:${navigator.geolocation?"OK":"NO"} IMU:${"DeviceMotionEvent" in window?"OK":"NO"} CMP:${"DeviceOrientationEvent" in window?"OK":"NO"} MAP:${typeof L!=="undefined"?"OK":"NO"}`; };
-
-let lapInterval = null, lapRunning = false, lapStartMs = 0, sessionStartMs = 0, laps = [], gateLat = null, gateLon = null, gateHdg = null, gateCooldownUntil = 0;
-function fmtLap(ms) { const s0 = Math.max(0, ms); return `${String(Math.floor(s0/60000)).padStart(2,"0")}:${String(Math.floor((s0%60000)/1000)).padStart(2,"0")}.${String(Math.floor((s0%1000)/10)).padStart(2,"0")}`; }
-function markLap(nowMs) { if (!lapRunning) return; playCue(1040, 0.14, 50); const lapMs = Math.max(0, nowMs - lapStartMs), totalMs = Math.max(0, nowMs - sessionStartMs); lapStartMs = nowMs; laps.push({ lapMs, totalMs }); const best = Math.min(...laps.map(l => l.lapMs)); $("bestLapVal").textContent = fmtLap(best); $("lapCountVal").textContent = laps.length; $("lapBody").innerHTML = laps.slice().reverse().map((l, idx) => `<tr><td>Lap ${laps.length - idx}</td><td><strong>${fmtLap(l.lapMs)}</strong></td><td>${l.lapMs===best?"BEST":"+"+((l.lapMs-best)/1000).toFixed(2)+"s"}</td><td>${fmtLap(l.totalMs)}</td></tr>`).join(""); }
-$("btnSetGate").onclick = () => { if (!navigator.geolocation) return alert("GPS tidak tersedia."); navigator.geolocation.getCurrentPosition(pos => { gateLat = pos.coords.latitude; gateLon = pos.coords.longitude; gateHdg = Number.isFinite(pos.coords.heading) ? pos.coords.heading : currentHeading; $("gateStatus").textContent = gateHdg !== null ? `Aktif (±18m, ${Math.round(gateHdg)}°)` : "Aktif (±18m)"; $("gateStatus").style.color = "var(--accent-2)"; showToast("Gate Lap tersimpan"); }, err => alert("Gagal ambil gate GPS: " + err.message), { enableHighAccuracy: true }); };
-$("btnLapStart").onclick = () => { if (lapRunning) return; lapRunning = true; requestWake(); const now = performance.now(); if (!sessionStartMs) sessionStartMs = now; lapStartMs = now; setDot("live"); playCue(880, 0.12, 40); lapInterval = setInterval(() => { $("lapClock").textContent = fmtLap(performance.now() - lapStartMs); }, 25); };
-$("btnLapMark").onclick = () => markLap(performance.now());
-$("btnLapStop").onclick = () => { if (lapInterval) { clearInterval(lapInterval); lapInterval = null; } stopTrackingOnly(); lapRunning = false; $("stateText").textContent = "LAP TIMER DIHENTIKAN"; };
-$("btnLapReset").onclick = () => { if (lapInterval) { clearInterval(lapInterval); lapInterval = null; } lapRunning = false; lapStartMs = 0; sessionStartMs = 0; laps = []; $("lapClock").textContent = "00:00.00"; $("bestLapVal").textContent = "--:--.--"; $("lapCountVal").textContent = "0"; $("lapBody").innerHTML = ""; };
-$("btnExportLap").onclick = () => { const rows = [["Lap","Lap Time","Total Time"]]; laps.forEach((l, i) => rows.push([i+1, fmtLap(l.lapMs), fmtLap(l.totalMs)])); const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([rows.map(r=>r.map(x=>`"${String(x).replace(/"/g,'""')}"`).join(",")).join("\n")], { type: "text/csv;charset=utf-8;" })); a.download = "racebox_laps.csv"; a.click(); };
-$("btnResetSpeed").onclick = () => { vmax = 0; peakG = 0; $("vmaxVal").textContent = "0.0 km/h"; $("speedOnlyMax").textContent = "0.0 km/h"; $("gforceVal").textContent = "0.00 g / 0.00 g"; };
-$("btnSim").onclick = () => { stopTrackingOnly(); resetMetrics(); armed = true; setDot("armed"); $("stateText").textContent = `SIMULASI RUN (0–${getFinishTarget().short})...`; let simV = 0, simEpoch = Date.now(); simTimer = setInterval(() => { simV += 3.5; simEpoch += 80; processSample(simV, performance.now(), simEpoch, 1.0, null, null, null, 90, true); }, 80); };
-
-function drawChart() {
-  const c = $("chart"), ctx = c.getContext("2d"); ctx.clearRect(0, 0, c.width, c.height); ctx.strokeStyle = "rgba(148,163,184,.14)"; ctx.lineWidth = 1;
-  for (let i = 1; i < 4; i++) { const y = (c.height / 4) * i; ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(c.width, y); ctx.stroke(); }
-  if (trace.length < 2) return;
-  const maxD = Math.max(50, trace[trace.length - 1].d), maxV = Math.max(60, ...trace.map(p => p.v));
-  const grad = ctx.createLinearGradient(0, 0, c.width, 0); grad.addColorStop(0, "#00e5ff"); grad.addColorStop(1, "#00ffa3");
-  ctx.strokeStyle = grad; ctx.lineWidth = 3; ctx.beginPath(); let peakIdx = 0;
-  const pts = trace.map((p, idx) => {
-    if (p.v > trace[peakIdx].v) peakIdx = idx;
-    const x = (p.d / maxD) * (c.width - 24) + 12;
-    const y = c.height - ((p.v / maxV) * (c.height - 28) + 14);
-    if (idx === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-    return [x, y];
-  });
-  ctx.stroke();
-  const [px, py] = pts[peakIdx];
-  ctx.fillStyle = "#ff4d6d";
-  ctx.beginPath(); ctx.arc(px, py, 4.5, 0, Math.PI * 2); ctx.fill();
-}
-function renderHistory() { $("historyBody").innerHTML = runs.length ? runs.map((r, i) => `<tr><td>#${runs.length - i}</td><td>${r.t60}</td><td>${r.t100}</td><td>${r.summary}</td><td>${r.vmax}</td></tr>`).join("") : `<tr><td colspan="5" style="color:var(--muted);text-align:center;">Belum ada riwayat run</td></tr>`; }
-$("btnExportDrag").onclick = () => { const rows = [["Run","0-60","0-100","Targets & Slope","V-Max (km/h)"]]; runs.forEach((r, i) => rows.push([runs.length-i, r.t60, r.t100, r.summary, r.vmax])); const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([rows.map(r=>r.map(x=>`"${String(x).replace(/"/g,'""')}"`).join(",")).join("\n")], { type: "text/csv;charset=utf-8;" })); a.download = "racebox_drag_runs.csv"; a.click(); };
-$("btnExportJson").onclick = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify({ version: BUILD_VERSION, targets: selectedKeys, customTargets, presets, minUnreadDist, startMode, targetGuideMode, manualStart: startCoord, runs }, null, 2)], { type: "application/json" })); a.download = "racebox_backup.json"; a.click(); };
-$("btnImportJson").onclick = () => $("jsonFileInput").click();
-$("jsonFileInput").onchange = async e => {
-  const file = e.target.files && e.target.files[0]; if (!file) return;
-  try {
-    const data = JSON.parse(await file.text());
-    if (Array.isArray(data.customTargets)) { customTargets = data.customTargets; localStorage.setItem("racebox_custom_targets_v1", JSON.stringify(customTargets)); }
-    if (Array.isArray(data.targets) && data.targets.length) { selectedKeys = data.targets; localStorage.setItem("racebox_targets_v1", JSON.stringify(selectedKeys)); }
-    if (Array.isArray(data.presets)) { presets = data.presets.slice(0, 20); localStorage.setItem("racebox_track_presets_v1", JSON.stringify(presets)); }
-    if (typeof data.minUnreadDist === "number") setMinDist(Math.max(0, Math.min(100, data.minUnreadDist)));
-    if (data.startMode === "manual" || data.startMode === "auto") setStartMode(data.startMode);
-    if (data.targetGuideMode === "ring" || data.targetGuideMode === "bearing") setTargetGuideMode(data.targetGuideMode);
-    if (Array.isArray(data.manualStart) && data.manualStart.length === 2) applyStartCoord(data.manualStart[0], data.manualStart[1], true);
-    if (Array.isArray(data.runs)) { runs = data.runs.slice(0, 100); localStorage.setItem("racebox_runs_v14", JSON.stringify(runs)); }
-    renderTargetUI(); renderPresets(); renderHistory(); updateHomeStats(); alert("Backup JSON berhasil diimpor.");
-  } catch (_) { alert("File JSON tidak valid."); }
-  e.target.value = "";
-};
-$("btnRollout").onclick = () => { rollout = !rollout; $("btnRollout").textContent = rollout ? "ON" : "OFF"; $("btnRollout").classList.toggle("active", rollout); };
-$("btnAudio").onclick = () => { setAudioEnabled(!audioEnabled); if (audioEnabled) playCue(880, 0.1, 30); };
-$("btnWake").onclick = () => { wakeEnabled = !wakeEnabled; $("btnWake").textContent = wakeEnabled ? "ON" : "OFF"; $("btnWake").classList.toggle("active", wakeEnabled); if (!wakeEnabled) releaseWake(); };
-$("btnForceReload").onclick = async () => {
-  try {
-    if ("caches" in window) {
-      const ks = await caches.keys();
-      await Promise.all(ks.map(k => caches.delete(k)));
-    }
-    if ("serviceWorker" in navigator) {
-      const regs = await navigator.serviceWorker.getRegistrations();
-      await Promise.all(regs.map(r => r.unregister()));
-    }
-  } catch (_) {}
-  const u = new URL(window.location.href);
-  u.searchParams.set("v", Date.now().toString());
-  window.location.replace(u.toString());
-};
-$("btnResetPrefs").onclick = () => {
-  ["racebox_custom_targets_v1","racebox_targets_v1","racebox_track_presets_v1","racebox_min_unread_m","racebox_start_mode","racebox_target_guide","racebox_manual_start","racebox_audio"].forEach(k => localStorage.removeItem(k));
-  customTargets = []; selectedKeys = ["201m","402m"]; presets = []; startCoord = null;
-  setMinDist(6); setStartMode("auto"); setTargetGuideMode("ring"); setAudioEnabled(true);
-  $("manualLatInput").value = ""; $("manualLonInput").value = ""; $("mapStartCoordVal").textContent = "Belum diset";
-  renderTargetUI(); renderPresets(); updateHomeStats(); showToast("Pengaturan & preset direset");
-};
-$("btnClearAll").onclick = () => { runs = []; localStorage.removeItem("racebox_runs_v14"); renderHistory(); updateHomeStats(); alert("Semua riwayat drag run berhasil dihapus."); };
-document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && (armed || lapRunning)) requestWake(); });
-
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    const swBlob = new Blob([`const CACHE_NAME = 'racebox-pro-v1.8';
-self.addEventListener('install', e => { self.skipWaiting(); });
-self.addEventListener('activate', e => {
-  e.waitUntil(
-    caches.keys().then(ks => Promise.all(ks.map(k => caches.delete(k)))).then(() => self.clients.claim())
-  );
-});
-self.addEventListener('fetch', e => {
-  if (e.request.method !== 'GET') return;
-  e.respondWith(
-    fetch(e.request).then(res => {
-      const copy = res.clone();
-      caches.open(CACHE_NAME).then(c => c.put(e.request, copy)).catch(() => {});
-      return res;
-    }).catch(() => caches.match(e.request))
-  );
-});`], { type: "application/javascript" });
-    const swUrl = URL.createObjectURL(swBlob);
-    navigator.serviceWorker.register("./sw.js").catch(() => navigator.serviceWorker.register(swUrl).catch(() => {}));
-  });
-}
-
-const savedManualStart = JSON.parse(localStorage.getItem("racebox_manual_start") || "null");
-if (Array.isArray(savedManualStart) && savedManualStart.length === 2) {
-  startCoord = savedManualStart;
-  $("manualLatInput").value = startCoord[0].toFixed(6);
-  $("manualLonInput").value = startCoord[1].toFixed(6);
-  $("mapStartCoordVal").textContent = `${startCoord[0].toFixed(5)}, ${startCoord[1].toFixed(5)}`;
-}
-setAudioEnabled(audioEnabled);
-setMinDist(minUnreadDist);
-setStartMode(startMode);
-setTargetGuideMode(targetGuideMode);
-renderTargetUI();
-renderPresets();
-openView("home");
+  renderTargets(); renderHistory(); updateHome();
+})();
 </script>
 </body>
 </html>
-
