@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
-  <title>RaceBox Pro Telemetry v1.9.5 Race</title>
+  <title>RaceBox Pro Telemetry v1.9.7 Race</title>
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="RaceBox Pro" />
@@ -89,11 +89,23 @@
     .bottom-bar { position:sticky; bottom:8px; display:flex; gap:6px; padding:8px; border-radius:16px; background:var(--panel); border:1px solid var(--border); z-index:20; }
     .bottom-bar button { flex:1; }
 
+    /* Start Lights / Feeling Pembalap */
+    .gantry { display:flex; justify-content:center; gap:12px; padding:18px 12px; background:#060b14; border:1px solid var(--border); border-radius:16px; margin-bottom:10px; }
+    .lamp { width:44px; height:44px; border-radius:50%; background:#1b2230; border:2px solid rgba(255,255,255,.12); transition:background .08s, box-shadow .08s; }
+    .lamp.red.on { background:#ff2a4b; box-shadow:0 0 22px #ff2a4b; border-color:#ffd6dd; }
+    .lamp.amber.on { background:#ffb020; box-shadow:0 0 22px #ffb020; border-color:#fff0c2; }
+    .lamp.green.on { background:#00ffa3; box-shadow:0 0 24px #00ffa3; border-color:#d8fff0; }
+    .launch-pad { width:100%; min-height:112px; border-radius:18px; font-size:20px; font-weight:900; letter-spacing:.4px; background:linear-gradient(145deg,#0f2238,#091220); border:2px solid var(--accent); color:#fff; touch-action:none; user-select:none; }
+    .launch-pad.go { background:linear-gradient(145deg,#00ffa3,#009966); color:#041810; border-color:#d8fff0; }
+    .launch-pad.foul { background:linear-gradient(145deg,#ff4d6d,#991b34); color:#fff; border-color:#ffd6dd; }
+    .launch-pad.sensor-mode { border-style:dashed; border-color:var(--warn); }
+
     @media (orientation: landscape) and (max-height: 540px) {
       .menu-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
       .map-stage { height:195px; }
       .bottom-bar { display:none; }
       .speed-big { font-size:42px; }
+      .launch-pad { min-height:86px; }
     }
     body.hud-landscape .menu-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
     body.hud-landscape .map-stage { height:195px; }
@@ -107,8 +119,8 @@
     <div class="brand">
       <div class="dot" id="statusDot"></div>
       <div>
-        <h1>RaceBox Pro Telemetry <span class="pill">v1.9.5-race</span></h1>
-        <div class="sub" id="stateText">SIAP • POLISHED &amp; FULL SUITE</div>
+        <h1>RaceBox Pro Telemetry <span class="pill">v1.9.7-race</span></h1>
+        <div class="sub" id="stateText">SIAP • DUAL-TRIGGER START LIGHTS</div>
       </div>
     </div>
     <div style="display:flex;gap:6px;flex-wrap:wrap;">
@@ -134,19 +146,58 @@
     <div class="card">
       <div class="label">Mode Utama</div>
       <div class="menu-grid">
+        <button class="menu-btn" data-view="start"><span class="menu-icon">🚦</span><span class="menu-title">Start Lights</span><span class="menu-desc">2 mode pemicu: TEKAN layar &amp; G-SENSOR hentakan</span></button>
         <button class="menu-btn" data-view="drag"><span class="menu-icon">🏁</span><span class="menu-title">Drag Meter</span><span class="menu-desc">Cal GPS/IMU, Countdown, P2P Cross, Ghost, Jerk &amp; CSV</span></button>
         <button class="menu-btn" data-view="maps"><span class="menu-icon">🗺️</span><span class="menu-title">Maps Track</span><span class="menu-desc">P2P Start/Finish, Heat, Geo-Fence, Replay &amp; GPX/KML/TCX</span></button>
         <button class="menu-btn" data-view="lap"><span class="menu-icon">⏱️</span><span class="menu-title">Lap Timer</span><span class="menu-desc">Auto-Lap GPS Gate, S1/S2/S3, Live Delta, Optimal &amp; Out-Lap</span></button>
         <button class="menu-btn" data-view="speed"><span class="menu-icon">🚀</span><span class="menu-title">Speed &amp; Sensors</span><span class="menu-desc">GPS Hz/Stale, Clock Drift, Raw Inspector &amp; Staging</span></button>
         <button class="menu-btn" data-view="garage"><span class="menu-icon">🏍️</span><span class="menu-title">Garage &amp; Stats</span><span class="menu-desc">Multi-Unit, Edit/Hapus, Rolling Best 100m, Composite &amp; Audit</span></button>
-        <button class="menu-btn" data-view="settings"><span class="menu-icon">⚙️</span><span class="menu-title">Settings &amp; Lock</span><span class="menu-desc">PIN Lock, Wake Lock, Presets, Archive &amp; JSON Checksum</span></button>
+        <button class="menu-btn" data-view="settings" style="grid-column:1 / -1;"><span class="menu-icon">⚙️</span><span class="menu-title">Settings &amp; Lock</span><span class="menu-desc">PIN Lock, Wake Lock, Presets, Archive &amp; JSON Checksum</span></button>
       </div>
     </div>
     <div class="card">
       <div class="row-between"><span>Unit Aktif</span><strong id="homeVehicle" style="color:var(--accent)">Default Unit</strong></div>
+      <div class="row-between"><span>Best Start RT</span><strong id="homeBestRt" style="color:var(--accent-2)">-- ms</strong></div>
       <div class="row-between"><span>GPS Lock &amp; Rate</span><strong id="homeGpsLock" style="color:var(--warn)">MENUNGGU (0 Hz)</strong></div>
       <div class="row-between"><span>Best V-Max</span><strong id="homeBestVmax" style="color:var(--accent-2)">0.0 km/h</strong></div>
       <div class="row-between"><span>Riwayat Run</span><strong id="homeRunCount">0 Run</strong></div>
+    </div>
+  </div>
+
+  <div id="viewStart" class="hidden">
+    <div class="controls">
+      <button class="primary" id="btnStartDrillArm">Mulai Siklus</button>
+      <button id="btnStartTriggerToggle" class="active">Trigger: TEKAN</button>
+      <button id="btnStartModeToggle" class="active">Mode: 5-RED FIA</button>
+      <button id="btnStartDelayToggle">Hold: ACAK (0.2-1.8s)</button>
+      <button id="btnCalStartSensor">Kal G-Start</button>
+      <input type="number" id="sensorThreshInput" value="0.38" min="0.12" max="2.0" step="0.05" style="width:76px;" title="Ambang hentakan G-Sensor" />
+      <button class="danger" id="btnStartReset">Reset Drill</button>
+    </div>
+    <div class="card">
+      <div class="row-between" style="padding:0 0 6px 0;border:none;">
+        <div class="label" style="margin:0;">Lampu Start — Feeling Pembalap</div>
+        <span class="pill" id="startSensorLive">G-DELTA: 0.00 g</span>
+      </div>
+      <div class="gantry" id="startGantry">
+        <div class="lamp red" id="lamp0"></div>
+        <div class="lamp red" id="lamp1"></div>
+        <div class="lamp red" id="lamp2"></div>
+        <div class="lamp amber" id="lamp3"></div>
+        <div class="lamp green" id="lamp4"></div>
+      </div>
+      <div class="kpi-grid" style="margin-bottom:10px;">
+        <div class="kpi"><span>Last RT</span><strong id="startLastRt">-- ms</strong></div>
+        <div class="kpi"><span>Best RT</span><strong id="startBestRt" style="color:var(--accent-2)">-- ms</strong></div>
+        <div class="kpi"><span>Avg RT</span><strong id="startAvgRt" style="color:var(--accent)">-- ms</strong></div>
+        <div class="kpi"><span>Jump Start</span><strong id="startFoulCount" style="color:var(--danger)">0</strong></div>
+      </div>
+      <button class="launch-pad" id="btnLaunchPad">TEKAN START / KOPLING SAAT PADAM / HIJAU</button>
+      <div id="startFeedback" style="margin-top:9px;font-size:12px;color:var(--muted);text-align:center;">Mode <strong>TEKAN</strong> aktif. Ganti ke <strong>G-SENSOR</strong> untuk latihan hentakan maju.</div>
+    </div>
+    <div class="card">
+      <div class="label">Riwayat Latihan Start (20 Terakhir)</div>
+      <table><thead><tr><th>#</th><th>Mode &amp; Trigger</th><th>Hasil</th><th>Grade</th></tr></thead><tbody id="startHistoryBody"></tbody></table>
     </div>
   </div>
 
@@ -354,7 +405,7 @@
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <script>
 (() => {
-  const BUILD = "v1.9.5-race";
+  const BUILD = "v1.9.7-race";
   const DEFAULTS = [
     { key:"60ft", short:"60ft", label:"60 ft", m:18.288 },
     { key:"100m", short:"100m", label:"100 m", m:100 },
@@ -376,6 +427,7 @@
   let runs = readJ("rbx3_runs", []), vehicles = readJ("rbx3_veh", [{ name:"Default Unit", mass:195, weather:"" }]);
   let activeVehIdx = Math.max(0, Math.min(vehicles.length - 1, parseInt(localStorage.getItem("rbx3_veh_idx") || "0", 10) || 0));
   let auditLog = readJ("rbx3_audit", []), bestGhost = readJ("rbx3_ghost", []);
+  let startDrills = readJ("rbx3_start_drills", []);
   let pinCode = localStorage.getItem("rbx3_pin") || "", locked = !!pinCode;
   let lastDeletedRun = null, sensorDrops = 0, rawSamples = [], imuBiasG = 0, wakeLock = null;
   let minDist = parseFloat(localStorage.getItem("rbx3_min_d") || "6") || 6;
@@ -407,6 +459,144 @@
   const checkLocked = () => { if (locked) { toast("Buka kunci PIN di Settings dulu"); return true; } return false; };
   async function reqWake(){ if(!wakeOn||!("wakeLock"in navigator))return; try{ if(!wakeLock) wakeLock=await navigator.wakeLock.request("screen"); }catch{} }
   async function relWake(){ try{ if(wakeLock){ await wakeLock.release(); wakeLock=null; } }catch{} }
+
+  /* Start Lights / Feeling Pembalap (TEKAN + G-SENSOR) */
+  let drillMode = "fia", drillTrigger = "tap", drillRandom = true, drillPhase = "idle", drillGoMs = 0, drillTimers = [], lastPadPress = 0, startSensorBaseG = 1, startSensorHandler = null;
+  const clearDrillTimers = () => { drillTimers.forEach(id => clearTimeout(id)); drillTimers = []; };
+  const setLamps = mask => {
+    for (let i = 0; i < 5; i++) {
+      const el = $("lamp"+i); if (!el) continue;
+      el.classList.remove("on");
+      if (mask.includes(i)) el.classList.add("on");
+    }
+  };
+  const gradeRt = ms => ms < 180 ? "GODLIKE" : ms < 250 ? "PRO" : ms < 350 ? "GOOD" : "LATE";
+  function detachStartSensor() {
+    if (startSensorHandler) { window.removeEventListener("devicemotion", startSensorHandler); startSensorHandler = null; }
+  }
+  function attachStartSensor() {
+    detachStartSensor();
+    startSensorHandler = e => {
+      const a = e.accelerationIncludingGravity; if (!a) return;
+      const g = Math.hypot(a.x||0, a.y||0, a.z||0) / 9.80665;
+      const delta = Math.abs(g - startSensorBaseG);
+      setTxt("startSensorLive", `G-DELTA: ${delta.toFixed(2)} g`);
+      const thresh = Math.max(0.12, parseFloat($("sensorThreshInput").value) || 0.38);
+      if (drillTrigger === "sensor" && (drillPhase === "sequence" || drillPhase === "go") && delta >= thresh) {
+        handleLaunchInput("SENSOR");
+      }
+    };
+    window.addEventListener("devicemotion", startSensorHandler);
+  }
+  function syncLaunchPadUi() {
+    const pad = $("btnLaunchPad");
+    pad.classList.toggle("sensor-mode", drillTrigger === "sensor");
+    if (drillPhase === "idle" || drillPhase === "done") {
+      pad.textContent = drillTrigger === "sensor"
+        ? "MODE G-SENSOR: HENTAKKAN HP SAAT PADAM / HIJAU"
+        : "TEKAN START / KOPLING SAAT PADAM / HIJAU";
+    }
+  }
+  function renderStartStats() {
+    const valid = startDrills.filter(x => !x.foul && typeof x.rt === "number");
+    const fouls = startDrills.filter(x => x.foul).length;
+    const best = valid.length ? Math.min(...valid.map(x => x.rt)) : null;
+    const avg = valid.length ? valid.reduce((a,b)=>a+b.rt,0)/valid.length : null;
+    setTxt("startBestRt", best !== null ? `${Math.round(best)} ms` : "-- ms");
+    setTxt("startAvgRt", avg !== null ? `${Math.round(avg)} ms` : "-- ms");
+    setTxt("startFoulCount", String(fouls));
+    setTxt("homeBestRt", best !== null ? `${Math.round(best)} ms` : "-- ms");
+    $("startHistoryBody").innerHTML = startDrills.length
+      ? startDrills.map((x,i)=>`<tr><td>#${startDrills.length-i}</td><td>${x.mode} • ${x.trig||"TEKAN"}</td><td style="color:${x.foul?"var(--danger)":"var(--accent-2)"}">${x.foul?"JUMP START":Math.round(x.rt)+" ms"}</td><td>${x.grade}</td></tr>`).join("")
+      : `<tr><td colspan="4" style="color:var(--muted);text-align:center;">Belum ada latihan start</td></tr>`;
+  }
+  async function armStartDrill() {
+    clearDrillTimers(); drillPhase = "sequence"; drillGoMs = 0; reqWake();
+    if (drillTrigger === "sensor") {
+      if (typeof DeviceMotionEvent?.requestPermission === "function" && (await DeviceMotionEvent.requestPermission()) !== "granted") {
+        toast("Izin G-Sensor ditolak"); return;
+      }
+      attachStartSensor();
+    }
+    const pad = $("btnLaunchPad"); pad.classList.remove("go","foul");
+    pad.textContent = drillTrigger === "sensor" ? "TAHAN POSISI (G-SENSOR AKTIF)..." : "TAHAN / SIAP KOPLING...";
+    setTxt("startFeedback", drillTrigger === "sensor" ? "Hentakkan HP maju saat lampu padam/hijau." : "Tekan pad saat lampu padam/hijau.");
+    setLamps([]);
+    if (drillMode === "fia") {
+      [0,1,2,3,4].forEach((idx,k) => drillTimers.push(setTimeout(()=>{ setLamps([0,1,2,3,4].slice(0,idx+1)); beep(720,30); }, k*520)));
+      const holdMs = drillRandom ? (2800 + Math.random()*1600) : 3300;
+      drillTimers.push(setTimeout(()=>{
+        setLamps([]); drillPhase = "go"; drillGoMs = performance.now();
+        pad.classList.add("go"); pad.textContent = drillTrigger === "sensor" ? "GO! HENTAKKAN HP!" : "GO! LEPAS KOPLING!";
+        beep(1380, 65);
+      }, holdMs));
+    } else {
+      drillTimers.push(setTimeout(()=>{ setLamps([0]); beep(650,25); }, 350));
+      drillTimers.push(setTimeout(()=>{ setLamps([0,1]); beep(760,25); }, 850));
+      drillTimers.push(setTimeout(()=>{ setLamps([0,1,2,3]); beep(880,35); }, 1400));
+      const holdMs = drillRandom ? (1950 + Math.random()*1100) : 2300;
+      drillTimers.push(setTimeout(()=>{
+        setLamps([4]); drillPhase = "go"; drillGoMs = performance.now();
+        pad.classList.add("go"); pad.textContent = drillTrigger === "sensor" ? "GREEN! HENTAKKAN!" : "GREEN! LAUNCH!";
+        beep(1420, 65);
+      }, holdMs));
+    }
+  }
+  function handleLaunchInput(source) {
+    const now = performance.now();
+    if (now - lastPadPress < 140) return;
+    lastPadPress = now;
+    const pad = $("btnLaunchPad");
+    const trigLabel = source || (drillTrigger === "sensor" ? "SENSOR" : "TEKAN");
+    if (drillPhase === "sequence") {
+      clearDrillTimers(); drillPhase = "done";
+      pad.classList.remove("go"); pad.classList.add("foul"); pad.textContent = "JUMP START! (KLIK MULAI SIKLUS)";
+      setTxt("startLastRt", "FOUL"); beep(260, 120);
+      startDrills.unshift({ mode:drillMode.toUpperCase(), trig:trigLabel, foul:true, rt:null, grade:"FOUL" });
+      startDrills = startDrills.slice(0, 20); writeJ("rbx3_start_drills", startDrills); renderStartStats();
+      setTxt("startFeedback", `Jump start terdeteksi via ${trigLabel}.`);
+    } else if (drillPhase === "go") {
+      const rt = now - drillGoMs; drillPhase = "done";
+      pad.classList.remove("go","foul"); pad.textContent = `RT ${Math.round(rt)} ms — ULANG?`;
+      setTxt("startLastRt", `${Math.round(rt)} ms`);
+      const g = gradeRt(rt);
+      startDrills.unshift({ mode:drillMode.toUpperCase(), trig:trigLabel, foul:false, rt, grade:g });
+      startDrills = startDrills.slice(0, 20); writeJ("rbx3_start_drills", startDrills); renderStartStats();
+      setTxt("startFeedback", `Refleks ${g} (${Math.round(rt)} ms) via ${trigLabel}.`);
+    }
+  }
+  $("btnStartDrillArm").onclick = armStartDrill;
+  $("btnStartTriggerToggle").onclick = async () => {
+    drillTrigger = drillTrigger === "tap" ? "sensor" : "tap";
+    setTxt("btnStartTriggerToggle", drillTrigger === "sensor" ? "Trigger: G-SENSOR" : "Trigger: TEKAN");
+    $("btnStartTriggerToggle").classList.toggle("active", drillTrigger === "tap");
+    if (drillTrigger === "sensor") {
+      if (typeof DeviceMotionEvent?.requestPermission === "function" && (await DeviceMotionEvent.requestPermission()) !== "granted") {
+        drillTrigger = "tap"; setTxt("btnStartTriggerToggle", "Trigger: TEKAN"); return;
+      }
+      attachStartSensor();
+    } else detachStartSensor();
+    syncLaunchPadUi();
+  };
+  $("btnCalStartSensor").onclick = async () => {
+    if (typeof DeviceMotionEvent?.requestPermission === "function" && (await DeviceMotionEvent.requestPermission()) !== "granted") return;
+    const samples = [];
+    const fn = e => { const a = e.accelerationIncludingGravity; if (a) samples.push(Math.hypot(a.x||0,a.y||0,a.z||0)/9.80665); };
+    window.addEventListener("devicemotion", fn);
+    toast("Kalibrasi G-Start 0.7s...");
+    setTimeout(() => {
+      window.removeEventListener("devicemotion", fn);
+      if (samples.length) startSensorBaseG = samples.reduce((x,y)=>x+y,0)/samples.length;
+      toast(`Baseline G-Start: ${startSensorBaseG.toFixed(2)}g`);
+    }, 700);
+  };
+  $("btnStartModeToggle").onclick = () => { drillMode = drillMode==="fia"?"drag":"fia"; setTxt("btnStartModeToggle", drillMode==="fia"?"Mode: 5-RED FIA":"Mode: DRAG TREE"); };
+  $("btnStartDelayToggle").onclick = () => { drillRandom = !drillRandom; setTxt("btnStartDelayToggle", drillRandom?"Hold: ACAK (0.2-1.8s)":"Hold: TETAP"); };
+  $("btnStartReset").onclick = () => { if(touchGuardOn)return toast("Guard aktif"); clearDrillTimers(); detachStartSensor(); drillPhase="idle"; startDrills=[]; localStorage.removeItem("rbx3_start_drills"); setLamps([]); $("btnLaunchPad").classList.remove("go","foul"); syncLaunchPadUi(); setTxt("startLastRt","-- ms"); renderStartStats(); };
+  $("btnLaunchPad").addEventListener("pointerdown", e => {
+    if (drillTrigger !== "tap") return;
+    e.preventDefault(); handleLaunchInput("TEKAN");
+  }, { passive:false });
 
   let map=null, poly=null, heatLayers=[], curMarker=null, startMarker=null, p2pMarker=null, fenceCircle=null, targetLayers=[], mapCoords=[], mapSpeeds=[], forceOffline=false, userPanUntil=0;
   const mapCtrl = {
@@ -480,10 +670,11 @@
   };
 
   function openView(v) {
-    ["viewHome","viewMaps","viewDrag","viewLap","viewSpeed","viewGarage","viewSettings"].forEach(id=>{ const el=$(id); if(el) el.classList.add("hidden"); });
+    ["viewHome","viewStart","viewMaps","viewDrag","viewLap","viewSpeed","viewGarage","viewSettings"].forEach(id=>{ const el=$(id); if(el) el.classList.add("hidden"); });
     const target = $("view"+v[0].toUpperCase()+v.slice(1));
     if (target) target.classList.remove("hidden");
     const homeBtn = $("btnHome"); if (homeBtn) homeBtn.classList.toggle("hidden", v==="home");
+    if (v==="start") { renderStartStats(); syncLaunchPadUi(); }
     if (v==="maps") { mapCtrl.init(); setTimeout(()=>{ try{map&&map.invalidateSize();}catch{} },140); }
     if (v==="drag") { renderTargets(); renderHistory(); renderDeltaSelectors(); drawCharts(); }
     if (v==="garage") { renderVehicles(); renderAnalytics(); }
@@ -693,9 +884,9 @@
   $("btnSim").onclick=()=>{stopDragOnly();resetRun();armed=true;simRunning=true;let v=0,e=Date.now();simTimer=setInterval(()=>{v+=3.6;e+=80;processSample(v,performance.now(),e,1,null,null,null,90,true);},80);};
   $("btnGhostToggle").onclick=()=>{ghostOn=!ghostOn;setTxt("btnGhostToggle",ghostOn?"Ghost: ON":"Ghost: OFF");drawCharts();};
   $("btnValidFilter").onclick=()=>{onlyValidRuns=!onlyValidRuns;setTxt("btnValidFilter",onlyValidRuns?"Filter: VALID":"Filter: ALL");renderHistory();};
-  $("btnCopySummary").onclick=async()=>{const r=runs[0];const t=r?`RaceBox v1.9.5 | ${r.veh} | ${r.summary} | V-Max:${r.vmax}`:`Dist:${dist.toFixed(1)}m`;try{await navigator.clipboard.writeText(t);toast("Disalin");}catch{}};
+  $("btnCopySummary").onclick=async()=>{const r=runs[0];const t=r?`RaceBox v1.9.7 | ${r.veh} | ${r.summary} | V-Max:${r.vmax}`:`Dist:${dist.toFixed(1)}m`;try{await navigator.clipboard.writeText(t);toast("Disalin");}catch{}};
   $("btnCopyQrCode").onclick=async()=>{const r=runs[0];const raw=JSON.stringify({v:r?.vmax||0,t:r?.summary||""});let code="";try{const bytes=new TextEncoder().encode(raw);let bin="";bytes.forEach(b=>bin+=String.fromCharCode(b));code=btoa(bin).slice(0,80);}catch{code=raw.slice(0,80);}try{await navigator.clipboard.writeText("RBX1:"+code);toast("Kode ringkas disalin");}catch{}};
-  $("btnShareNative").onclick=()=>{const r=runs[0];const t=r?`RaceBox v1.9.5 | ${r.summary} | V-Max:${r.vmax} km/h`:`V-Max ${vmax.toFixed(1)} km/h`;if(navigator.share)navigator.share({text:t}).catch(()=>{});else toast("Share tidak tersedia");};
+  $("btnShareNative").onclick=()=>{const r=runs[0];const t=r?`RaceBox v1.9.7 | ${r.summary} | V-Max:${r.vmax} km/h`:`V-Max ${vmax.toFixed(1)} km/h`;if(navigator.share)navigator.share({text:t}).catch(()=>{});else toast("Share tidak tersedia");};
   $("btnExportDrag").onclick=()=>dl("drag_runs.csv",[["Run","Unit","0-60","0-100","Summary","V-Max","PeakG","Valid"]].concat(runs.map((r,i)=>[runs.length-i,r.veh,r.t60,r.t100,r.summary,r.vmax,r.peakG,r.valid])).map(r=>r.map(csvE).join(",")).join("\n"),"text/csv");
   $("btnExportTraceCsv").onclick=()=>dl("trace.csv",[["dist_m","speed_kmh","time_s"]].concat(trace.map(p=>[p.d.toFixed(2),p.v.toFixed(2),(p.t||0).toFixed(2)])).map(r=>r.join(",")).join("\n"),"text/csv");
   $("btnInterpCalc").onclick=()=>{const d=parseFloat($("interpDistInput").value);if(!Number.isFinite(d)||trace.length<2)return;const hit=trace.find(p=>p.d>=d)||trace.slice(-1)[0];setTxt("interpOut",`${(hit.t||0).toFixed(2)}s @ ${hit.v.toFixed(1)} km/h`);};
@@ -770,9 +961,9 @@
   $("btnBottomBar").onclick=()=>{const on=$("bottomBar").classList.toggle("hidden");setTxt("btnBottomBar","Bottom Bar: "+(on?"OFF":"ON"));};
   $("btnRedact").onclick=()=>{redactOn=!redactOn;setTxt("btnRedact",redactOn?"ON":"OFF");};
   $("btnArchiveRuns").onclick=()=>{if(checkLocked())return;const arch=readJ("rbx3_archive",[]);writeJ("rbx3_archive",arch.concat(runs).slice(-300));runs=[];writeJ("rbx3_runs",[]);renderHistory();updateHome();toast("Diarsipkan");};
-  $("btnExportJson").onclick=()=>{const payload={v:BUILD,runs,vehicles,customTargets,selectedKeys,bestGhost};const sum=checksum(JSON.stringify(payload));dl("racebox_v195_backup.json",JSON.stringify({checksum:sum,payload},null,2),"application/json");};
+  $("btnExportJson").onclick=()=>{const payload={v:BUILD,runs,vehicles,customTargets,selectedKeys,bestGhost,startDrills};const sum=checksum(JSON.stringify(payload));dl("racebox_v197_backup.json",JSON.stringify({checksum:sum,payload},null,2),"application/json");};
   $("btnImportJson").onclick=()=>{if(!checkLocked())$("jsonFileInput").click();};
-  $("jsonFileInput").onchange=async e=>{const f=e.target.files?.[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!d.payload||checksum(JSON.stringify(d.payload))!==d.checksum)return alert("Checksum gagal / JSON rusak");if(Array.isArray(d.payload.runs))runs=d.payload.runs.slice(0,100);if(Array.isArray(d.payload.vehicles)&&d.payload.vehicles.length)vehicles=d.payload.vehicles.slice(0,30);if(Array.isArray(d.payload.customTargets))customTargets=d.payload.customTargets.slice(0,30);if(Array.isArray(d.payload.selectedKeys)&&d.payload.selectedKeys.length)selectedKeys=d.payload.selectedKeys.slice(0,30);if(Array.isArray(d.payload.bestGhost))bestGhost=d.payload.bestGhost.slice(0,420);activeVehIdx=Math.max(0,Math.min(vehicles.length-1,activeVehIdx));writeJ("rbx3_runs",runs);writeJ("rbx3_veh",vehicles);writeJ("rbx3_ct",customTargets);writeJ("rbx3_t",selectedKeys);writeJ("rbx3_ghost",bestGhost);renderTargets();renderHistory();updateHome();toast("Impor valid");}catch{alert("JSON tidak valid");}e.target.value="";};
+  $("jsonFileInput").onchange=async e=>{const f=e.target.files?.[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!d.payload||checksum(JSON.stringify(d.payload))!==d.checksum)return alert("Checksum gagal / JSON rusak");if(Array.isArray(d.payload.runs))runs=d.payload.runs.slice(0,100);if(Array.isArray(d.payload.vehicles)&&d.payload.vehicles.length)vehicles=d.payload.vehicles.slice(0,30);if(Array.isArray(d.payload.customTargets))customTargets=d.payload.customTargets.slice(0,30);if(Array.isArray(d.payload.selectedKeys)&&d.payload.selectedKeys.length)selectedKeys=d.payload.selectedKeys.slice(0,30);if(Array.isArray(d.payload.bestGhost))bestGhost=d.payload.bestGhost.slice(0,420);if(Array.isArray(d.payload.startDrills))startDrills=d.payload.startDrills.slice(0,20);activeVehIdx=Math.max(0,Math.min(vehicles.length-1,activeVehIdx));writeJ("rbx3_runs",runs);writeJ("rbx3_veh",vehicles);writeJ("rbx3_ct",customTargets);writeJ("rbx3_t",selectedKeys);writeJ("rbx3_ghost",bestGhost);writeJ("rbx3_start_drills",startDrills);renderTargets();renderHistory();renderStartStats();updateHome();toast("Impor valid");}catch{alert("JSON tidak valid");}e.target.value="";};
   $("btnForceReload").onclick=async()=>{try{if("caches"in window){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)));}}catch{}const u=new URL(location.href);u.searchParams.set("v",String(Date.now()));location.replace(u.toString());};
   $("btnClearAll").onclick=()=>{if(checkLocked()||touchGuardOn)return;runs=[];localStorage.removeItem("rbx3_runs");renderHistory();updateHome();};
 
@@ -783,7 +974,7 @@
   $("btnRecoverDraft").onclick=()=>{const d=readJ("rbx3_draft",null);if(!d)return;openView("drag");resetRun();dist=d.dist||0;vmax=d.vmax||0;peakG=d.peakG||0;t60=d.t60;t100=d.t100;t200=d.t200;splitRes=d.splitRes||{};trace=d.trace||[];setTxt("distVal",dist.toFixed(1)+" m");setTxt("vmaxVal",vmax.toFixed(1)+" km/h");drawCharts();localStorage.removeItem("rbx3_draft");$("draftBanner").classList.add("hidden");};
   $("btnDiscardDraft").onclick=()=>{localStorage.removeItem("rbx3_draft");$("draftBanner").classList.add("hidden");};
 
-  renderTargets(); renderHistory(); renderDeltaSelectors(); updateHome();
+  renderTargets(); renderHistory(); renderDeltaSelectors(); renderStartStats(); syncLaunchPadUi(); updateHome();
 })();
 </script>
 </body>
